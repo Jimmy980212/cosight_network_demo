@@ -1,0 +1,145 @@
+[
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-01",
+    "source_action_step": 1,
+    "metric": "确认故障对象与时间窗匹配",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-02",
+    "source_action_step": 1,
+    "metric": "确认首要证据链成立",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-03",
+    "source_action_step": 2,
+    "metric": "core_latency_ms < 15",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-04",
+    "source_action_step": 2,
+    "metric": "upf_cpu_utilization_pct < 75",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-05",
+    "source_action_step": 2,
+    "metric": "pdu_session_success_rate_pct > 98.5",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-06",
+    "source_action_step": 2,
+    "metric": "dl_throughput_mbps > 220",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-07",
+    "source_action_step": 3,
+    "metric": "无新增 critical 传输告警",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-08",
+    "source_action_step": 3,
+    "metric": "投诉量不再增加",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-09",
+    "source_action_step": 4,
+    "metric": "backhaul_latency_ms < 10",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-10",
+    "source_action_step": 4,
+    "metric": "packet_loss_pct < 0.1",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-11",
+    "source_action_step": 4,
+    "metric": "PRB/CQI/SINR 指标恢复",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "skill_name": "network_kpi_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络KPI分析工具",
+    "display_name_en": "Network KPI MCP",
+    "description_zh": "查询通信网络KPI、基线对比、异常检测和劣化小区排序。",
+    "description_en": "Query network KPIs, compare baselines, detect anomalies, and rank degraded cells.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_kpi_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_alarm_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络告警关联工具",
+    "display_name_en": "Network Alarm MCP",
+    "description_zh": "查询活动告警、历史告警、构建告警时间线并进行告警关联。",
+    "description_en": "Query active and historical alarms, build alarm timelines, and correlate alarms.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_alarm_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_topology_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络拓扑推理工具",
+    "display_name_en": "Network Topology MCP",
+    "description_zh": "查询小区拓扑、业务链路、网元依赖、影响范围和劣化路径。",
+    "description_en": "Query cell topology, service chains, NE dependencies, impacted services, and degraded paths.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_topology_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_config_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络配置与变更分析工具",
+    "display_name_en": "Network Config MCP",
+    "description_zh": "查询配置快照、配置差异、变更记录，并关联故障窗口内的风险变更。",
+    "description_en": "Query configuration snapshots, diff configs, inspect change records, and correlate risky changes with incidents.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_config_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_ticket_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络工单与投诉闭环工具",
+    "display_name_en": "Network Ticket MCP",
+    "description_zh": "查询投诉和维护工单，关联故障时间窗，并生成派单动作与恢复验证建议。",
+    "description_en": "Query complaints and maintenance tickets, correlate them with incidents, and generate dispatch and recovery checks.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_ticket_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_knowledge_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络历史案例与处置知识库工具",
+    "display_name_en": "Network Knowledge MCP",
+    "description_zh": "检索历史故障案例、处置剧本、诊断规则、下一步取证建议和案例经验。",
+    "description_en": "Retrieve historical fault cases, playbooks, diagnosis rules, next probes, and case lessons.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_knowledge_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_impact_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络业务影响与价值评估工具",
+    "display_name_en": "Network Impact MCP",
+    "description_zh": "估算影响用户、SLA 风险、业务优先级、MTTR 节省和客户沟通口径。",
+    "description_en": "Estimate affected users, SLA risk, business priority, MTTR saving, and customer-care statements.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_impact_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_policy_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "通信网络闭环动作治理工具",
+    "display_name_en": "Network Policy MCP",
+    "description_zh": "校验处置动作风险等级、审批边界、维护窗口、回退前置条件和审计要求。",
+    "description_en": "Govern mitigation actions with risk levels, approval boundaries, maintenance windows, rollback prerequisites, and audit requirements.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_policy_mcp.py"
+      ],
+      "cwd": "."
+    }
+  },
+  {
+    "skill_name": "network_causal_mcp",
+    "skill_type": "local_mcp",
+    "display_name_zh": "T-CEGR 时序因果证据图推理工具",
+    "display_name_en": "T-CEGR Temporal Causal Evidence Graph MCP",
+    "description_zh": "构建时序因果证据图，进行根因重排、反事实消融、下一步取证推荐和 baseline 对比。",
+    "description_en": "Build temporal causal evidence graphs, rank root causes with T-CEGR, run counterfactual ablation, recommend probes, and compare with baseline scoring.",
+    "mcp_server_config": {
+      "command": "python",
+      "args": [
+        "network_demo/mcp_servers/network_causal_mcp.py"
+      ],
+      "cwd": "."
+    }
+  }
+]

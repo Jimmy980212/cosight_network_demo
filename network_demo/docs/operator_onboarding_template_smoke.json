@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "template_status": "ok",
+  "bundle_status": "failed",
+  "bundle_dir": "<temporary_operator_onboarding_bundle_template>",
+  "required_sample_files": [
+    "kpi_samples.json",
+    "alarm_events.json",
+    "topology.json",
+    "config_snapshots.json",
+    "tickets.json",
+    "fault_cases.json",
+    "business_impact.json",
+    "action_policy.json"
+  ],
+  "required_receipt_sample_files": [
+    "noc_receipts.json"
+  ],
+  "required_expert_feedback_files": [
+    "noc_expert_feedback.json"
+  ],
+  "required_pilot_authorization_files": [
+    "pilot_authorization.json"
+  ],
+  "failed_checks": [],
+  "checks": {
+    "template_created": true,
+    "required_files_present": true,
+    "sample_readme_lists_all_datasets": true,
+    "receipt_readme_lists_required_receipts": true,
+    "expert_feedback_readme_lists_required_feedback": true,
+    "bundle_readme_lists_pilot_authorization": true,
+    "bundle_readme_lists_expert_feedback": true,
+    "bundle_readme_mentions_strict_evidence_audit": true,
+    "bundle_readme_mentions_controlled_acceptance": true,
+    "expert_feedback_readme_mentions_feedback_audit": true,
+    "template_report_includes_preflight_commands": true,
+    "pilot_authorization_template_created": true,
+    "receipt_readme_mentions_closeout_gate": true,
+    "manifest_ready": true,
+    "sample_redaction_ready": true,
+    "template_not_production_applicable": true,
+    "samples_still_required": true,
+    "receipt_sample_still_required": true
+  },
+  "blocking_items": [
+    "profile_not_production_ready",
+    "samples_not_production_ready",
+    "receipt_sample_missing",
+    "production_readiness_gate_not_applicable"
+  ]
+}

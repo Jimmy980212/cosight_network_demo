@@ -1,0 +1,14 @@
+{
+  "name": "netsight-competition-cockpit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python -m http.server 5177 --bind 127.0.0.1 --directory ..",
+    "smoke": "playwright test",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

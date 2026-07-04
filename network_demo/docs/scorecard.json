@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "scenario_count": 10,
+  "accuracy": {
+    "top1_pass_count": 10,
+    "top1_accuracy": 1.0,
+    "top3_pass_count": 10,
+    "top3_accuracy": 1.0
+  },
+  "explainability": {
+    "counter_evidence_pass_count": 10,
+    "counter_evidence_pass_rate": 1.0,
+    "avg_counter_evidence_coverage_rate": 1.0
+  },
+  "execution_efficiency": {
+    "avg_trace_success_rate": 1.0,
+    "avg_trace_call_count": 33.0,
+    "avg_elapsed_seconds": 55.95,
+    "mcp_servers": 9,
+    "available_tool_count": 47
+  },
+  "agent_orchestration": {
+    "ready_count": 10,
+    "ready_rate": 1.0,
+    "avg_role_count": 13.0,
+    "avg_ok_role_count": 12.0,
+    "avg_skipped_role_count": 1.0
+  },
+  "incident_evidence_graph": {
+    "ready_count": 10,
+    "ready_rate": 1.0,
+    "closed_loop_ready_count": 10,
+    "closed_loop_ready_rate": 1.0,
+    "rca_explainability_ready_count": 10,
+    "rca_explainability_ready_rate": 1.0,
+    "receipt_reconciliation_ready_count": 0,
+    "receipt_reconciliation_ready_rate": 0.0,
+    "avg_node_count": 79.7,
+    "avg_edge_count": 156.3,
+    "avg_domain_count": 15.0,
+    "avg_counter_evidence_edge_count": 30.0,
+    "operator_evidence_required_for_production_count": 10
+  },
+  "algorithm_innovation": {
+    "algorithm": "T-CEGR",
+    "algorithm_name": "Temporal Causal Evidence Graph Reasoner",
+    "ready_count": 10,
+    "ready_rate": 1.0,
+    "causal_graph_ready_count": 10,
+    "causal_graph_ready_rate": 1.0,
+    "counterfactual_ablation_ready_count": 10,
+    "counterfactual_ablation_ready_rate": 1.0,
+    "explainability_ready_count": 10,
+    "explainability_ready_rate": 1.0,
+    "production_applicable_false_count": 10,
+    "avg_top1_confidence": 0.76,
+    "avg_top1_uncertainty": 0.2,
+    "avg_top1_support_score": 0.58,
+    "avg_top1_counter_score": 0.03,
+    "avg_ablation_top1_stability_rate": 1.0,
+    "avg_ablation_top3_overlap_rate": 0.97,
+    "baseline_top1_changed_count": 0,
+    "avg_baseline_top3_overlap_rate": 0.83,
+    "avg_graph_node_count": 58.0,
+    "avg_graph_edge_count": 129.1,
+    "avg_support_edge_count": 72.1,
+    "avg_counter_evidence_edge_count": 16.0,
+    "avg_next_probe_count": 6.0
+  },
+  "closed_loop_governance": {
+    "closed_loop_complete_count": 10,
+    "closed_loop_complete_rate": 1.0,
+    "action_governance_pass_count": 10,
+    "action_governance_pass_rate": 1.0,
+    "audit_chain_pass_count": 10,
+    "audit_chain_pass_rate": 1.0,
+    "safety_policy_violations": 0,
+    "noc_handoff_pass_count": 10,
+    "noc_handoff_pass_rate": 1.0,
+    "handoff_submission_pass_count": 10,
+    "handoff_submission_pass_rate": 1.0,
+    "handoff_submitted_total": 201,
+    "handoff_failed_total": 0,
+    "verification_closeout_pass_count": 10,
+    "verification_closeout_pass_rate": 1.0,
+    "verification_result_total": 98,
+    "ticket_closeout_action_total": 40,
+    "customer_update_ready_count": 10,
+    "customer_update_ready_rate": 1.0,
+    "audit_packet_ready_count": 10,
+    "audit_packet_ready_rate": 1.0,
+    "audit_packet_update_pass_count": 10,
+    "audit_packet_update_pass_rate": 1.0,
+    "work_order_total": 40,
+    "approval_request_total": 15,
+    "manual_dispatch_total": 4,
+    "automation_dry_run_total": 24,
+    "verification_plan_total": 98,
+    "operational_guardrails_pass_count": 10,
+    "operational_guardrails_pass_rate": 1.0,
+    "guardrail_diagnosis_ready_count": 3,
+    "guardrail_human_takeover_required_count": 10,
+    "guardrail_triggered_hard_stop_total": 46,
+    "guardrail_hard_stop_total": 80,
+    "guardrail_external_submission_allowed_count": 0,
+    "guardrail_auto_execution_allowed_count": 0,
+    "guardrail_ticket_closure_allowed_count": 0
+  },
+  "business_value": {
+    "business_value_complete_count": 10,
+    "business_value_complete_rate": 1.0,
+    "p1_scenario_count": 5,
+    "affected_users_total": 4771,
+    "avg_sla_risk": 0.83,
+    "mttr_saved_minutes_total": 346
+  },
+  "data_readiness": {
+    "adapter_layer_ready": true,
+    "data_modes": [
+      "synthetic"
+    ],
+    "source_systems": [
+      "network_demo_json"
+    ],
+    "source_datasets": [
+      "action_policy",
+      "alarm_events",
+      "business_impact",
+      "config_snapshots",
+      "fault_cases",
+      "kpi_samples",
+      "tickets",
+      "topology"
+    ],
+    "source_fallback_used_count": 0
+  },
+  "rubric_alignment": {
+    "innovation_30": {
+      "evidence": "Co-Sight Actor + MCP 工具群 + DAG 编排 + T-CEGR 时序因果证据图 + 反事实消融 + NOC 受控闭环门禁。",
+      "current_focus": "继续接入真实运营商 profile、脱敏样例、外部 NOC 回执样例和专家复核，生产门禁通过前保持 production_applicable=false。"
+    },
+    "technical_depth_10": {
+      "evidence": "9 个 MCP server、47 个工具、结构化 agent_role_trace、incident evidence graph、T-CEGR ranking/ablation、Active Evidence Probe/EIG、baseline scoring、动作治理和 benchmark。",
+      "current_focus": "继续补充真实接口失败降级、多角色 DAG 前端展示和生产 profile 验收。"
+    },
+    "completeness_practicality_20": {
+      "evidence": "一键 demo、多场景 benchmark、Markdown/JSON/HTML/trace 产物、NOC 交接投递和复测关单计划。",
+      "current_focus": "将 scorecard 与 Co-Sight 前端演示入口打通，并支持真实工单状态回放。"
+    },
+    "business_social_value_40": {
+      "evidence": "影响用户、SLA 风险、优先级、MTTR 节省、工单草稿、审批请求、客户说明、验证计划、关单条件和审计回写摘要。",
+      "current_focus": "接入 OSS/NMS/CMDB/工单真实样例或准真实接口，并把工单回执、审批回执和复测结果回传到闭环评分。"
+    }
+  }
+}

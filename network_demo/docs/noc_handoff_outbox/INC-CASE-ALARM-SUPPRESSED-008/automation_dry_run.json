@@ -1,0 +1,26 @@
+[
+  {
+    "dry_run_id": "DRY-CASE-ALARM-SUPPRESSED-008-01",
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-01",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "复核 gNB-NJ-PK-008 的告警抑制、心跳告警和小区服务状态，保留配置、KPI、拓扑和投诉快照。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-ALARM-SUPPRESSED-008-02",
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-02",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "优先恢复标准告警升级和心跳告警策略，保留抑制配置、KPI、拓扑和投诉证据，并派无线维护 owner 复核小区服务状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-ALARM-SUPPRESSED-008-03",
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-03",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  }
+]

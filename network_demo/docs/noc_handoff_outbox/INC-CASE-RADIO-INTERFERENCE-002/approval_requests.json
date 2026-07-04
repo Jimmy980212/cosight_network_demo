@@ -1,0 +1,36 @@
+[
+  {
+    "approval_id": "APR-CASE-RADIO-INTERFERENCE-002-01",
+    "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-01",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "无线优化",
+      "值班长"
+    ],
+    "risk_level": "critical",
+    "reason": "动作类型 `manual_only`：High-risk field or network change action that must remain manual in this demo.; 根因类别 `radio_interference` 使用 owner `无线优化` 的策略。; 该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。",
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ]
+  },
+  {
+    "approval_id": "APR-CASE-RADIO-INTERFERENCE-002-02",
+    "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-02",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "无线优化",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `radio_interference` 使用 owner `无线优化` 的策略。; 该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。",
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ]
+  }
+]

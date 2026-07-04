@@ -1,0 +1,1241 @@
+{
+  "status": "warning",
+  "production_applicable": false,
+  "competition_ready": true,
+  "controlled_pilot_ready": true,
+  "rehearsal_ready": true,
+  "options": {
+    "production_profile": null,
+    "require_production_profile": false,
+    "check_env": false,
+    "require_endpoint_reachability": false,
+    "sample_dir": null,
+    "require_sample_dir": false,
+    "sample_profile": "mock_vendor_envelope",
+    "sample_mapping_path": null,
+    "include_sample_smoke_artifacts": true,
+    "receipt_sample_path": null,
+    "require_receipt_sample": false,
+    "require_receipt_redaction": true,
+    "require_receipt_closeout_ready": true,
+    "expert_feedback_path": null,
+    "require_expert_feedback": false
+  },
+  "summary": {
+    "total_checks": 46,
+    "passed": 42,
+    "failed_errors": 0,
+    "failed_warnings": 4
+  },
+  "checks": [
+    {
+      "name": "scenario_catalog_coverage",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\scenario_catalog.json",
+      "details": {
+        "scenario_count": 10,
+        "minimum": 10
+      }
+    },
+    {
+      "name": "scorecard_accuracy",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\scorecard.json",
+      "details": {
+        "status": "ok",
+        "scorecard_scenario_count": 10,
+        "catalog_scenario_count": 10,
+        "top1_accuracy": 1.0,
+        "top3_accuracy": 1.0
+      }
+    },
+    {
+      "name": "tcegr_algorithm_innovation",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\tcegr_algorithm_benchmark.json",
+      "details": {
+        "benchmark_status": "ok",
+        "benchmark_md_exists": true,
+        "scenario_count": 10,
+        "top1_accuracy": 1.0,
+        "top3_accuracy": 1.0,
+        "counter_evidence_coverage_rate": 1.0,
+        "ablation_top1_stability_rate": 1.0,
+        "ablation_top3_overlap_rate": 0.9722,
+        "missing_evidence_top1_stability_rate": 1.0,
+        "noise_top1_stability_rate": 1.0,
+        "decision_frontier_algorithm": "T-CEGR+Decision Frontier",
+        "decision_frontier_ready_rate": 1.0,
+        "decision_frontier_ready_count": 10,
+        "baseline_misdispatch_risk_avg": 0.1253,
+        "tcegr_misdispatch_risk_avg": 0.0864,
+        "frontier_misdispatch_risk_avg": 0.1173,
+        "frontier_action_risk_avg": 0.15,
+        "frontier_expected_mttr_saving_minutes_avg": 27.011,
+        "frontier_approval_hit_rate": 1.0,
+        "scorecard_algorithm": {
+          "algorithm": "T-CEGR",
+          "algorithm_name": "Temporal Causal Evidence Graph Reasoner",
+          "ready_count": 10,
+          "ready_rate": 1.0,
+          "causal_graph_ready_count": 10,
+          "causal_graph_ready_rate": 1.0,
+          "counterfactual_ablation_ready_count": 10,
+          "counterfactual_ablation_ready_rate": 1.0,
+          "explainability_ready_count": 10,
+          "explainability_ready_rate": 1.0,
+          "production_applicable_false_count": 10,
+          "avg_top1_confidence": 0.76,
+          "avg_top1_uncertainty": 0.2,
+          "avg_top1_support_score": 0.58,
+          "avg_top1_counter_score": 0.03,
+          "avg_ablation_top1_stability_rate": 1.0,
+          "avg_ablation_top3_overlap_rate": 0.97,
+          "baseline_top1_changed_count": 0,
+          "avg_baseline_top3_overlap_rate": 0.83,
+          "avg_graph_node_count": 58.0,
+          "avg_graph_edge_count": 129.1,
+          "avg_support_edge_count": 72.1,
+          "avg_counter_evidence_edge_count": 16.0,
+          "avg_next_probe_count": 6.0
+        },
+        "production_applicable": false
+      }
+    },
+    {
+      "name": "mcp_tool_coverage",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\scorecard.json",
+      "details": {
+        "mcp_servers": 9,
+        "available_tool_count": 47,
+        "minimum_mcp_servers": 9,
+        "minimum_available_tool_count": 46
+      }
+    },
+    {
+      "name": "agent_orchestration_trace",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_report.json",
+      "details": {
+        "role_count": 13,
+        "statuses": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "scorecard_ready_rate": 1.0
+      }
+    },
+    {
+      "name": "platform_actor_artifact_links",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\platform_actor_smoke\\network_diagnosis\\network_actor_smoke\\platform_actor_smoke_summary.json",
+      "details": {
+        "status": "ok",
+        "actor_selection": {
+          "network_question_agent": "network_diagnosis",
+          "generic_question_agent": "task_actor",
+          "registered_actors": [
+            [
+              "network_diagnosis",
+              "NOC-facing communication-network RCA and closed-loop execution actor for 5G/LTE/RAN/Core/Transport incidents."
+            ],
+            [
+              "task_actor",
+              "深度洞察执行器。主要实现深度洞察功能：收集资料、分析归纳、生成深度洞察报告与可视化，使用 CoSight 内置工具链（搜索、汇总、整合等）。不负责创建技能、安排定时任务或本地文件/命令执行；当步骤涉及「创建技能」「安排定时任务」「生成可执行技能包」或本地文件遍历/批量操作时，应选择 openclaw 执行器。"
+            ]
+          ]
+        },
+        "readiness_artifact_names": [
+          "algorithm_whitepaper",
+          "competition_dashboard",
+          "competition_storyboard",
+          "controlled_pilot_acceptance",
+          "controlled_pilot_preflight",
+          "demo_script_3min",
+          "incident_evidence_graph_smoke",
+          "incident_input_demo_smoke",
+          "incident_input_real_api_full_loop_smoke",
+          "judge_walkthrough",
+          "judging_rubric_mapping",
+          "network_actor_input_context_smoke",
+          "noc_event_parser_smoke",
+          "noc_expert_feedback_audit",
+          "noc_expert_feedback_audit_smoke",
+          "noc_pilot_evidence_archive",
+          "operator_delivery_status",
+          "operator_evidence_intake_audit",
+          "operator_evidence_request_packet",
+          "operator_mapping_profile_template_smoke",
+          "operator_sample_quality_matrix",
+          "production_readiness_gate",
+          "safety_and_governance",
+          "scorecard",
+          "submission_index",
+          "tcegr_algorithm_benchmark_json",
+          "tcegr_algorithm_benchmark_md",
+          "work_submission_readme"
+        ],
+        "checks": {
+          "network_actor_selected": true,
+          "generic_task_fallback": true,
+          "plan_all_steps_completed": true,
+          "all_artifacts_exist": true,
+          "readiness_artifacts_exposed": true,
+          "runtime_config_recorded": true,
+          "summary_note_links_operator_request_packet": true,
+          "summary_note_links_preflight_and_delivery_status": true,
+          "summary_note_links_judging_rubric_mapping": true,
+          "summary_note_links_storyboard_and_safety": true,
+          "summary_note_links_operator_mapping_profile_template": true,
+          "summary_note_links_incident_evidence_graph": true,
+          "tcegr_analysis_present": true,
+          "tcegr_graph_ready": true,
+          "tcegr_ablation_ready": true,
+          "tcegr_explainability_ready": true,
+          "tcegr_keeps_production_false": true,
+          "decision_frontier_present": true,
+          "decision_frontier_ready": true,
+          "decision_frontier_mcp_trace_present": true,
+          "decision_frontier_keeps_production_false": true,
+          "summary_note_links_tcegr_artifacts": true
+        },
+        "tcegr_summary": {
+          "top1_category": "transport_congestion",
+          "top1_confidence": 0.8653,
+          "top1_uncertainty": 0.1351,
+          "graph_node_count": 53,
+          "graph_edge_count": 124,
+          "ablation_top1_stability_rate": 1.0,
+          "ablation_top3_overlap_rate": 0.8333,
+          "baseline_top1_changed": false,
+          "production_applicable": false
+        },
+        "decision_frontier_summary": {
+          "ready": true,
+          "pareto_action_count": 3,
+          "top_action_step": 1,
+          "top_action_score": 0.5434,
+          "false_dispatch_risk": 0.0724,
+          "action_risk_score": 0.15,
+          "expected_mttr_saving_minutes": 33.15,
+          "human_approval_hit_rate": 1.0,
+          "production_applicable": false
+        },
+        "actor_runtime_real_api": {
+          "status": "ok",
+          "profile_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\platform_actor_smoke\\network_diagnosis\\network_actor_smoke\\actor_runtime_real_api\\mock_noc_actor_runtime_full_loop.json",
+          "data_base_url": "http://127.0.0.1:44861",
+          "handoff_base_url": "http://127.0.0.1:44862",
+          "receipt_base_url": "http://127.0.0.1:44863",
+          "handoff_received_counts": {
+            "work_orders": 4,
+            "approval_requests": 1,
+            "manual_dispatches": 1,
+            "automation_dry_run": 3,
+            "customer_update": 1,
+            "verification_plan": 9,
+            "audit_packet": 1
+          },
+          "receipt_request_count": 1,
+          "checks": {
+            "actor_env_overrides_used": true,
+            "actor_env_override_count_at_least_5": true,
+            "profile_path_persisted": true,
+            "data_mode_real_api": true,
+            "source_system_from_actor_profile": true,
+            "source_fallback_disabled": true,
+            "handoff_real_api": true,
+            "handoff_submission_ok": true,
+            "handoff_server_received_all": true,
+            "receipt_real_api": true,
+            "receipt_applied": true,
+            "receipt_close_ready": true,
+            "ticket_closure_ready": true
+          }
+        }
+      }
+    },
+    {
+      "name": "platform_demo_entry_trace",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\platform_demo_entry_trace.json",
+      "details": {
+        "status": "ok",
+        "actor_selection": {
+          "network_question_agent": "network_diagnosis",
+          "generic_question_agent": "task_actor",
+          "registered_actors": [
+            [
+              "network_diagnosis",
+              "NOC-facing communication-network RCA and closed-loop execution actor for 5G/LTE/RAN/Core/Transport incidents."
+            ],
+            [
+              "task_actor",
+              "深度洞察执行器。主要实现深度洞察功能：收集资料、分析归纳、生成深度洞察报告与可视化，使用 CoSight 内置工具链（搜索、汇总、整合等）。不负责创建技能、安排定时任务或本地文件/命令执行；当步骤涉及「创建技能」「安排定时任务」「生成可执行技能包」或本地文件遍历/批量操作时，应选择 openclaw 执行器。"
+            ]
+          ]
+        },
+        "dag_node_count": 16,
+        "mcp_tool_call_count": 33,
+        "actor_role_trace_count": 13,
+        "checks": {
+          "network_actor_selected": true,
+          "plan_completed": true,
+          "dag_present": true,
+          "mcp_tool_calls_present": true,
+          "decision_frontier_tool_called": true,
+          "actor_role_trace_present": true,
+          "artifacts_present": true,
+          "production_false": true
+        },
+        "production_applicable": false
+      }
+    },
+    {
+      "name": "llm_platform_trace_smoke",
+      "ok": true,
+      "severity": "warning",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\llm_platform_trace_smoke.json",
+      "details": {
+        "status": "ok",
+        "real_api": true,
+        "fallback": false,
+        "real_api_attempted": true,
+        "actor_selection": {
+          "llm_raw_actor": "network_diagnosis",
+          "parsed_actor": "network_diagnosis",
+          "final_actor": "network_diagnosis",
+          "registered_actor_count": 2,
+          "selection_mode": "llm_trace_with_network_actor_guardrail"
+        },
+        "token_timing_summary": {
+          "elapsed_ms_total": 22185.67,
+          "prompt_tokens_total": 604,
+          "completion_tokens_total": 1164,
+          "total_tokens": 1768
+        },
+        "skip_reason": null,
+        "error": null,
+        "production_applicable": false
+      }
+    },
+    {
+      "name": "closed_loop_governance",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\scorecard.json",
+      "details": {
+        "closed_loop_complete_rate": 1.0,
+        "safety_policy_violations": 0,
+        "handoff_submitted_total": 201,
+        "handoff_failed_total": 0,
+        "audit_chain_pass_rate": 1.0
+      }
+    },
+    {
+      "name": "operational_guardrails",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operational_guardrails_smoke.json",
+      "details": {
+        "report_guardrail_status": "ready_for_noc_review",
+        "scorecard_pass_rate": 1.0,
+        "smoke_status": "ok",
+        "smoke_checks": {
+          "guardrails_present": true,
+          "diagnosis_ready": true,
+          "operator_evidence_blocked_for_synthetic": true,
+          "external_submission_blocked_by_default": true,
+          "auto_execution_blocked_by_guardrails": true,
+          "ticket_closure_allowed_after_receipt_replay": true,
+          "human_takeover_required": true,
+          "hard_stop_count_sufficient": true,
+          "operator_evidence_hard_stop_triggered": true,
+          "manual_or_approval_hard_stop_triggered": true,
+          "external_receipt_evidence_required": true,
+          "expert_feedback_required": true,
+          "acceptance_metrics_expose_guardrails": true
+        }
+      }
+    },
+    {
+      "name": "incident_evidence_graph",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\incident_evidence_graph_smoke.json",
+      "details": {
+        "report_status": "ready",
+        "report_graph_summary": {
+          "node_count": 77,
+          "edge_count": 152,
+          "domain_count": 15,
+          "root_cause_count": 7,
+          "action_count": 4,
+          "work_order_count": 4,
+          "verification_count": 9,
+          "counter_evidence_edge_count": 28,
+          "receipt_applied": true,
+          "closed_loop_ready": true
+        },
+        "scorecard_ready_rate": 1.0,
+        "smoke_status": "ok",
+        "smoke_checks": {
+          "graph_present": true,
+          "graph_ready": true,
+          "node_count_sufficient": true,
+          "edge_count_sufficient": true,
+          "domain_count_sufficient": true,
+          "required_domains_present": true,
+          "support_edges_present": true,
+          "challenge_edges_present": true,
+          "mitigation_edges_present": true,
+          "verification_edges_present": true,
+          "guardrail_edges_present": true,
+          "closeout_edges_present": true,
+          "receipt_edges_present": true,
+          "closed_loop_ready": true,
+          "rca_explainability_ready": true,
+          "receipt_reconciliation_ready": true,
+          "operator_evidence_boundary_declared": true,
+          "acceptance_metrics_expose_graph": true
+        }
+      }
+    },
+    {
+      "name": "business_value_quantified",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\scorecard.json",
+      "details": {
+        "p1_scenario_count": 5,
+        "affected_users_total": 4771,
+        "mttr_saved_minutes_total": 346,
+        "business_value_complete_rate": 1.0
+      }
+    },
+    {
+      "name": "closed_loop_replay_manifest",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_manifest.json",
+      "details": {
+        "status": "ok",
+        "receipt_status": "applied",
+        "post_receipt_closeout_state": "close_ready",
+        "ready_for_ticket_closure": true,
+        "default_closeout_state": "pending_manual_owner_execution"
+      }
+    },
+    {
+      "name": "full_loop_real_api_profile_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\integration_profile_smoke.json",
+      "details": {
+        "status": "ok",
+        "data_modes": [
+          "real_api"
+        ],
+        "source_fallback_used": false,
+        "handoff_submitted_count": 20,
+        "receipt_closeout_state": "close_ready",
+        "ready_for_ticket_closure": true
+      }
+    },
+    {
+      "name": "incident_input_real_api_full_loop_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\incident_input_real_api_full_loop_smoke.json",
+      "details": {
+        "status": "ok",
+        "command_exit_code": 0,
+        "scenario_id": "CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "data_modes": [
+          "real_api"
+        ],
+        "source_fallback_used": false,
+        "handoff_submitted_count": 20,
+        "handoff_received_total": 20,
+        "handoff_failed_count": 0,
+        "receipt_status": "applied",
+        "receipt_closeout_state": "close_ready",
+        "ready_for_ticket_closure": true,
+        "checks": {
+          "incident_id_preserved": true,
+          "data_mode_real_api": true,
+          "source_fallback_disabled": true,
+          "handoff_server_received_all": true,
+          "receipt_request_matched_incident": true,
+          "receipt_close_ready": true,
+          "ticket_closure_ready": true,
+          "report_artifacts_exist": true
+        }
+      }
+    },
+    {
+      "name": "real_api_adapter_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\real_api_adapter_smoke.json",
+      "details": {
+        "status": "ok",
+        "retry_diagnostics": {
+          "transient_failure_recovered": {
+            "status": "ok",
+            "filename": "kpi_samples.json",
+            "retry_count": 1,
+            "request_attempts": 2,
+            "page_count": 1,
+            "fetch_diagnostics": {
+              "start_endpoint": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=100&require_headers=1&format=vendor&fail_count=1&fail_status=503&failure_key=retry-success-kpi",
+              "page_count": 1,
+              "request_attempts": 2,
+              "retry_count": 1,
+              "pages": [
+                {
+                  "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=100&require_headers=1&format=vendor&fail_count=1&fail_status=503&failure_key=retry-success-kpi",
+                  "attempts": 2,
+                  "retries": 1,
+                  "status_code": 200,
+                  "next_page": null
+                }
+              ]
+            }
+          },
+          "persistent_failure_blocked": {
+            "status": "ok",
+            "filename": "alarm_events.json",
+            "error": "real_api request failed after 2 attempt(s): HTTP 503 Service Unavailable"
+          },
+          "max_pages_failure_blocked": {
+            "status": "ok",
+            "filename": "tickets.json",
+            "error": "real_api pagination exceeded NETWORK_DEMO_REAL_API_MAX_PAGES=1."
+          }
+        }
+      }
+    },
+    {
+      "name": "noc_receipt_real_api_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_real_api_smoke.json",
+      "details": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "noc_receipt_edge_case_real_api_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_edge_case_real_api_smoke.json",
+      "details": {
+        "status": "ok",
+        "case_count": 8,
+        "failed_cases": []
+      }
+    },
+    {
+      "name": "real_api_sample_onboarding_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\real_api_sample_onboarding_smoke.json",
+      "details": {
+        "status": "ok",
+        "production_sample_ready": true,
+        "dataset_count": 8,
+        "sample_mapping_ok": true
+      }
+    },
+    {
+      "name": "real_api_sample_edge_case_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\real_api_sample_edge_case_smoke.json",
+      "details": {
+        "status": "ok",
+        "case_count": 8,
+        "failed_cases": [],
+        "checks": {
+          "missing_dataset_sample": true,
+          "bad_alarm_mapping": true,
+          "readiness_gate_blocks_bad_mapping": true,
+          "operator_alias_field_mapping": true,
+          "readiness_gate_accepts_operator_alias_mapping": true,
+          "duplicate_record_quality_warning": true,
+          "out_of_order_timestamp_quality_warning": true,
+          "pagination_conflict_quality_warning": true
+        }
+      }
+    },
+    {
+      "name": "operator_sample_quality_matrix_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_sample_quality_matrix_smoke.json",
+      "details": {
+        "status": "ok",
+        "case_count": 4,
+        "checks": {
+          "ready_case_passes": true,
+          "missing_dataset_blocks": true,
+          "redaction_leak_blocks": true,
+          "quality_warning_blocks": true,
+          "evidence_boundary_declared": true
+        }
+      }
+    },
+    {
+      "name": "operator_mapping_profile_template_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_mapping_profile_template_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "case_count": 4,
+        "checks": {
+          "canonical_template_ready": true,
+          "canonical_contract_passes_with_draft": true,
+          "vendor_template_ready": true,
+          "vendor_contract_passes_with_draft": true,
+          "alias_template_ready": true,
+          "alias_contract_passes_with_draft": true,
+          "alias_extends_operator_variant_profile": true,
+          "missing_sample_reported": true
+        }
+      }
+    },
+    {
+      "name": "noc_expert_feedback_audit_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_expert_feedback_audit_smoke.json",
+      "details": {
+        "status": "ok",
+        "case_count": 4,
+        "checks": {
+          "default_rehearsal_feedback_passes": true,
+          "missing_scenario_feedback_blocks": true,
+          "expert_disagreement_blocks": true,
+          "production_requirement_blocks_rehearsal_feedback": true
+        }
+      }
+    },
+    {
+      "name": "operator_onboarding_bundle_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_smoke.json",
+      "details": {
+        "status": "ok",
+        "manifest_ready": true,
+        "sample_redaction_ready": true,
+        "sample_ready": true,
+        "reachability_ok": true,
+        "production_applicable": false,
+        "blocking_items": [
+          "profile_not_production_ready",
+          "expert_feedback_missing",
+          "production_readiness_gate_not_applicable"
+        ]
+      }
+    },
+    {
+      "name": "operator_onboarding_bundle_edge_case_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_edge_case_smoke.json",
+      "details": {
+        "status": "ok",
+        "case_count": 5,
+        "failed_cases": []
+      }
+    },
+    {
+      "name": "noc_receipt_contract_check_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_contract_check_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "checks": {
+          "contract_generated": true,
+          "default_sample_closeout_ready": true,
+          "grey_receipt_structural_passes": true,
+          "grey_receipt_not_closeout_ready": true,
+          "missing_required_field_blocked": true,
+          "redaction_leak_blocked": true,
+          "directory_sample_supported": true
+        }
+      }
+    },
+    {
+      "name": "noc_receipt_multi_scenario_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_multi_scenario_smoke.json",
+      "details": {
+        "status": "ok",
+        "scenario_count": 10,
+        "failed_scenarios": [],
+        "failed_checks": [],
+        "evidence_boundary": "local_replay_only_not_production_evidence",
+        "production_applicable": false,
+        "metrics": {
+          "receipt_reconciliation_ready_count": 10,
+          "receipt_reconciliation_ready_rate": 1.0,
+          "ticket_closure_ready_count": 10,
+          "ticket_closure_ready_rate": 1.0,
+          "total_applied_receipts": 251,
+          "total_verification_results": 98,
+          "total_verification_passed": 98,
+          "total_ticket_closeout_actions": 40,
+          "total_ticket_close_ready": 40
+        },
+        "checks": {
+          "all_scenarios_passed": true,
+          "receipt_reconciliation_ready_all_scenarios": true,
+          "ticket_closure_ready_all_scenarios": true,
+          "all_verification_results_passed": true,
+          "all_ticket_closeout_actions_ready": true,
+          "production_boundary_preserved": true
+        }
+      }
+    },
+    {
+      "name": "production_readiness_receipt_edge_case_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\production_readiness_receipt_edge_case_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_cases": [],
+        "checks": {
+          "missing_required_receipt_sample_blocks_gate": true,
+          "valid_required_receipt_sample_passes_gate_receipt_check": true,
+          "bad_receipt_contract_blocks_gate": true,
+          "receipt_redaction_leak_blocks_gate": true,
+          "grey_receipt_not_closeout_ready_blocks_gate": true,
+          "receipt_redaction_skip_blocks_production_gate": true,
+          "receipt_closeout_skip_blocks_production_gate": true
+        }
+      }
+    },
+    {
+      "name": "operator_onboarding_template_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_template_smoke.json",
+      "details": {
+        "status": "ok",
+        "template_status": "ok",
+        "bundle_status": "failed",
+        "failed_checks": [],
+        "blocking_items": [
+          "profile_not_production_ready",
+          "samples_not_production_ready",
+          "receipt_sample_missing",
+          "production_readiness_gate_not_applicable"
+        ]
+      }
+    },
+    {
+      "name": "pilot_authorization_check_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\pilot_authorization_check_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "checks": {
+          "default_template_authorization_blocked": true,
+          "default_scope_diagnostics_exposes_missing_authorization": true,
+          "approved_authorization_ready": true,
+          "approved_scope_diagnostics_go_no_go_ready": true,
+          "external_submission_confirmation_required": true,
+          "bom_unapproved_authorization_blocks_controls": true,
+          "scenario_scope_mismatch_blocks_authorization": true,
+          "missing_action_modes_blocks_authorization": true,
+          "missing_action_modes_visible_in_scope_diagnostics": true
+        }
+      }
+    },
+    {
+      "name": "noc_pilot_rehearsal_bundle_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "bundle_status": "failed",
+        "bundle_production_applicable": false,
+        "bundle_blocking_items": [
+          "profile_not_production_ready",
+          "production_readiness_gate_not_applicable"
+        ],
+        "checks": {
+          "generator_status_ok": true,
+          "generator_marks_rehearsal_only": true,
+          "generator_keeps_production_false": true,
+          "all_required_files_present": true,
+          "pilot_authorization_ready": true,
+          "operator_data_contract_ready": true,
+          "noc_receipt_contract_ready": true,
+          "bundle_not_production_applicable": true,
+          "evidence_pack_keeps_production_false": true
+        }
+      }
+    },
+    {
+      "name": "operator_evidence_intake_audit_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_intake_audit_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "default_status": "needs_operator_evidence",
+        "rehearsal_status": "needs_operator_evidence",
+        "authorization_only_status": "needs_operator_evidence",
+        "checks": {
+          "default_generates_gap_report": true,
+          "default_tracks_core_evidence_categories": true,
+          "default_tracks_required_dataset_files": true,
+          "default_reports_exact_sample_candidates": true,
+          "default_profile_category_reports_missing_item": true,
+          "default_endpoint_category_reports_missing_profile": true,
+          "default_sample_payloads_category_reports_missing_dir": true,
+          "default_includes_contract_check_summary": true,
+          "default_sample_payloads_reports_contract_missing_file": true,
+          "default_noc_expert_feedback_missing_visible": true,
+          "default_owner_action_queue_routes_noc_expert_feedback": true,
+          "rehearsal_expert_feedback_not_production_evidence": true,
+          "production_expert_feedback_category_ready": true,
+          "default_points_to_first_operator_action": true,
+          "bad_samples_not_operator_ready": true,
+          "bad_samples_contract_failure_visible": true,
+          "bad_samples_contract_failed_dataset_visible": true,
+          "bad_samples_sample_payloads_reports_contract_failure": true,
+          "rehearsal_bundle_not_production_evidence": true,
+          "rehearsal_authorization_is_visible_but_not_sufficient": true,
+          "approved_authorization_alone_not_enough": true,
+          "audit_does_not_run_controlled_demo": true
+        }
+      }
+    },
+    {
+      "name": "operator_evidence_request_packet_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "packet_status": "ready_for_operator_evidence_request",
+        "owner_count": 9,
+        "action_count": 9,
+        "dataset_request_count": 8,
+        "checks": {
+          "packet_generated": true,
+          "keeps_production_false_without_operator_evidence": true,
+          "groups_owner_requests": true,
+          "routes_core_categories": true,
+          "sample_payloads_request_lists_required_datasets": true,
+          "sample_payloads_validation_references_contract_check": true,
+          "sample_payloads_validation_references_mapping_profile_template": true,
+          "noc_receipts_validation_references_contract_check": true,
+          "noc_expert_feedback_validation_references_audit": true,
+          "production_gate_validation_references_strict_gate": true,
+          "writes_owner_request_files": true,
+          "exposes_safety_boundary": true
+        }
+      }
+    },
+    {
+      "name": "operator_delivery_status_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_delivery_status_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "delivery_status": "waiting_for_operator_evidence",
+        "production_applicable": false,
+        "external_submission_allowed": false,
+        "owner_count": 9,
+        "dataset_count": 8,
+        "blocker_count": 32,
+        "checks": {
+          "keeps_production_false_without_operator_evidence": true,
+          "tracks_go_no_go_boundary": true,
+          "surfaces_expected_gate_warnings": true,
+          "surfaces_noc_expert_feedback_blocker": true,
+          "owner_progress_present": true,
+          "dataset_checklist_complete": true,
+          "blockers_include_operator_evidence": true,
+          "separates_runnable_from_blocked_work": true,
+          "blocked_commands_require_expert_feedback": true,
+          "artifact_inventory_complete": true,
+          "validation_commands_include_status": true,
+          "validation_commands_include_mapping_profile_template": true,
+          "evidence_boundary_is_explicit": true
+        }
+      }
+    },
+    {
+      "name": "noc_pilot_handoff_checklist_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_handoff_checklist_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "checklist_status": "ready_for_operator_handoff",
+        "open_items": [
+          "noc_expert_feedback_production",
+          "noc_receipt_contract_check",
+          "operator_sample_mapping",
+          "real_operator_profile"
+        ],
+        "checks": {
+          "checklist_generated": true,
+          "tracks_real_profile_open_item": true,
+          "tracks_sample_mapping_open_item": true,
+          "links_operator_evidence_audit": true,
+          "links_noc_receipt_contract": true,
+          "links_noc_expert_feedback_audit": true,
+          "template_lists_pilot_authorization": true,
+          "template_includes_pilot_authorization_file": true,
+          "lists_noc_expert_feedback_input": true,
+          "production_gate_requires_external_evidence": true,
+          "operator_mapping_profile_template_precedes_contract_check": true,
+          "pilot_authorization_check_requires_authorization_file": true,
+          "operator_evidence_audit_requires_core_inputs": true,
+          "operator_evidence_audit_strict_fails_on_gaps": true,
+          "noc_expert_feedback_audit_requires_production_feedback": true,
+          "includes_rehearsal_bundle_command": true,
+          "evidence_pack_requires_external_submission_confirmation": true,
+          "evidence_pack_requires_pilot_authorization_metadata": true,
+          "evidence_pack_accepts_pilot_authorization_file": true,
+          "controlled_pilot_acceptance_requires_full_external_evidence": true,
+          "acceptance_requires_production_applicability_blockers_cleared": true,
+          "acceptance_requires_operator_evidence_audit": true,
+          "acceptance_requires_operator_evidence_strict_gate": true,
+          "acceptance_requires_operator_evidence_gap_report": true,
+          "acceptance_requires_noc_expert_feedback": true,
+          "acceptance_requires_pilot_authorization": true,
+          "acceptance_requires_pilot_authorization_check": true,
+          "acceptance_requires_controlled_pilot_go_no_go": true,
+          "acceptance_blocks_rehearsal_only_materials": true
+        }
+      }
+    },
+    {
+      "name": "noc_pilot_evidence_pack_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_evidence_pack_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "evidence_status": "ready_for_operator_handoff",
+        "blocking_items": [
+          "manifest_not_ready",
+          "sample_redaction_not_ready",
+          "profile_missing",
+          "sample_dir_missing",
+          "receipt_sample_missing",
+          "reachability_profile_missing",
+          "production_readiness_gate_not_applicable",
+          "operator_data_contract_check_not_ready",
+          "noc_receipt_contract_check_not_ready"
+        ],
+        "checks": {
+          "evidence_pack_generated": true,
+          "keeps_production_false_without_operator_inputs": true,
+          "includes_pilot_authorization_scope_diagnostics": true,
+          "tracks_bundle_blockers": true,
+          "tracks_contract_blocker": true,
+          "missing_operator_samples_expose_required_files": true,
+          "missing_operator_samples_expose_failed_dataset_details": true,
+          "missing_operator_samples_expose_failure_category_counts": true,
+          "contract_diagnostics_declares_evidence_boundary": true,
+          "contract_not_production_evidence_without_operator_samples": true,
+          "contract_external_sample_gap_blocks_readiness": true,
+          "tracks_receipt_contract_blocker": true,
+          "includes_bundle_profile_summary": true,
+          "includes_bundle_sample_summary": true,
+          "includes_bundle_receipt_summary": true,
+          "includes_bundle_readiness_failed_checks": true,
+          "includes_evidence_pack_command": true,
+          "includes_pilot_authorization_check_command": true,
+          "includes_production_demo_command": true,
+          "evidence_pack_command_confirms_external_submission": true,
+          "evidence_pack_command_includes_pilot_authorization_metadata": true,
+          "evidence_pack_command_accepts_pilot_authorization_file": true,
+          "demo_skipped_by_default": true,
+          "run_demo_requires_external_submission_confirmation": true,
+          "run_demo_requires_pilot_authorization_metadata": true,
+          "run_demo_reads_pilot_authorization_file_before_submission": true,
+          "run_demo_requires_operator_approved_authorization_file": true,
+          "run_demo_reads_bom_encoded_pilot_authorization_file": true,
+          "skip_redaction_blocks_evidence_pack": true,
+          "skip_receipt_closeout_blocks_evidence_pack": true
+        }
+      }
+    },
+    {
+      "name": "controlled_pilot_acceptance_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\controlled_pilot_acceptance_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "default_status": "waiting_for_operator_evidence",
+        "rehearsal_status": "waiting_for_operator_evidence",
+        "approved_authorization_status": "waiting_for_operator_evidence",
+        "blocked_demo_status": "waiting_for_operator_evidence",
+        "checks": {
+          "default_waits_for_operator_evidence": true,
+          "default_tracks_required_operator_inputs": true,
+          "default_includes_operator_evidence_gap_report": true,
+          "default_gap_report_has_category_owner_remediation": true,
+          "default_gap_report_lists_sample_candidates": true,
+          "default_exposes_top_level_owner_action_queue": true,
+          "default_top_level_gap_summary_counts_missing_inputs": true,
+          "default_gap_report_requires_noc_expert_feedback": true,
+          "default_keeps_production_false": true,
+          "baseline_gate_still_rehearsal_ready": true,
+          "rehearsal_bundle_not_accepted_as_production": true,
+          "approved_authorization_alone_not_enough": true,
+          "run_demo_requires_external_submission_confirmation": true,
+          "acceptance_report_has_go_no_go_checks": true,
+          "acceptance_report_exposes_authorization_scope": true
+        }
+      }
+    },
+    {
+      "name": "controlled_pilot_preflight_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\controlled_pilot_preflight_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "default_status": "waiting_for_operator_evidence",
+        "default_production_applicable": false,
+        "default_safe_to_run_external_submission": false,
+        "hard_stop_count": 10,
+        "dataset_count": 8,
+        "checks": {
+          "default_preflight_generated": true,
+          "default_is_read_only_and_non_submitting": true,
+          "default_keeps_production_false": true,
+          "baseline_rehearsal_ready_but_strict_gate_blocked": true,
+          "exposes_expected_hard_stops": true,
+          "owner_action_queue_present": true,
+          "dataset_checklist_complete": true,
+          "commands_split_run_now_from_blocked": true,
+          "commands_carry_expert_feedback_path": true,
+          "rehearsal_bundle_not_production_evidence": true,
+          "approved_authorization_alone_not_enough": true,
+          "evidence_pack_skips_demo": true,
+          "safety_boundary_is_explicit": true
+        }
+      }
+    },
+    {
+      "name": "noc_pilot_runbook_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_runbook_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "runbook_status": "ready_for_operator_handoff",
+        "controlled_pilot_status": "waiting_for_operator_evidence",
+        "phase_count": 6,
+        "hard_stop_count": 7,
+        "checks": {
+          "runbook_generated": true,
+          "keeps_production_false_without_operator_evidence": true,
+          "covers_required_pilot_phases": true,
+          "hard_stops_include_core_safety_conditions": true,
+          "preflight_includes_strict_evidence_audit": true,
+          "preflight_includes_controlled_acceptance": true,
+          "runbook_exposes_operator_gap_summary": true,
+          "blocks_external_submission_until_preflight": true
+        }
+      }
+    },
+    {
+      "name": "noc_pilot_evidence_archive_smoke",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_evidence_archive_smoke.json",
+      "details": {
+        "status": "ok",
+        "failed_checks": [],
+        "archive_status": "ready_for_operator_handoff_archive",
+        "production_applicable": false,
+        "external_submission_allowed": false,
+        "artifact_count": 33,
+        "hard_stop_count": 7,
+        "checks": {
+          "archive_generated": true,
+          "keeps_production_false_without_operator_evidence": true,
+          "indexes_core_artifacts": true,
+          "indexes_handoff_outbox_and_receipts": true,
+          "exposes_scorecard_business_metrics": true,
+          "exposes_operator_gap_counts": true,
+          "contract_diagnostics_declares_evidence_boundary": true,
+          "canonical_contract_not_production_evidence_without_operator_samples": true,
+          "contract_diagnostics_cross_references_sample_gap": true,
+          "operator_gap_preserves_owner_action_queue": true,
+          "archives_pilot_authorization_scope_diagnostics": true,
+          "authorization_scope_preserves_open_items": true,
+          "marks_local_rehearsal_not_production_evidence": true,
+          "references_runbook_hard_stops": true,
+          "links_acceptance_gate_and_evidence_pack": true,
+          "indexes_incident_evidence_graph_smoke": true,
+          "incident_evidence_graph_proves_traceability": true,
+          "incident_evidence_graph_not_production_evidence": true,
+          "archive_lists_incident_evidence_graph_command": true,
+          "indexes_operator_delivery_status": true,
+          "archive_lists_operator_delivery_status_commands": true,
+          "indexes_operator_mapping_profile_template_smoke": true,
+          "archive_lists_operator_mapping_profile_commands": true,
+          "preserves_operator_next_action": true
+        }
+      }
+    },
+    {
+      "name": "presentation_artifacts",
+      "ok": true,
+      "severity": "warning",
+      "evidence": "network_demo/docs",
+      "details": {
+        "artifacts": {
+          "network_demo\\docs\\competition_demo_report.md": true,
+          "network_demo\\docs\\competition_dashboard.html": true,
+          "network_demo\\docs\\business_value_scorecard.md": true,
+          "network_demo\\docs\\judge_walkthrough.md": true,
+          "network_demo\\docs\\competition_storyboard.md": true,
+          "network_demo\\docs\\judging_rubric_mapping.md": true,
+          "network_demo\\docs\\safety_and_governance.md": true,
+          "network_demo\\docs\\demo_script_3min.md": true,
+          "network_demo\\docs\\algorithm_whitepaper.md": true,
+          "network_demo\\docs\\tcegr_algorithm_benchmark.md": true,
+          "network_demo\\docs\\work_submission_readme.md": true,
+          "network_demo\\docs\\submission_index.md": true,
+          "network_demo\\docs\\platform_demo_entry_trace.md": true,
+          "network_demo\\docs\\llm_platform_trace_smoke.md": true
+        },
+        "docs_with_incident_graph": {
+          "network_demo\\docs\\judge_walkthrough.md": true,
+          "network_demo\\docs\\competition_storyboard.md": true,
+          "network_demo\\docs\\judging_rubric_mapping.md": true,
+          "network_demo\\docs\\safety_and_governance.md": true
+        },
+        "docs_with_production_boundary": {
+          "network_demo\\docs\\judge_walkthrough.md": true,
+          "network_demo\\docs\\competition_storyboard.md": true,
+          "network_demo\\docs\\judging_rubric_mapping.md": true,
+          "network_demo\\docs\\safety_and_governance.md": true
+        },
+        "required_boundary_terms_present": {
+          "noc_expert_feedback_production": true,
+          "noc_receipt_contract_check": true,
+          "operator_sample_mapping": true,
+          "production_applicable=false": true,
+          "real_operator_profile": true
+        },
+        "required_algorithm_terms_present": {
+          "cosight_actor_mcp": true,
+          "counterfactual_ablation": true,
+          "next_probes": true,
+          "tcegr": true,
+          "temporal_causal_evidence_graph_reasoner": true
+        }
+      }
+    },
+    {
+      "name": "example_profile_blocks_placeholder_production",
+      "ok": true,
+      "severity": "error",
+      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\profiles\\operator_noc_profile.example.json",
+      "details": {
+        "status": "failed",
+        "production_ready": false,
+        "warnings": 4,
+        "placeholder_warning_count": 3,
+        "operational_controls_ok": true
+      }
+    },
+    {
+      "name": "real_operator_profile",
+      "ok": false,
+      "severity": "warning",
+      "evidence": "not provided",
+      "details": {
+        "production_profile": null,
+        "message": "Pass --production-profile to verify a real operator integration profile."
+      }
+    },
+    {
+      "name": "operator_sample_mapping",
+      "ok": false,
+      "severity": "warning",
+      "evidence": "not provided",
+      "details": {
+        "sample_dir": null,
+        "message": "Pass --sample-dir with sanitized OSS/NMS/CMDB/ticket payload samples to prove the real_api field mapping can ingest operator data."
+      }
+    },
+    {
+      "name": "noc_receipt_contract_check",
+      "ok": false,
+      "severity": "warning",
+      "evidence": "not provided",
+      "details": {
+        "receipt_sample_path": null,
+        "message": "Pass --receipt-sample-path with sanitized external NOC receipts to prove ticket closeout is driven by operator approval, execution, and verification evidence."
+      }
+    },
+    {
+      "name": "noc_expert_feedback_production",
+      "ok": false,
+      "severity": "warning",
+      "evidence": "not provided",
+      "details": {
+        "expert_feedback_path": null,
+        "message": "Pass --expert-feedback-path with operator-approved NOC expert feedback and --require-expert-feedback to prove RCA, Top3 ranking, action governance, closeout decision, and false-dispatch risk were reviewed against real or pilot incidents."
+      }
+    }
+  ]
+}

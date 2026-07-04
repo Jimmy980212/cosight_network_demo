@@ -1,0 +1,183 @@
+{
+  "status": "ok",
+  "case_count": 7,
+  "failed_cases": [],
+  "checks": {
+    "missing_required_receipt_sample_blocks_gate": true,
+    "valid_required_receipt_sample_passes_gate_receipt_check": true,
+    "bad_receipt_contract_blocks_gate": true,
+    "receipt_redaction_leak_blocks_gate": true,
+    "grey_receipt_not_closeout_ready_blocks_gate": true,
+    "receipt_redaction_skip_blocks_production_gate": true,
+    "receipt_closeout_skip_blocks_production_gate": true
+  },
+  "cases": [
+    {
+      "case": "missing_required_receipt_sample_blocks_gate",
+      "status": "ok",
+      "expected": "gate fails when --require-receipt-sample is set without a receipt sample",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 1,
+        "failed_warnings": 2,
+        "receipt_ok": false,
+        "receipt_severity": "error",
+        "receipt_evidence": "not provided",
+        "receipt_status": null,
+        "contract_ready": null,
+        "closeout_ready": null,
+        "top_level_errors": [],
+        "redaction_finding_count": null,
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "valid_required_receipt_sample_passes_gate_receipt_check",
+      "status": "ok",
+      "expected": "valid closeout-ready receipts satisfy the gate receipt check without creating hard errors",
+      "readiness_gate": {
+        "gate_status": "warning",
+        "production_applicable": false,
+        "failed_errors": 0,
+        "failed_warnings": 2,
+        "receipt_ok": true,
+        "receipt_severity": "error",
+        "receipt_evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+        "receipt_status": "ok",
+        "contract_ready": true,
+        "closeout_ready": true,
+        "top_level_errors": [],
+        "redaction_finding_count": 0,
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "bad_receipt_contract_blocks_gate",
+      "status": "ok",
+      "expected": "gate fails when the provided receipt sample violates the receipt contract",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 3,
+        "failed_warnings": 2,
+        "receipt_ok": false,
+        "receipt_severity": "error",
+        "receipt_evidence": "<temporary_receipt_sample>",
+        "receipt_status": "failed",
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [],
+        "redaction_finding_count": 0,
+        "blocked_incidents": [
+          {
+            "incident_id": "INC-GATE-BAD-RECEIPT",
+            "closeout_blockers": [
+              "verification_receipts_missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "receipt_redaction_leak_blocks_gate",
+      "status": "ok",
+      "expected": "gate fails when external receipt samples leak email or secret-like content",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 2,
+        "failed_warnings": 2,
+        "receipt_ok": false,
+        "receipt_severity": "error",
+        "receipt_evidence": "<temporary_receipt_sample>",
+        "receipt_status": "failed",
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "redaction_scan_failed"
+        ],
+        "redaction_finding_count": 1,
+        "blocked_incidents": [
+          {
+            "incident_id": "INC-GATE-LEAKY-RECEIPT",
+            "closeout_blockers": [
+              "verification_receipts_missing"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "grey_receipt_not_closeout_ready_blocks_gate",
+      "status": "ok",
+      "expected": "gate fails when structurally valid grey-state receipts are not closeout-ready",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 1,
+        "failed_warnings": 2,
+        "receipt_ok": false,
+        "receipt_severity": "error",
+        "receipt_evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\approval_rejected.json",
+        "receipt_status": "failed",
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "closeout_ready_required_but_blocked"
+        ],
+        "redaction_finding_count": 0,
+        "blocked_incidents": [
+          {
+            "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+            "closeout_blockers": [
+              "verification_receipts_missing",
+              "approval_not_approved",
+              "execution_not_complete"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case": "receipt_redaction_skip_blocks_production_gate",
+      "status": "ok",
+      "expected": "gate fails when receipt redaction scanning is disabled",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 1,
+        "failed_warnings": 2,
+        "receipt_ok": true,
+        "receipt_severity": "error",
+        "receipt_evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+        "receipt_status": "ok",
+        "contract_ready": true,
+        "closeout_ready": true,
+        "top_level_errors": [],
+        "redaction_finding_count": 0,
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "receipt_closeout_skip_blocks_production_gate",
+      "status": "ok",
+      "expected": "gate fails when closeout-ready receipt validation is disabled",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "failed_errors": 1,
+        "failed_warnings": 2,
+        "receipt_ok": true,
+        "receipt_severity": "error",
+        "receipt_evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+        "receipt_status": "ok",
+        "contract_ready": true,
+        "closeout_ready": true,
+        "top_level_errors": [],
+        "redaction_finding_count": 0,
+        "blocked_incidents": []
+      }
+    }
+  ]
+}

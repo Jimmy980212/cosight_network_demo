@@ -1,0 +1,74 @@
+{
+  "status": "ok",
+  "bundle_status": "failed",
+  "production_applicable": false,
+  "bundle_dir": "<temporary_operator_onboarding_bundle>",
+  "profile_source": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\profiles\\operator_noc_profile.env.example.json",
+  "manifest_ready": true,
+  "sample_redaction_ready": true,
+  "sample_ready": true,
+  "reachability_ok": true,
+  "blocking_items": [
+    "profile_not_production_ready",
+    "expert_feedback_missing",
+    "production_readiness_gate_not_applicable"
+  ],
+  "checks": {
+    "bundle_checker_ran": true,
+    "manifest_passed": true,
+    "sample_redaction_passed": true,
+    "samples_passed": true,
+    "endpoints_reachable": true,
+    "receipt_contract_passed": true,
+    "expert_feedback_missing_visible": true,
+    "local_profile_blocked": true,
+    "gate_blocks_local_bundle": true,
+    "not_production_applicable": true
+  },
+  "profile": {
+    "status": "failed",
+    "production_ready": false,
+    "warnings": [
+      "data_sources uses placeholder or local URL 'http://127.0.0.1:50374' under --production.",
+      "handoff uses placeholder or local URL 'http://127.0.0.1:50376' under --production.",
+      "receipt uses placeholder or local URL 'http://127.0.0.1:50377' under --production."
+    ]
+  },
+  "manifest": {
+    "status": "ok",
+    "ready": true,
+    "manifest_path": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\network_demo_operator_bundle_pfkk_wey\\operator_onboarding_manifest.json",
+    "bundle_name": "operator_sanitized_noc_bundle",
+    "schema_version": "1.0",
+    "environment": "staging_or_sanitized_replay",
+    "data_classification": "sanitized",
+    "source_system_count": 5,
+    "retention_days": 30,
+    "errors": [],
+    "warnings": []
+  },
+  "sample_redaction": {
+    "status": "ok",
+    "ready": true,
+    "sample_dir": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\network_demo_operator_bundle_pfkk_wey\\samples",
+    "files_scanned": 8,
+    "finding_count": 0,
+    "findings": [],
+    "errors": []
+  },
+  "readiness_gate": {
+    "status": "failed",
+    "production_applicable": false,
+    "rehearsal_ready": false,
+    "summary": {
+      "total_checks": 21,
+      "passed": 19,
+      "failed_errors": 2,
+      "failed_warnings": 0
+    },
+    "failed_checks": [
+      "real_operator_profile",
+      "noc_expert_feedback_production"
+    ]
+  }
+}

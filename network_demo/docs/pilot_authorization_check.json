@@ -1,0 +1,141 @@
+{
+  "status": "failed",
+  "ready": false,
+  "reason": "pilot_authorization_missing",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "authorization_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json",
+  "authorization_file": {
+    "status": "ok",
+    "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json",
+    "schema_version": "noc_pilot_authorization.v1",
+    "values": {
+      "approval_id": null,
+      "window_start": null,
+      "window_end": null,
+      "approver": null
+    },
+    "scope": {
+      "environment": "staging_or_controlled_pilot",
+      "allowed_data_mode": "real_api",
+      "allowed_handoff_mode": "real_api",
+      "allowed_receipt_mode": "real_api",
+      "allowed_scenarios": [
+        "REPLACE_WITH_APPROVED_SCENARIO_ID_OR_ALL"
+      ],
+      "allowed_external_targets": [
+        "operator_ticket_system",
+        "operator_receipt_system"
+      ],
+      "allowed_action_modes": [
+        "manual_only_high_risk",
+        "automation_dry_run_only"
+      ]
+    },
+    "safety_controls": {
+      "operator_approved": false,
+      "redaction_checked": true,
+      "rollback_owner": "REPLACE_WITH_ROLLBACK_OWNER",
+      "emergency_stop_contact": "REPLACE_WITH_NOC_CONTACT_OR_BRIDGE"
+    },
+    "errors": [],
+    "placeholder_fields": [
+      "approval_id",
+      "window_start",
+      "window_end",
+      "approver"
+    ]
+  },
+  "scope": {
+    "environment": "staging_or_controlled_pilot",
+    "allowed_data_mode": "real_api",
+    "allowed_handoff_mode": "real_api",
+    "allowed_receipt_mode": "real_api",
+    "allowed_scenarios": [
+      "REPLACE_WITH_APPROVED_SCENARIO_ID_OR_ALL"
+    ],
+    "allowed_external_targets": [
+      "operator_ticket_system",
+      "operator_receipt_system"
+    ],
+    "allowed_action_modes": [
+      "manual_only_high_risk",
+      "automation_dry_run_only"
+    ]
+  },
+  "safety_controls": {
+    "operator_approved": false,
+    "redaction_checked": true,
+    "rollback_owner": "REPLACE_WITH_ROLLBACK_OWNER",
+    "emergency_stop_contact": "REPLACE_WITH_NOC_CONTACT_OR_BRIDGE"
+  },
+  "pilot_authorization": {
+    "required": true,
+    "allow_external_submission": true,
+    "approval_id": null,
+    "window_start": null,
+    "window_end": null,
+    "approver": null,
+    "source": "file",
+    "authorization_file": {
+      "status": "ok",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json",
+      "schema_version": "noc_pilot_authorization.v1",
+      "values": {
+        "approval_id": null,
+        "window_start": null,
+        "window_end": null,
+        "approver": null
+      },
+      "scope": {
+        "environment": "staging_or_controlled_pilot",
+        "allowed_data_mode": "real_api",
+        "allowed_handoff_mode": "real_api",
+        "allowed_receipt_mode": "real_api",
+        "allowed_scenarios": [
+          "REPLACE_WITH_APPROVED_SCENARIO_ID_OR_ALL"
+        ],
+        "allowed_external_targets": [
+          "operator_ticket_system",
+          "operator_receipt_system"
+        ],
+        "allowed_action_modes": [
+          "manual_only_high_risk",
+          "automation_dry_run_only"
+        ]
+      },
+      "safety_controls": {
+        "operator_approved": false,
+        "redaction_checked": true,
+        "rollback_owner": "REPLACE_WITH_ROLLBACK_OWNER",
+        "emergency_stop_contact": "REPLACE_WITH_NOC_CONTACT_OR_BRIDGE"
+      },
+      "errors": [],
+      "placeholder_fields": [
+        "approval_id",
+        "window_start",
+        "window_end",
+        "approver"
+      ]
+    },
+    "scenario_id": "CASE-5G-SPEED-DROP-001",
+    "ready": false,
+    "reason": "pilot_authorization_missing",
+    "missing_fields": [
+      "pilot_approval_id",
+      "pilot_window_start",
+      "pilot_window_end",
+      "pilot_approver"
+    ],
+    "errors": []
+  },
+  "errors": [],
+  "missing_fields": [
+    "pilot_approval_id",
+    "pilot_window_start",
+    "pilot_window_end",
+    "pilot_approver"
+  ],
+  "blocking_items": [
+    "pilot_authorization_missing"
+  ]
+}

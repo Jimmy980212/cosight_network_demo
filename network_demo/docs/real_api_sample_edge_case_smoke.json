@@ -1,0 +1,285 @@
+{
+  "status": "ok",
+  "case_count": 8,
+  "failed_cases": [],
+  "checks": {
+    "missing_dataset_sample": true,
+    "bad_alarm_mapping": true,
+    "readiness_gate_blocks_bad_mapping": true,
+    "operator_alias_field_mapping": true,
+    "readiness_gate_accepts_operator_alias_mapping": true,
+    "duplicate_record_quality_warning": true,
+    "out_of_order_timestamp_quality_warning": true,
+    "pagination_conflict_quality_warning": true
+  },
+  "cases": [
+    {
+      "case": "missing_dataset_sample",
+      "status": "ok",
+      "expected": "profile check fails and reports kpi_samples.json as missing",
+      "profile_check": {
+        "status": "failed",
+        "production_sample_ready": false,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [
+          "kpi_samples.json"
+        ],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 7,
+          "failed": 1,
+          "warnings": 0,
+          "precheck_errors": 1
+        },
+        "quality_summary": {
+          "page_conflicts": 0,
+          "duplicate_records": 0,
+          "out_of_order_timestamps": 0,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": [
+            "kpi_samples"
+          ]
+        },
+        "failed_datasets": [
+          "kpi_samples"
+        ],
+        "precheck_errors": [
+          "Missing external sample payloads: ['kpi_samples.json']."
+        ]
+      }
+    },
+    {
+      "case": "bad_alarm_mapping",
+      "status": "ok",
+      "expected": "profile check fails when alarm_events payload does not match the mapping profile",
+      "profile_check": {
+        "status": "failed",
+        "production_sample_ready": false,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 7,
+          "failed": 1,
+          "warnings": 0,
+          "precheck_errors": 0
+        },
+        "quality_summary": {
+          "page_conflicts": 0,
+          "duplicate_records": 0,
+          "out_of_order_timestamps": 0,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": [
+            "alarm_events"
+          ]
+        },
+        "failed_datasets": [
+          "alarm_events"
+        ],
+        "precheck_errors": []
+      }
+    },
+    {
+      "case": "readiness_gate_blocks_bad_mapping",
+      "status": "ok",
+      "expected": "production readiness gate fails through operator_sample_mapping",
+      "readiness_gate": {
+        "gate_status": "failed",
+        "production_applicable": false,
+        "operator_sample_mapping_ok": false,
+        "operator_sample_mapping_severity": "error",
+        "sample_status": "failed",
+        "failed_datasets": [
+          "alarm_events"
+        ],
+        "missing_files": []
+      }
+    },
+    {
+      "case": "operator_alias_field_mapping",
+      "status": "ok",
+      "expected": "profile check passes when KPI and alarm samples use operator alias fields and unit variants",
+      "profile": "operator_variant_aliases",
+      "alias_rows_touched": {
+        "kpi": {
+          "records": 37,
+          "baselines": 10
+        },
+        "alarm": {
+          "records": 25,
+          "correlation_rules": 6
+        }
+      },
+      "profile_check": {
+        "status": "ok",
+        "production_sample_ready": true,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 8,
+          "failed": 0,
+          "warnings": 0,
+          "precheck_errors": 0
+        },
+        "quality_summary": {
+          "page_conflicts": 0,
+          "duplicate_records": 0,
+          "out_of_order_timestamps": 0,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": []
+        },
+        "failed_datasets": [],
+        "precheck_errors": []
+      },
+      "dataset_statuses": {
+        "kpi_samples": "ok",
+        "alarm_events": "ok"
+      },
+      "timestamp_order_example": null
+    },
+    {
+      "case": "readiness_gate_accepts_operator_alias_mapping",
+      "status": "ok",
+      "expected": "production readiness gate accepts sanitized operator alias samples for operator_sample_mapping",
+      "profile": "operator_variant_aliases",
+      "readiness_gate": {
+        "gate_status": "warning",
+        "production_applicable": false,
+        "operator_sample_mapping_ok": true,
+        "operator_sample_mapping_severity": "error",
+        "sample_status": "ok",
+        "failed_datasets": [],
+        "missing_files": []
+      },
+      "contract_check": {
+        "status": "ok",
+        "failure_category_counts": {},
+        "warning_category_counts": {
+          "unmapped_vendor_field": 8
+        }
+      }
+    },
+    {
+      "case": "duplicate_record_quality_warning",
+      "status": "ok",
+      "expected": "profile check fails with fail_on_warnings when duplicate operator records are detected",
+      "profile_check": {
+        "status": "failed",
+        "production_sample_ready": false,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 8,
+          "failed": 0,
+          "warnings": 1,
+          "precheck_errors": 0
+        },
+        "quality_summary": {
+          "page_conflicts": 0,
+          "duplicate_records": 1,
+          "out_of_order_timestamps": 0,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": []
+        },
+        "failed_datasets": [],
+        "precheck_errors": []
+      },
+      "dataset_quality": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 1,
+        "duplicate_collections": [
+          "records"
+        ],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      }
+    },
+    {
+      "case": "out_of_order_timestamp_quality_warning",
+      "status": "ok",
+      "expected": "profile check fails with fail_on_warnings when time-series samples are out of order",
+      "profile_check": {
+        "status": "failed",
+        "production_sample_ready": false,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 8,
+          "failed": 0,
+          "warnings": 1,
+          "precheck_errors": 0
+        },
+        "quality_summary": {
+          "page_conflicts": 0,
+          "duplicate_records": 0,
+          "out_of_order_timestamps": 1,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": []
+        },
+        "failed_datasets": [],
+        "precheck_errors": []
+      },
+      "dataset_quality": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 1,
+        "out_of_order_collections": [
+          "records"
+        ],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      }
+    },
+    {
+      "case": "pagination_conflict_quality_warning",
+      "status": "ok",
+      "expected": "profile check fails with fail_on_warnings when real_api pagination conflicts are carried in samples",
+      "profile_check": {
+        "status": "failed",
+        "production_sample_ready": false,
+        "sample_dir": "<temporary_sanitized_sample_dir>",
+        "missing_files": [],
+        "dataset_count": 8,
+        "summary": {
+          "passed": 8,
+          "failed": 0,
+          "warnings": 1,
+          "precheck_errors": 0
+        },
+        "quality_summary": {
+          "page_conflicts": 1,
+          "duplicate_records": 0,
+          "out_of_order_timestamps": 0,
+          "invalid_timestamps": 0,
+          "non_object_records": 0,
+          "mapping_profile_unmatched": []
+        },
+        "failed_datasets": [],
+        "precheck_errors": []
+      },
+      "dataset_quality": {
+        "page_conflict_count": 1,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      }
+    }
+  ]
+}

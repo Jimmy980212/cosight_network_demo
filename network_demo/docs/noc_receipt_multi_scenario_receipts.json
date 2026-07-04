@@ -1,0 +1,1796 @@
+{
+  "schema_version": "noc_receipt_multi_scenario_replay.v1",
+  "evidence_boundary": "Generated from local DiagnosisWorkflow outputs for smoke testing; not production evidence.",
+  "receipts": [
+    {
+      "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 10:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-01",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "external_ticket_id": "NOC-CASE-5G-SPEED-DROP-001-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-02",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "external_ticket_id": "NOC-CASE-5G-SPEED-DROP-001-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-03",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "external_ticket_id": "NOC-CASE-5G-SPEED-DROP-001-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-04",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "external_ticket_id": "NOC-CASE-5G-SPEED-DROP-001-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-5G-SPEED-DROP-001-02",
+          "approval_id": "APR-CASE-5G-SPEED-DROP-001-02",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 10:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-01",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-01",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-02",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-02",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-03",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-03",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-03",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-04",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-04",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-04",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-05",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-05",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-05",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps > 250 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-06",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-06",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-07",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-07",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-08",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-08",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-08",
+          "result_state": "pass",
+          "metric_value": "PRB/CQI/SINR 指标恢复 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-09",
+          "verification_result_id": "VR-CASE-5G-SPEED-DROP-001-09",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-09",
+          "result_state": "pass",
+          "metric_value": "RRC/切换成功率恢复 passed in local replay",
+          "collected_at": "2026-06-17 10:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-5G-SPEED-DROP-001-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-RADIO-INTERFERENCE-002",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 11:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-RADIO-INTERFERENCE-002-01",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-01",
+          "external_ticket_id": "NOC-CASE-RADIO-INTERFERENCE-002-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 11:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-INTERFERENCE-002-02",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-02",
+          "external_ticket_id": "NOC-CASE-RADIO-INTERFERENCE-002-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 11:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-INTERFERENCE-002-03",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-03",
+          "external_ticket_id": "NOC-CASE-RADIO-INTERFERENCE-002-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 11:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-INTERFERENCE-002-04",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-04",
+          "external_ticket_id": "NOC-CASE-RADIO-INTERFERENCE-002-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 11:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-RADIO-INTERFERENCE-002-01",
+          "approval_id": "APR-CASE-RADIO-INTERFERENCE-002-01",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-01",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 11:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-RADIO-INTERFERENCE-002-02",
+          "approval_id": "APR-CASE-RADIO-INTERFERENCE-002-02",
+          "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 11:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-01",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-01",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-02",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-02",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-03",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-03",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-03",
+          "result_state": "pass",
+          "metric_value": "prb_utilization_pct < 75 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-04",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-04",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-04",
+          "result_state": "pass",
+          "metric_value": "sinr_avg_db > 15 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-05",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-05",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-05",
+          "result_state": "pass",
+          "metric_value": "cqi_avg > 9 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-06",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-06",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-07",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-07",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-08",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-08",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-08",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-INTERFERENCE-002-09",
+          "verification_result_id": "VR-CASE-RADIO-INTERFERENCE-002-09",
+          "checkpoint_id": "VERIFY-CASE-RADIO-INTERFERENCE-002-09",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 11:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-INTERFERENCE-002-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-MOBILITY-PARAM-003",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 14:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-MOBILITY-PARAM-003-01",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-01",
+          "external_ticket_id": "NOC-CASE-MOBILITY-PARAM-003-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 14:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-MOBILITY-PARAM-003-02",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-02",
+          "external_ticket_id": "NOC-CASE-MOBILITY-PARAM-003-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 14:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-MOBILITY-PARAM-003-03",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-03",
+          "external_ticket_id": "NOC-CASE-MOBILITY-PARAM-003-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 14:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-MOBILITY-PARAM-003-04",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-04",
+          "external_ticket_id": "NOC-CASE-MOBILITY-PARAM-003-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 14:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-MOBILITY-PARAM-003-01",
+          "approval_id": "APR-CASE-MOBILITY-PARAM-003-01",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-01",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 14:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-MOBILITY-PARAM-003-02",
+          "approval_id": "APR-CASE-MOBILITY-PARAM-003-02",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 14:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-MOBILITY-PARAM-003-04",
+          "approval_id": "APR-CASE-MOBILITY-PARAM-003-04",
+          "work_order_id": "WO-CASE-MOBILITY-PARAM-003-04",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 14:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-01",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-01",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-02",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-02",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-03",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-03",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-03",
+          "result_state": "pass",
+          "metric_value": "handover_success_rate_pct > 97.5 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-04",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-04",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-04",
+          "result_state": "pass",
+          "metric_value": "drop_rate_pct < 0.4 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-05",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-05",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-05",
+          "result_state": "pass",
+          "metric_value": "rrc_success_rate_pct > 98.5 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-06",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-06",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-07",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-07",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-08",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-08",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-MOBILITY-PARAM-003-09",
+          "verification_result_id": "VR-CASE-MOBILITY-PARAM-003-09",
+          "checkpoint_id": "VERIFY-CASE-MOBILITY-PARAM-003-09",
+          "result_state": "pass",
+          "metric_value": "无线链路失败告警清除 passed in local replay",
+          "collected_at": "2026-06-17 14:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-MOBILITY-PARAM-003-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-NEIGHBOR-MISSING-004",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 15:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-NEIGHBOR-MISSING-004-01",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-01",
+          "external_ticket_id": "NOC-CASE-NEIGHBOR-MISSING-004-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 15:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-NEIGHBOR-MISSING-004-02",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-02",
+          "external_ticket_id": "NOC-CASE-NEIGHBOR-MISSING-004-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 15:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-NEIGHBOR-MISSING-004-03",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-03",
+          "external_ticket_id": "NOC-CASE-NEIGHBOR-MISSING-004-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 15:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-NEIGHBOR-MISSING-004-04",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-04",
+          "external_ticket_id": "NOC-CASE-NEIGHBOR-MISSING-004-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 15:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-NEIGHBOR-MISSING-004-01",
+          "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-01",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-01",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 15:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-NEIGHBOR-MISSING-004-02",
+          "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-02",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 15:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-NEIGHBOR-MISSING-004-04",
+          "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-04",
+          "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-04",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 15:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-01",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-01",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-02",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-02",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-03",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-03",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-03",
+          "result_state": "pass",
+          "metric_value": "handover_success_rate_pct > 97.5 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-04",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-04",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-04",
+          "result_state": "pass",
+          "metric_value": "drop_rate_pct < 0.4 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-05",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-05",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-05",
+          "result_state": "pass",
+          "metric_value": "rrc_success_rate_pct > 98.5 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-06",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-06",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-07",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-07",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-08",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-08",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-NEIGHBOR-MISSING-004-09",
+          "verification_result_id": "VR-CASE-NEIGHBOR-MISSING-004-09",
+          "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-09",
+          "result_state": "pass",
+          "metric_value": "无线链路失败告警清除 passed in local replay",
+          "collected_at": "2026-06-17 15:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-NEIGHBOR-MISSING-004-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-RADIO-CAPACITY-005",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 16:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-RADIO-CAPACITY-005-01",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-01",
+          "external_ticket_id": "NOC-CASE-RADIO-CAPACITY-005-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 16:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-CAPACITY-005-02",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-02",
+          "external_ticket_id": "NOC-CASE-RADIO-CAPACITY-005-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 16:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-CAPACITY-005-03",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-03",
+          "external_ticket_id": "NOC-CASE-RADIO-CAPACITY-005-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 16:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-RADIO-CAPACITY-005-04",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-04",
+          "external_ticket_id": "NOC-CASE-RADIO-CAPACITY-005-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 16:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-RADIO-CAPACITY-005-01",
+          "approval_id": "APR-CASE-RADIO-CAPACITY-005-01",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-01",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 16:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        },
+        {
+          "receipt_id": "R-APR-CASE-RADIO-CAPACITY-005-02",
+          "approval_id": "APR-CASE-RADIO-CAPACITY-005-02",
+          "work_order_id": "WO-CASE-RADIO-CAPACITY-005-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 16:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-01",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-01",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-02",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-02",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-03",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-03",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-03",
+          "result_state": "pass",
+          "metric_value": "prb_utilization_pct < 75 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-04",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-04",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-04",
+          "result_state": "pass",
+          "metric_value": "sinr_avg_db > 15 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-05",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-05",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-05",
+          "result_state": "pass",
+          "metric_value": "cqi_avg > 9 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-06",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-06",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-07",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-07",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-08",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-08",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-08",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-RADIO-CAPACITY-005-09",
+          "verification_result_id": "VR-CASE-RADIO-CAPACITY-005-09",
+          "checkpoint_id": "VERIFY-CASE-RADIO-CAPACITY-005-09",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 16:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-RADIO-CAPACITY-005-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-TRANSPORT-MULTICELL-006",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 17:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-TRANSPORT-MULTICELL-006-01",
+          "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-01",
+          "external_ticket_id": "NOC-CASE-TRANSPORT-MULTICELL-006-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 17:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-TRANSPORT-MULTICELL-006-02",
+          "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-02",
+          "external_ticket_id": "NOC-CASE-TRANSPORT-MULTICELL-006-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 17:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-TRANSPORT-MULTICELL-006-03",
+          "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-03",
+          "external_ticket_id": "NOC-CASE-TRANSPORT-MULTICELL-006-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 17:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-TRANSPORT-MULTICELL-006-04",
+          "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-04",
+          "external_ticket_id": "NOC-CASE-TRANSPORT-MULTICELL-006-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 17:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-TRANSPORT-MULTICELL-006-02",
+          "approval_id": "APR-CASE-TRANSPORT-MULTICELL-006-02",
+          "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 17:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-01",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-01",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-02",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-02",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-03",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-03",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-03",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-04",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-04",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-04",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-05",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-05",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-05",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps > 250 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-06",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-06",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-06",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-07",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-07",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-07",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-08",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-08",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-08",
+          "result_state": "pass",
+          "metric_value": "PRB/CQI/SINR 指标恢复 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-TRANSPORT-MULTICELL-006-09",
+          "verification_result_id": "VR-CASE-TRANSPORT-MULTICELL-006-09",
+          "checkpoint_id": "VERIFY-CASE-TRANSPORT-MULTICELL-006-09",
+          "result_state": "pass",
+          "metric_value": "RRC/切换成功率恢复 passed in local replay",
+          "collected_at": "2026-06-17 17:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-TRANSPORT-MULTICELL-006-09"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-UPF-LATENCY-007",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 19:00:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-UPF-LATENCY-007-01",
+          "work_order_id": "WO-CASE-UPF-LATENCY-007-01",
+          "external_ticket_id": "NOC-CASE-UPF-LATENCY-007-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 19:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-UPF-LATENCY-007-02",
+          "work_order_id": "WO-CASE-UPF-LATENCY-007-02",
+          "external_ticket_id": "NOC-CASE-UPF-LATENCY-007-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 19:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-UPF-LATENCY-007-03",
+          "work_order_id": "WO-CASE-UPF-LATENCY-007-03",
+          "external_ticket_id": "NOC-CASE-UPF-LATENCY-007-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 19:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-UPF-LATENCY-007-04",
+          "work_order_id": "WO-CASE-UPF-LATENCY-007-04",
+          "external_ticket_id": "NOC-CASE-UPF-LATENCY-007-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 19:00:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-UPF-LATENCY-007-02",
+          "approval_id": "APR-CASE-UPF-LATENCY-007-02",
+          "work_order_id": "WO-CASE-UPF-LATENCY-007-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 19:00:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-01",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-01",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-02",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-02",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-03",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-03",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-03",
+          "result_state": "pass",
+          "metric_value": "core_latency_ms < 15 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-04",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-04",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-04",
+          "result_state": "pass",
+          "metric_value": "upf_cpu_utilization_pct < 75 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-05",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-05",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-05",
+          "result_state": "pass",
+          "metric_value": "pdu_session_success_rate_pct > 98.5 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-06",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-06",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-06",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps > 220 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-07",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-07",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-07",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-08",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-08",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-09",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-09",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-09",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-09"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-10",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-10",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-10",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-10"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-UPF-LATENCY-007-11",
+          "verification_result_id": "VR-CASE-UPF-LATENCY-007-11",
+          "checkpoint_id": "VERIFY-CASE-UPF-LATENCY-007-11",
+          "result_state": "pass",
+          "metric_value": "PRB/CQI/SINR 指标恢复 passed in local replay",
+          "collected_at": "2026-06-17 19:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-UPF-LATENCY-007-11"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-ALARM-SUPPRESSED-008",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 20:00:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-ALARM-SUPPRESSED-008-01",
+          "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-01",
+          "external_ticket_id": "NOC-CASE-ALARM-SUPPRESSED-008-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ALARM-SUPPRESSED-008-02",
+          "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-02",
+          "external_ticket_id": "NOC-CASE-ALARM-SUPPRESSED-008-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ALARM-SUPPRESSED-008-03",
+          "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-03",
+          "external_ticket_id": "NOC-CASE-ALARM-SUPPRESSED-008-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:00:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ALARM-SUPPRESSED-008-04",
+          "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-04",
+          "external_ticket_id": "NOC-CASE-ALARM-SUPPRESSED-008-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:00:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-ALARM-SUPPRESSED-008-04",
+          "approval_id": "APR-CASE-ALARM-SUPPRESSED-008-04",
+          "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-04",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 20:00:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-01",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-01",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-02",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-02",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-03",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-03",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-03",
+          "result_state": "pass",
+          "metric_value": "rrc_success_rate_pct > 98 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-04",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-04",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-04",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps > 220 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-05",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-05",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-05",
+          "result_state": "pass",
+          "metric_value": "cell_oper_state == enabled passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-06",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-06",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-06",
+          "result_state": "pass",
+          "metric_value": "no suppressed service-impacting alarm passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-07",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-07",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-07",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-08",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-08",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-09",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-09",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-09",
+          "result_state": "pass",
+          "metric_value": "cell_oper_state == enabled passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-09"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-10",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-10",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-10",
+          "result_state": "pass",
+          "metric_value": "RRC 成功率恢复 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-10"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ALARM-SUPPRESSED-008-11",
+          "verification_result_id": "VR-CASE-ALARM-SUPPRESSED-008-11",
+          "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-11",
+          "result_state": "pass",
+          "metric_value": "无新增客户投诉 passed in local replay",
+          "collected_at": "2026-06-17 20:00:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ALARM-SUPPRESSED-008-11"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-FALSE-ALARM-009",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 20:45:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-FALSE-ALARM-009-01",
+          "work_order_id": "WO-CASE-FALSE-ALARM-009-01",
+          "external_ticket_id": "NOC-CASE-FALSE-ALARM-009-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:45:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-FALSE-ALARM-009-02",
+          "work_order_id": "WO-CASE-FALSE-ALARM-009-02",
+          "external_ticket_id": "NOC-CASE-FALSE-ALARM-009-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:45:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-FALSE-ALARM-009-03",
+          "work_order_id": "WO-CASE-FALSE-ALARM-009-03",
+          "external_ticket_id": "NOC-CASE-FALSE-ALARM-009-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:45:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-FALSE-ALARM-009-04",
+          "work_order_id": "WO-CASE-FALSE-ALARM-009-04",
+          "external_ticket_id": "NOC-CASE-FALSE-ALARM-009-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 20:45:00"
+        }
+      ],
+      "approval_receipts": [],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-01",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-01",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-02",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-02",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-03",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-03",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-03",
+          "result_state": "pass",
+          "metric_value": "no critical_or_major_alarm for 15 minutes passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-04",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-04",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-04",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps within 10% of baseline passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-05",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-05",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-05",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-06",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-06",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-06",
+          "result_state": "pass",
+          "metric_value": "complaint_count == 0 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-07",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-07",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-07",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-08",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-08",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-09",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-09",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-09",
+          "result_state": "pass",
+          "metric_value": "无新增 major/critical 告警 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-09"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-10",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-10",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-10",
+          "result_state": "pass",
+          "metric_value": "KPI 保持基线附近 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-10"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-FALSE-ALARM-009-11",
+          "verification_result_id": "VR-CASE-FALSE-ALARM-009-11",
+          "checkpoint_id": "VERIFY-CASE-FALSE-ALARM-009-11",
+          "result_state": "pass",
+          "metric_value": "投诉量为 0 passed in local replay",
+          "collected_at": "2026-06-17 20:45:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-FALSE-ALARM-009-11"
+          ]
+        }
+      ]
+    },
+    {
+      "incident_id": "INC-CASE-ENTERPRISE-SLA-010",
+      "source_system": "multi_scenario_replay_noc",
+      "captured_at": "2026-06-17 21:30:00",
+      "evidence_boundary": "local_replay_only_not_production_evidence",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-ENTERPRISE-SLA-010-01",
+          "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-01",
+          "external_ticket_id": "NOC-CASE-ENTERPRISE-SLA-010-0001",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 21:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ENTERPRISE-SLA-010-02",
+          "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-02",
+          "external_ticket_id": "NOC-CASE-ENTERPRISE-SLA-010-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 21:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ENTERPRISE-SLA-010-03",
+          "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-03",
+          "external_ticket_id": "NOC-CASE-ENTERPRISE-SLA-010-0003",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 21:30:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-ENTERPRISE-SLA-010-04",
+          "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-04",
+          "external_ticket_id": "NOC-CASE-ENTERPRISE-SLA-010-0004",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 21:30:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-ENTERPRISE-SLA-010-02",
+          "approval_id": "APR-CASE-ENTERPRISE-SLA-010-02",
+          "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-02",
+          "decision": "approved",
+          "approved_by": "multi-scenario replay duty lead",
+          "approved_at": "2026-06-17 21:30:00",
+          "approval_note": "Local replay approval for multi-scenario closeout smoke; not production evidence."
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-01",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-01",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-01",
+          "result_state": "pass",
+          "metric_value": "确认故障对象与时间窗匹配 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-01"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-02",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-02",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-02",
+          "result_state": "pass",
+          "metric_value": "确认首要证据链成立 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-02"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-03",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-03",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-03",
+          "result_state": "pass",
+          "metric_value": "core_latency_ms < 15 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-03"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-04",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-04",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-04",
+          "result_state": "pass",
+          "metric_value": "upf_cpu_utilization_pct < 75 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-04"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-05",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-05",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-05",
+          "result_state": "pass",
+          "metric_value": "pdu_session_success_rate_pct > 98.5 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-05"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-06",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-06",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-06",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps > 220 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-06"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-07",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-07",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-07",
+          "result_state": "pass",
+          "metric_value": "无新增 critical 传输告警 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-07"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-08",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-08",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-08",
+          "result_state": "pass",
+          "metric_value": "投诉量不再增加 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-08"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-09",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-09",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-09",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms < 10 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-09"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-10",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-10",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-10",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct < 0.1 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-10"
+          ]
+        },
+        {
+          "receipt_id": "R-VR-CASE-ENTERPRISE-SLA-010-11",
+          "verification_result_id": "VR-CASE-ENTERPRISE-SLA-010-11",
+          "checkpoint_id": "VERIFY-CASE-ENTERPRISE-SLA-010-11",
+          "result_state": "pass",
+          "metric_value": "PRB/CQI/SINR 指标恢复 passed in local replay",
+          "collected_at": "2026-06-17 21:30:00",
+          "source_system": "multi_scenario_replay_noc",
+          "evidence_refs": [
+            "REPLAY-CASE-ENTERPRISE-SLA-010-11"
+          ]
+        }
+      ]
+    }
+  ]
+}

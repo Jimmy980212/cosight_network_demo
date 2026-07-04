@@ -1,0 +1,53 @@
+{
+  "mode": "local_json",
+  "status": "ok",
+  "incident_id": "INC-CASE-RADIO-INTERFERENCE-002",
+  "submitted_count": 20,
+  "failed_count": 0,
+  "outbox_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002",
+  "summary_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\submission_summary.json",
+  "results": [
+    {
+      "resource": "work_orders",
+      "status": "ok",
+      "count": 4,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\work_orders.json"
+    },
+    {
+      "resource": "approval_requests",
+      "status": "ok",
+      "count": 2,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\approval_requests.json"
+    },
+    {
+      "resource": "manual_dispatches",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\manual_dispatches.json"
+    },
+    {
+      "resource": "automation_dry_run",
+      "status": "ok",
+      "count": 2,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\automation_dry_run.json"
+    },
+    {
+      "resource": "customer_update",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\customer_update.json"
+    },
+    {
+      "resource": "verification_plan",
+      "status": "ok",
+      "count": 9,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\verification_plan.json"
+    },
+    {
+      "resource": "audit_packet",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-RADIO-INTERFERENCE-002\\audit_packet.json"
+    }
+  ]
+}

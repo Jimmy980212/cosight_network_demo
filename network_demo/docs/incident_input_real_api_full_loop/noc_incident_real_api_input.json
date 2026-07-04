@@ -1,0 +1,12 @@
+{
+  "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "city": "南京",
+  "district": "鼓楼区",
+  "cell_id": "NJ-GL-001-5G-01",
+  "site_id": "NJ-GL-001",
+  "ne_id": "PTN-NJ-GL-AGG-01",
+  "service": "5G eMBB",
+  "incident_time": "2026-06-17 10:00:00",
+  "description": "NOC incident input for 5G downlink speed drop, requiring RCA and governed closeout."
+}

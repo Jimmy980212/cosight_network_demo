@@ -1,0 +1,29 @@
+{
+  "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+  "source_system": "mock_noc_ticket_bridge",
+  "captured_at": "2026-06-17 10:47:00",
+  "work_order_receipts": [
+    {
+      "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-02-REJECTED",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+      "external_ticket_id": "NOC-WO-20260617-0002",
+      "status": "not_executed",
+      "execution_status": "not_executed",
+      "owner_acknowledgement": false,
+      "owner_acknowledged_at": null
+    }
+  ],
+  "approval_receipts": [
+    {
+      "receipt_id": "R-APR-CASE-5G-SPEED-DROP-001-02-REJECTED",
+      "approval_id": "APR-CASE-5G-SPEED-DROP-001-02",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+      "decision": "rejected",
+      "approved_by": "NOC bridge duty lead",
+      "approved_at": "2026-06-17 10:46:00",
+      "approval_note": "传输回退路径容量证据不足，暂不批准 VLAN 5101 回退，要求补充链路利用率和保护路径容量截图。",
+      "source_system": "mock_noc_approval"
+    }
+  ],
+  "verification_receipts": []
+}

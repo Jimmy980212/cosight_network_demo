@@ -1,0 +1,52 @@
+{
+  "status": "ok",
+  "output_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template",
+  "force": true,
+  "files_written": [
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_onboarding_manifest.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\README.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples\\README.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\README.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\expert_feedback\\README.md"
+  ],
+  "files_skipped": [],
+  "required_sample_files": [
+    "kpi_samples.json",
+    "alarm_events.json",
+    "topology.json",
+    "config_snapshots.json",
+    "tickets.json",
+    "fault_cases.json",
+    "business_impact.json",
+    "action_policy.json"
+  ],
+  "required_receipt_sample_files": [
+    "noc_receipts.json"
+  ],
+  "required_expert_feedback_files": [
+    "noc_expert_feedback.json"
+  ],
+  "required_pilot_authorization_files": [
+    "pilot_authorization.json"
+  ],
+  "preflight_commands": [
+    {
+      "name": "bundle_check",
+      "purpose": "Validate manifest, profile, samples, redaction, receipts, and strict production gate blockers.",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_onboarding_bundle_check.py --bundle-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template --check-env"
+    },
+    {
+      "name": "operator_evidence_intake_audit_strict",
+      "purpose": "Fail fast when any production-required operator evidence is missing before pilot execution.",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_evidence_intake_audit.py --bundle-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template --profile D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json --sample-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples --receipt-sample-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\noc_receipts.json --expert-feedback-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\expert_feedback\\noc_expert_feedback.json --pilot-authorization-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json --check-env --fail-on-gaps"
+    },
+    {
+      "name": "controlled_pilot_acceptance",
+      "purpose": "Run the NOC go/no-go gate without external submission; use this before enabling --run-demo.",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_controlled_pilot_acceptance.py --bundle-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template --profile D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json --sample-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples --receipt-sample-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\noc_receipts.json --expert-feedback-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\expert_feedback\\noc_expert_feedback.json --pilot-authorization-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json --check-env"
+    }
+  ],
+  "next_command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_onboarding_bundle_check.py --bundle-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template --check-env"
+}

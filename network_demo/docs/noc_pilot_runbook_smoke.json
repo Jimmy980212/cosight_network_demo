@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "runbook_generated": true,
+    "keeps_production_false_without_operator_evidence": true,
+    "covers_required_pilot_phases": true,
+    "hard_stops_include_core_safety_conditions": true,
+    "preflight_includes_strict_evidence_audit": true,
+    "preflight_includes_controlled_acceptance": true,
+    "runbook_exposes_operator_gap_summary": true,
+    "blocks_external_submission_until_preflight": true
+  },
+  "runbook_status": "ready_for_operator_handoff",
+  "controlled_pilot_status": "waiting_for_operator_evidence",
+  "phase_count": 6,
+  "hard_stop_count": 7
+}

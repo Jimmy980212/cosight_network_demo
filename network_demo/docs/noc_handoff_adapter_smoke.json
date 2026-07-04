@@ -1,0 +1,169 @@
+{
+  "status": "ok",
+  "errors": [],
+  "base_url": "http://127.0.0.1:45547",
+  "workflow": {
+    "scenario_id": "CASE-5G-SPEED-DROP-001",
+    "primary_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+    "has_noc_handoff": true,
+    "has_handoff_submission": true,
+    "handoff_submission_status": "ok",
+    "has_verification_closeout": true,
+    "audit_packet_update_ready": true,
+    "closeout_state": "pending_manual_owner_execution"
+  },
+  "expected_handoff_total": 20,
+  "received_total": 20,
+  "received_counts": {
+    "work_orders": 4,
+    "approval_requests": 1,
+    "manual_dispatches": 1,
+    "automation_dry_run": 3,
+    "customer_update": 1,
+    "verification_plan": 9,
+    "audit_packet": 1
+  },
+  "handoff_submission": {
+    "mode": "real_api",
+    "status": "ok",
+    "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+    "submitted_count": 20,
+    "failed_count": 0,
+    "endpoint_count": 7,
+    "results": [
+      {
+        "resource": "work_orders",
+        "status": "ok",
+        "count": 4,
+        "accepted_count": 4,
+        "endpoint": "http://127.0.0.1:45547/work-orders",
+        "response": {
+          "status": "accepted",
+          "resource": "work_orders",
+          "endpoint": "/work-orders",
+          "received_count": 4,
+          "submission_ids": [
+            "MOCK-WO-0001",
+            "MOCK-WO-0002",
+            "MOCK-WO-0003",
+            "MOCK-WO-0004"
+          ]
+        }
+      },
+      {
+        "resource": "approval_requests",
+        "status": "ok",
+        "count": 1,
+        "accepted_count": 1,
+        "endpoint": "http://127.0.0.1:45547/approval-requests",
+        "response": {
+          "status": "accepted",
+          "resource": "approval_requests",
+          "endpoint": "/approval-requests",
+          "received_count": 1,
+          "submission_ids": [
+            "MOCK-APR-0001"
+          ]
+        }
+      },
+      {
+        "resource": "manual_dispatches",
+        "status": "ok",
+        "count": 1,
+        "accepted_count": 1,
+        "endpoint": "http://127.0.0.1:45547/manual-dispatches",
+        "response": {
+          "status": "accepted",
+          "resource": "manual_dispatches",
+          "endpoint": "/manual-dispatches",
+          "received_count": 1,
+          "submission_ids": [
+            "MOCK-DISP-0001"
+          ]
+        }
+      },
+      {
+        "resource": "automation_dry_run",
+        "status": "ok",
+        "count": 3,
+        "accepted_count": 3,
+        "endpoint": "http://127.0.0.1:45547/automation-dry-run",
+        "response": {
+          "status": "accepted",
+          "resource": "automation_dry_run",
+          "endpoint": "/automation-dry-run",
+          "received_count": 3,
+          "submission_ids": [
+            "MOCK-DRY-0001",
+            "MOCK-DRY-0002",
+            "MOCK-DRY-0003"
+          ]
+        }
+      },
+      {
+        "resource": "customer_update",
+        "status": "ok",
+        "count": 1,
+        "accepted_count": 1,
+        "endpoint": "http://127.0.0.1:45547/customer-updates",
+        "response": {
+          "status": "accepted",
+          "resource": "customer_update",
+          "endpoint": "/customer-updates",
+          "received_count": 1,
+          "submission_ids": [
+            "MOCK-CUS-0001"
+          ]
+        }
+      },
+      {
+        "resource": "verification_plan",
+        "status": "ok",
+        "count": 9,
+        "accepted_count": 9,
+        "endpoint": "http://127.0.0.1:45547/verification-plans",
+        "response": {
+          "status": "accepted",
+          "resource": "verification_plan",
+          "endpoint": "/verification-plans",
+          "received_count": 9,
+          "submission_ids": [
+            "MOCK-VER-0001",
+            "MOCK-VER-0002",
+            "MOCK-VER-0003",
+            "MOCK-VER-0004",
+            "MOCK-VER-0005",
+            "MOCK-VER-0006",
+            "MOCK-VER-0007",
+            "MOCK-VER-0008",
+            "MOCK-VER-0009"
+          ]
+        }
+      },
+      {
+        "resource": "audit_packet",
+        "status": "ok",
+        "count": 1,
+        "accepted_count": 1,
+        "endpoint": "http://127.0.0.1:45547/audit-packets",
+        "response": {
+          "status": "accepted",
+          "resource": "audit_packet",
+          "endpoint": "/audit-packets",
+          "received_count": 1,
+          "submission_ids": [
+            "MOCK-AUD-0001"
+          ]
+        }
+      }
+    ]
+  },
+  "verification_closeout": {
+    "has_verification_closeout": true,
+    "verification_result_count": 9,
+    "ticket_closeout_action_count": 4,
+    "audit_packet_update_ready": true,
+    "closeout_state": "pending_manual_owner_execution",
+    "ready_for_auto_closure": false
+  }
+}

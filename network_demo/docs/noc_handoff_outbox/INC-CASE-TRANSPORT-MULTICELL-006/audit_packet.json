@@ -1,0 +1,49 @@
+{
+  "audit_packet_id": "AUD-CASE-TRANSPORT-MULTICELL-006",
+  "status": "ready",
+  "incident_id": "INC-CASE-TRANSPORT-MULTICELL-006",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "KPI 同窗出现 backhaul_latency_ms 与 packet_loss_pct 显著升高",
+    "同窗口命中传输丢包与时延告警",
+    "拓扑服务链存在 degraded/congested 传输链路",
+    "配置/变更记录显示业务 VLAN 5206 存在临时迁移或路径调整",
+    "受影响服务链经过 PTN-NJ-GL-AGG-02",
+    "工单时间与故障窗口对齐",
+    "历史案例 HIST-20260512-003 与当前症状相似，根因为 Temporary traffic migration overloaded aggregation link.，相似度 1.0",
+    "历史案例 HIST-20260615-018 与当前症状相似，根因为 Temporary traffic migration overloaded the shared aggregation uplink.，相似度 1.0",
+    "知识库存在 transport_congestion 的标准处置剧本和回退方案",
+    "知识库存在 transport_congestion 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

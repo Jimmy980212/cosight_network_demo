@@ -1,0 +1,433 @@
+{
+  "metadata": {
+    "dataset": "network_alarm_events",
+    "version": "1.0",
+    "scenario_id": "CASE-5G-SPEED-DROP-001",
+    "description": "Synthetic alarm events for 5G site and transport diagnostics.",
+    "timezone": "Asia/Shanghai"
+  },
+  "records": [
+    {
+      "alarm_id": "ALM-20260617-0001",
+      "timestamp": "2026-06-17 09:42:16",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-001",
+      "site_id": "NJ-GL-001",
+      "cell_id": "NJ-GL-001-5G-01",
+      "alarm_name": "NR Cell DL PRB Utilization High",
+      "probable_cause": "Traffic surge or scheduler congestion",
+      "description": "Downlink PRB utilization exceeded 90% for 3 consecutive periods.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0002",
+      "timestamp": "2026-06-17 09:47:05",
+      "clear_time": null,
+      "severity": "critical",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-01",
+      "site_id": "NJ-GL-001",
+      "cell_id": null,
+      "alarm_name": "Backhaul Packet Loss High",
+      "probable_cause": "Transport link congestion or optical degradation",
+      "description": "Packet loss on aggregation link exceeded 2%. Affected access ring includes NJ-GL-001.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0003",
+      "timestamp": "2026-06-17 09:48:21",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-01",
+      "site_id": "NJ-GL-001",
+      "cell_id": null,
+      "alarm_name": "Backhaul Latency High",
+      "probable_cause": "Queue congestion on aggregation uplink",
+      "description": "One-way latency increased above 40 ms on service VLAN 5101.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0004",
+      "timestamp": "2026-06-17 10:02:33",
+      "clear_time": null,
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-001",
+      "site_id": "NJ-GL-001",
+      "cell_id": "NJ-GL-001-5G-01",
+      "alarm_name": "Average CQI Degradation",
+      "probable_cause": "Radio quality degradation or interference",
+      "description": "Average CQI dropped below configured threshold.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0005",
+      "timestamp": "2026-06-17 08:12:44",
+      "clear_time": "2026-06-17 08:24:10",
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-002",
+      "site_id": "NJ-GL-002",
+      "cell_id": "NJ-GL-002-5G-01",
+      "alarm_name": "Xn Link Intermittent",
+      "probable_cause": "Neighbor signaling jitter",
+      "description": "Transient Xn link jitter. Cleared before the target incident window.",
+      "status": "cleared"
+    },
+    {
+      "alarm_id": "ALM-20260617-0101",
+      "timestamp": "2026-06-17 10:56:12",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-002",
+      "site_id": "NJ-GL-002",
+      "cell_id": "NJ-GL-002-5G-01",
+      "alarm_name": "Average SINR Degradation",
+      "probable_cause": "External interference or radio quality degradation",
+      "description": "Average SINR dropped below 8 dB while backhaul KPIs remained near baseline.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0102",
+      "timestamp": "2026-06-17 10:59:44",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-002",
+      "site_id": "NJ-GL-002",
+      "cell_id": "NJ-GL-002-5G-01",
+      "alarm_name": "NR Uplink Interference High",
+      "probable_cause": "External interference source",
+      "description": "Interference over thermal threshold exceeded 9 dB on the target sector.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0201",
+      "timestamp": "2026-06-17 14:02:18",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-XW-003",
+      "site_id": "NJ-XW-003",
+      "cell_id": "NJ-XW-003-5G-02",
+      "alarm_name": "Handover Success Rate Low",
+      "probable_cause": "Mobility parameter change or neighbor relation issue",
+      "description": "Handover success rate fell below 90% after a mobility parameter adjustment.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0202",
+      "timestamp": "2026-06-17 14:05:03",
+      "clear_time": null,
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-XW-003",
+      "site_id": "NJ-XW-003",
+      "cell_id": "NJ-XW-003-5G-02",
+      "alarm_name": "Radio Link Failure Increase",
+      "probable_cause": "Delayed handover at cell edge",
+      "description": "Radio link failures increased near the shared border with neighbor cells.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0301",
+      "timestamp": "2026-06-17 15:02:08",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-QH-004",
+      "site_id": "NJ-QH-004",
+      "cell_id": "NJ-QH-004-5G-03",
+      "alarm_name": "Handover Success Rate Low",
+      "probable_cause": "Neighbor relation or mobility parameter regression",
+      "description": "Handover success rate fell below threshold after neighbor relation cleanup.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0302",
+      "timestamp": "2026-06-17 15:04:16",
+      "clear_time": null,
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-QH-004",
+      "site_id": "NJ-QH-004",
+      "cell_id": "NJ-QH-004-5G-03",
+      "alarm_name": "Radio Link Failure Increase",
+      "probable_cause": "Missing neighbor relation at cell border",
+      "description": "Radio link failures increased for users moving from Qinhuai scenic area to adjacent site.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0401",
+      "timestamp": "2026-06-17 15:58:21",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-JN-005",
+      "site_id": "NJ-JN-005",
+      "cell_id": "NJ-JN-005-5G-01",
+      "alarm_name": "NR Cell DL PRB Utilization High",
+      "probable_cause": "Event-hour load concentration or scheduler congestion",
+      "description": "Downlink PRB utilization exceeded 95% during event ingress peak.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0402",
+      "timestamp": "2026-06-17 16:01:34",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-JN-005",
+      "site_id": "NJ-JN-005",
+      "cell_id": "NJ-JN-005-5G-01",
+      "alarm_name": "Average SINR Degradation",
+      "probable_cause": "Dense crowd radio quality degradation",
+      "description": "Average SINR dropped below 8 dB while transport latency remained near baseline.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0403",
+      "timestamp": "2026-06-17 16:03:07",
+      "clear_time": null,
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-JN-005",
+      "site_id": "NJ-JN-005",
+      "cell_id": "NJ-JN-005-5G-01",
+      "alarm_name": "Average CQI Degradation",
+      "probable_cause": "Radio quality degradation under high load",
+      "description": "CQI degradation aligned with user-density surge near the exhibition center.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0501",
+      "timestamp": "2026-06-17 16:52:11",
+      "clear_time": null,
+      "severity": "critical",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-02",
+      "site_id": "NJ-GL-006",
+      "cell_id": null,
+      "alarm_name": "Backhaul Packet Loss High",
+      "probable_cause": "Aggregation uplink congestion after traffic migration",
+      "description": "Packet loss on aggregation link exceeded 2% for VLAN 5206 and adjacent business chains.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0502",
+      "timestamp": "2026-06-17 16:53:28",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-02",
+      "site_id": "NJ-GL-006",
+      "cell_id": null,
+      "alarm_name": "Backhaul Latency High",
+      "probable_cause": "Queue congestion on aggregation uplink",
+      "description": "One-way latency exceeded 40 ms on the shared aggregation path.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0503",
+      "timestamp": "2026-06-17 17:01:19",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-GL-006",
+      "site_id": "NJ-GL-006",
+      "cell_id": "NJ-GL-006-5G-02",
+      "alarm_name": "NR Cell DL PRB Utilization High",
+      "probable_cause": "Secondary symptom caused by transport impairment",
+      "description": "DL PRB remained high while service-chain latency and packet loss were abnormal.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0701",
+      "timestamp": "2026-06-17 18:27:18",
+      "clear_time": null,
+      "severity": "critical",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-02",
+      "site_id": "NJ-JY-007",
+      "cell_id": null,
+      "alarm_name": "UPF User Plane Latency High",
+      "probable_cause": "N6/GTP-U queue congestion",
+      "description": "UPF user-plane latency exceeded 30 ms for enterprise slice traffic while RAN and backhaul indicators remained normal.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0702",
+      "timestamp": "2026-06-17 18:28:04",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-02",
+      "site_id": "NJ-JY-007",
+      "cell_id": null,
+      "alarm_name": "UPF CPU Utilization High",
+      "probable_cause": "UPF user-plane processing pressure",
+      "description": "UPF CPU utilization exceeded 85% after N6 QoS policy update.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0703",
+      "timestamp": "2026-06-17 18:31:22",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-02",
+      "site_id": "NJ-JY-007",
+      "cell_id": null,
+      "alarm_name": "N6 Interface Congestion",
+      "probable_cause": "N6 QoS profile throttling enterprise traffic",
+      "description": "N6 queue utilization exceeded 90% and GTP-U retransmission increased for VLAN 5707.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-0901",
+      "timestamp": "2026-06-17 20:14:12",
+      "clear_time": "2026-06-17 20:22:40",
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-YH-009",
+      "site_id": "NJ-YH-009",
+      "cell_id": "NJ-YH-009-5G-01",
+      "alarm_name": "NR Cell PRB Utilization Early Warning",
+      "probable_cause": "Short burst load fluctuation below escalation threshold",
+      "description": "A single minor RAN early-warning alarm appeared while throughput, packet loss, and user complaints remained normal.",
+      "status": "cleared"
+    },
+    {
+      "alarm_id": "ALM-20260617-0801",
+      "timestamp": "2026-06-17 19:24:18",
+      "clear_time": null,
+      "severity": "minor",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-PK-008",
+      "site_id": "NJ-PK-008",
+      "cell_id": "NJ-PK-008-5G-01",
+      "alarm_name": "Alarm Suppression Profile Active",
+      "probable_cause": "Maintenance suppression profile masked service-impacting cell outage alarms",
+      "description": "Only the suppression profile event remained visible while the cell carried almost no traffic and RRC access collapsed.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-1001",
+      "timestamp": "2026-06-17 20:56:10",
+      "clear_time": null,
+      "severity": "critical",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-03",
+      "site_id": "NJ-JY-010",
+      "cell_id": null,
+      "alarm_name": "UPF User Plane Latency High",
+      "probable_cause": "Platinum enterprise slice N6 queue congestion",
+      "description": "UPF user-plane latency exceeded enterprise SLA threshold for the financial-city platinum slice.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-1002",
+      "timestamp": "2026-06-17 20:57:36",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-03",
+      "site_id": "NJ-JY-010",
+      "cell_id": null,
+      "alarm_name": "N6 Interface Congestion",
+      "probable_cause": "Enterprise SLA jitter after strict QoS policy update",
+      "description": "N6 queue utilization exceeded 88% and latency jitter breached the platinum-slice SLA guardrail.",
+      "status": "active"
+    },
+    {
+      "alarm_id": "ALM-20260617-1003",
+      "timestamp": "2026-06-17 21:01:05",
+      "clear_time": null,
+      "severity": "major",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-03",
+      "site_id": "NJ-JY-010",
+      "cell_id": null,
+      "alarm_name": "UPF CPU Utilization High",
+      "probable_cause": "UPF policy enforcement pressure on enterprise private-network traffic",
+      "description": "UPF CPU remained above 85% after the platinum-slice SLA policing profile was activated.",
+      "status": "active"
+    }
+  ],
+  "correlation_rules": [
+    {
+      "rule_id": "CORR-BH-001",
+      "name": "Backhaul impairment dominates throughput degradation",
+      "primary_alarm_names": [
+        "Backhaul Packet Loss High",
+        "Backhaul Latency High"
+      ],
+      "secondary_alarm_names": [
+        "NR Cell DL PRB Utilization High",
+        "Average CQI Degradation"
+      ],
+      "reason": "When transport packet loss and latency alarms occur before or during throughput degradation, transport should be ranked before pure radio congestion."
+    },
+    {
+      "rule_id": "CORR-RAN-001",
+      "name": "Radio congestion candidate",
+      "primary_alarm_names": [
+        "NR Cell DL PRB Utilization High"
+      ],
+      "secondary_alarm_names": [
+        "Average CQI Degradation"
+      ],
+      "reason": "High PRB utilization with user growth and CQI/SINR decline indicates possible radio congestion or interference."
+    },
+    {
+      "rule_id": "CORR-RAN-INT-002",
+      "name": "Radio interference dominates when transport is clean",
+      "primary_alarm_names": [
+        "NR Uplink Interference High",
+        "Average SINR Degradation"
+      ],
+      "secondary_alarm_names": [
+        "Average CQI Degradation"
+      ],
+      "reason": "SINR/CQI degradation with normal transport latency and packet loss indicates a radio-quality or interference-led root cause."
+    },
+    {
+      "rule_id": "CORR-MOB-003",
+      "name": "Mobility parameter change candidate",
+      "primary_alarm_names": [
+        "Handover Success Rate Low"
+      ],
+      "secondary_alarm_names": [
+        "Radio Link Failure Increase"
+      ],
+      "reason": "Handover degradation shortly after a mobility change should rank a parameter or neighbor-relation issue before transport causes."
+    },
+    {
+      "rule_id": "CORR-CORE-004",
+      "name": "Core UPF user-plane impairment dominates when backhaul is clean",
+      "primary_alarm_names": [
+        "UPF User Plane Latency High",
+        "N6 Interface Congestion"
+      ],
+      "secondary_alarm_names": [
+        "UPF CPU Utilization High"
+      ],
+      "reason": "When UPF/N6 alarms and core latency KPIs rise while transport packet loss and backhaul latency remain normal, core user-plane latency should rank before transport or radio causes."
+    },
+    {
+      "rule_id": "CORR-RAN-SUP-005",
+      "name": "Alarm suppression hides service-impacting cell outage",
+      "primary_alarm_names": [
+        "Alarm Suppression Profile Active"
+      ],
+      "secondary_alarm_names": [
+        "Cell Unavailable Heartbeat Missing"
+      ],
+      "reason": "When severe KPI collapse is paired with an active alarm suppression profile and no corresponding major/critical service alarm, NOC should treat it as a masked outage rather than a low-impact warning."
+    }
+  ]
+}

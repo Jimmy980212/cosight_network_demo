@@ -1,0 +1,12 @@
+{
+  "status": "ready",
+  "audience": "customer_care",
+  "priority": "P2",
+  "customer_statement": "南京玄武区NJ-XW-003-5G-02 周边在 2026-06-17 14:00:00 出现业务质量波动，当前已按 P2 事件由 NOC 协同相关专业处理。初步方向为 mobility_parameter，正在执行证据复核、处置和恢复验证。",
+  "internal_bridge_note": "根因：切换参数变更导致移动性指标劣化；优先级：P2；影响用户估算：280。",
+  "do_not_disclose": [
+    "内部网元编号",
+    "变更单细节",
+    "未审批处置动作"
+  ]
+}

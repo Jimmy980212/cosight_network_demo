@@ -1,0 +1,19 @@
+[
+  {
+    "approval_id": "APR-CASE-ALARM-SUPPRESSED-008-04",
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-04",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "无线维护",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `alarm_suppressed_outage` 使用 owner `监控值班` 的策略。; 命中维护/故障窗口：MW-20260617-PK-RAN-SUPPRESSION",
+    "rollback_prerequisites": [
+      "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+      "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+      "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+    ]
+  }
+]

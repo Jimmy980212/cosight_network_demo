@@ -1,0 +1,29 @@
+{
+  "schema_version": "noc_pilot_authorization.v1",
+  "approval_id": "REHEARSAL-PILOT-AUTH-001",
+  "approver": "REHEARSAL_NOC_CHANGE_MANAGER",
+  "window_start": "2026-06-22T09:41:07.427669+00:00",
+  "window_end": "2027-06-22T09:46:07.427669+00:00",
+  "scope": {
+    "environment": "sanitized_rehearsal_only",
+    "allowed_data_mode": "real_api",
+    "allowed_handoff_mode": "real_api",
+    "allowed_receipt_mode": "real_api",
+    "allowed_scenarios": [
+      "CASE-5G-SPEED-DROP-001"
+    ],
+    "allowed_external_targets": [
+      "operator_ticket_system",
+      "operator_receipt_system"
+    ]
+  },
+  "safety_controls": {
+    "operator_approved": true,
+    "redaction_checked": true,
+    "rollback_owner": "REHEARSAL_NOC_ROLLBACK_OWNER",
+    "emergency_stop_contact": "REHEARSAL_NOC_BRIDGE"
+  },
+  "rehearsal_only": true,
+  "production_applicable": false,
+  "notes": "This file is generated for sanitized NOC pilot rehearsal only. Do not use it as real operator authorization."
+}

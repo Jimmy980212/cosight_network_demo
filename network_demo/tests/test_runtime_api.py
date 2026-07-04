@@ -1,0 +1,376 @@
+from __future__ import annotations
+
+import io
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+import zipfile
+from pathlib import Path
+
+from network_demo.runtime_api.manager import RuntimeManager
+from network_demo.runtime_api.serve import create_http_server
+
+
+class RuntimeApiTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.repo_root = Path(self.tmp.name)
+        self.docs_dir = self.repo_root / "network_demo" / "docs"
+        self.docs_dir.mkdir(parents=True)
+        self.scorecard = self.docs_dir / "scorecard.json"
+        self.scorecard.write_text('{"status":"original"}\n', encoding="utf-8")
+        self.package_dir = self.repo_root / "minimal_package"
+        self._write_minimal_package(self.package_dir)
+
+        self.server = create_http_server(
+            host="127.0.0.1",
+            port=0,
+            repo_root=self.repo_root,
+            promote_to_docs=False,
+        )
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        host, port = self.server.server_address
+        self.base_url = f"http://{host}:{port}"
+
+    def tearDown(self) -> None:
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+        self.tmp.cleanup()
+
+    def _write_minimal_package(self, root: Path) -> None:
+        data_dir = root / "data"
+        data_dir.mkdir(parents=True)
+        scenario = {
+            "scenario_id": "CASE-RUNTIME-001",
+            "name": "Runtime API smoke scenario",
+            "affected_object": "CELL-RUNTIME-001",
+            "city": "Demo City",
+            "district": "Demo District",
+            "site_id": "SITE-RUNTIME",
+            "ne_id": "NE-RUNTIME",
+            "service": "5G",
+            "incident_time": "2026-07-04T10:00:00+08:00",
+            "start_time": "2026-07-04T09:30:00+08:00",
+            "end_time": "2026-07-04T10:30:00+08:00",
+            "diagnosis_pattern": "runtime_api_smoke",
+            "expected_root_cause": "runtime input package accepted",
+            "expected_root_cause_keywords": ["runtime", "package"],
+        }
+        files = {
+            "manifest.json": {
+                "schema_version": "netsight.data_package.v1",
+                "package_id": "pkg-runtime-001",
+                "name": "Minimal runtime package",
+                "created_at": "2026-07-04T10:00:00+08:00",
+                "data_boundary": "synthetic_or_sanitized_replay",
+                "production_applicable": False,
+            },
+            "scenario_catalog.json": {"scenarios": [scenario]},
+            "data/kpi_samples.json": {
+                "records": [
+                    {
+                        "timestamp": "2026-07-04T09:45:00+08:00",
+                        "city": "Demo City",
+                        "district": "Demo District",
+                        "site_id": "SITE-RUNTIME",
+                        "cell_id": "CELL-RUNTIME-001",
+                        "dl_throughput_mbps": 8.2,
+                        "prb_utilization_pct": 91.5,
+                        "backhaul_latency_ms": 65,
+                        "packet_loss_pct": 2.3,
+                    }
+                ]
+            },
+            "data/alarm_events.json": {
+                "records": [
+                    {
+                        "alarm_id": "ALM-RUNTIME-001",
+                        "timestamp": "2026-07-04T09:48:00+08:00",
+                        "severity": "major",
+                        "domain": "transport",
+                        "ne_id": "NE-RUNTIME",
+                        "site_id": "SITE-RUNTIME",
+                        "alarm_name": "Runtime demo alarm",
+                        "probable_cause": "transport congestion",
+                        "status": "active",
+                    }
+                ]
+            },
+            "data/topology.json": {
+                "service_chains": [
+                    {
+                        "cell_id": "CELL-RUNTIME-001",
+                        "service": "5G",
+                        "service_vlan": "VLAN-100",
+                        "path": ["gNodeB", "transport", "UPF"],
+                    }
+                ]
+            },
+            "data/config_snapshots.json": {
+                "snapshots": [
+                    {
+                        "snapshot_id": "CFG-RUNTIME-001",
+                        "timestamp": "2026-07-04T09:40:00+08:00",
+                        "ne_id": "NE-RUNTIME",
+                        "cell_id": "CELL-RUNTIME-001",
+                        "parameters": {"qos_profile": "gold"},
+                    }
+                ],
+                "change_records": [
+                    {
+                        "change_id": "CHG-RUNTIME-001",
+                        "timestamp": "2026-07-04T09:35:00+08:00",
+                        "domain": "transport",
+                        "ne_id": "NE-RUNTIME",
+                        "title": "QoS policy update",
+                        "description": "Runtime smoke package config change",
+                        "risk_level": "low",
+                        "status": "completed",
+                        "expected_impact": "none",
+                    }
+                ],
+            },
+            "data/tickets.json": {
+                "records": [
+                    {
+                        "ticket_id": "TCK-RUNTIME-001",
+                        "created_at": "2026-07-04T09:50:00+08:00",
+                        "type": "incident",
+                        "city": "Demo City",
+                        "district": "Demo District",
+                        "service": "5G",
+                        "description": "Runtime API smoke ticket",
+                        "status": "open",
+                    }
+                ]
+            },
+            "data/business_impact.json": {
+                "records": [
+                    {
+                        "scenario_id": "CASE-RUNTIME-001",
+                        "affected_users": 120,
+                        "business_priority": "P2",
+                        "sla_risk": 0.7,
+                        "mttr_saved_minutes": 18,
+                    }
+                ]
+            },
+        }
+        for relative, payload in files.items():
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _zip_package(self, source: Path) -> bytes:
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(source.rglob("*")):
+                if path.is_file():
+                    archive.write(path, path.relative_to(source).as_posix())
+        return buffer.getvalue()
+
+    def _request_json(self, method: str, path: str, payload: dict | None = None) -> dict:
+        data = None if payload is None else json.dumps(payload).encode("utf-8")
+        request = urllib.request.Request(
+            f"{self.base_url}{path}",
+            data=data,
+            method=method,
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def _upload_zip(self, source: Path) -> dict:
+        request = urllib.request.Request(
+            f"{self.base_url}/packages/upload",
+            data=self._zip_package(source),
+            method="POST",
+            headers={
+                "Content-Type": "application/zip",
+                "X-Package-Filename": "minimal-runtime-package.zip",
+            },
+        )
+        with urllib.request.urlopen(request, timeout=10) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    def _write_adapter_stub(self, relative: str) -> None:
+        script = self.repo_root / relative
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text(
+            "\n".join(
+                [
+                    "from __future__ import annotations",
+                    "import json",
+                    "import os",
+                    "from pathlib import Path",
+                    "artifact_dir = Path(os.environ['NETWORK_DEMO_RUNTIME_ARTIFACTS_DIR'])",
+                    "artifact_dir.mkdir(parents=True, exist_ok=True)",
+                    "marker = artifact_dir / 'adapter_invocations.jsonl'",
+                    f"record = {{'script': {relative!r}, 'run_dir': os.environ.get('NETWORK_DEMO_RUNTIME_RUN_DIR')}}",
+                    "with marker.open('a', encoding='utf-8') as handle:",
+                    "    handle.write(json.dumps(record, ensure_ascii=False) + '\\n')",
+                    "print(json.dumps({'status': 'ok', 'script': record['script']}, ensure_ascii=False))",
+                ]
+            ),
+            encoding="utf-8",
+        )
+
+    def test_health_reports_local_runtime_boundary(self) -> None:
+        payload = self._request_json("GET", "/health")
+
+        self.assertEqual(payload["status"], "ok")
+        self.assertFalse(payload["production_applicable"])
+        self.assertFalse(payload["promote_to_docs"])
+        self.assertIn("network_demo/runtime_runs", payload["runtime_root"])
+
+    def test_validate_accepts_directory_package_and_rejects_missing_required_files(self) -> None:
+        valid = self._request_json("POST", "/packages/validate", {"package_path": str(self.package_dir)})
+
+        self.assertTrue(valid["valid"], valid)
+        self.assertEqual(valid["scenario_count"], 1)
+        self.assertEqual(valid["scenarios"][0]["scenario_id"], "CASE-RUNTIME-001")
+        self.assertFalse(valid["manifest"]["production_applicable"])
+        optional_paths = {item["path"] for item in valid["optional_files"]}
+        self.assertIn("data/expert_labels.json", optional_paths)
+
+        broken = self.repo_root / "broken_package"
+        shutil.copytree(self.package_dir, broken)
+        (broken / "data" / "alarm_events.json").unlink()
+
+        invalid = self._request_json("POST", "/packages/validate", {"package_path": str(broken)})
+
+        self.assertFalse(invalid["valid"])
+        self.assertIn("data/alarm_events.json", "\n".join(invalid["errors"]))
+
+    def test_upload_run_events_and_artifacts_do_not_overwrite_docs_by_default(self) -> None:
+        before_scorecard = self.scorecard.read_text(encoding="utf-8")
+        uploaded = self._upload_zip(self.package_dir)
+
+        self.assertTrue(uploaded["validation"]["valid"], uploaded)
+        package_id = uploaded["package"]["package_id"]
+
+        packages = self._request_json("GET", "/packages")
+        self.assertEqual([item["package_id"] for item in packages["packages"]], [package_id])
+
+        run = self._request_json(
+            "POST",
+            "/runs",
+            {
+                "package_id": package_id,
+                "dry_run": True,
+                "scenario_scope": "single",
+                "scenario_id": "CASE-RUNTIME-001",
+                "run_benchmark": True,
+                "run_gate": True,
+                "run_final_check": True,
+            },
+        )
+
+        self.assertEqual(run["status"], "completed")
+        self.assertEqual(run["production_applicable"], False)
+        run_id = run["run_id"]
+        run_dir = self.repo_root / "network_demo" / "runtime_runs" / run_id
+        self.assertTrue((run_dir / "input" / "manifest.json").is_file())
+        self.assertTrue((run_dir / "artifacts" / "run_summary.json").is_file())
+        self.assertEqual(self.scorecard.read_text(encoding="utf-8"), before_scorecard)
+
+        status = self._request_json("GET", f"/runs/{run_id}")
+        self.assertEqual(status["status"], "completed")
+        self.assertTrue(status["config"]["run_benchmark"])
+
+        events = self._request_json("GET", f"/runs/{run_id}/events")
+        event_names = [item["event"] for item in events["events"]]
+        self.assertIn("package_validated", event_names)
+        self.assertIn("dry_run_completed", event_names)
+
+        artifacts = self._request_json("GET", f"/runs/{run_id}/artifacts")
+        artifact_names = {item["name"] for item in artifacts["artifacts"]}
+        self.assertIn("run_summary.json", artifact_names)
+        self.assertIn("run_summary.md", artifact_names)
+
+        artifact_id = next(item["artifact_id"] for item in artifacts["artifacts"] if item["name"] == "run_summary.json")
+        artifact = self._request_json("GET", f"/artifacts/{artifact_id}")
+        self.assertEqual(artifact["run_id"], run_id)
+        self.assertEqual(artifact["summary"]["scenario_count"], 1)
+        self.assertFalse(artifact["summary"]["production_applicable"])
+
+    def test_promote_adapter_run_invokes_existing_python_scripts(self) -> None:
+        expected_scripts = [
+            "network_demo/run_competition_demo.py",
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+            "network_demo/evaluation/run_dataset_realism_audit.py",
+            "network_demo/evaluation/run_production_readiness_gate.py",
+            "network_demo/evaluation/run_final_award_check.py",
+        ]
+        for relative in expected_scripts:
+            self._write_adapter_stub(relative)
+
+        manager = RuntimeManager(
+            self.repo_root,
+            promote_to_docs=True,
+            python_executable=sys.executable,
+        )
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+        run = manager.start_run(
+            {
+                "package_id": package.package_id,
+                "dry_run": False,
+                "scenario_scope": "single",
+                "scenario_id": "CASE-RUNTIME-001",
+                "run_benchmark": True,
+                "run_gate": True,
+                "run_final_check": True,
+            }
+        )
+
+        self.assertEqual(run.status, "completed")
+        marker = run.run_dir / "artifacts" / "adapter_invocations.jsonl"
+        self.assertTrue(marker.is_file())
+        invocations = [
+            json.loads(line)["script"]
+            for line in marker.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual(invocations, expected_scripts)
+        events = [item["event"] for item in run.events]
+        self.assertIn("python_adapter_completed", events)
+        artifact_names = {item["name"] for item in run.artifacts}
+        self.assertIn("adapter_run_competition_demo.json", artifact_names)
+        self.assertIn("adapter_run_final_award_check.json", artifact_names)
+
+    def test_smoke_cli_exits_zero_against_temp_repo(self) -> None:
+        script = Path(__file__).resolve().parents[1] / "runtime_api" / "serve.py"
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-X",
+                "utf8",
+                str(script),
+                "--smoke",
+                "--repo-root",
+                str(self.repo_root),
+            ],
+            cwd=Path(__file__).resolve().parents[2],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            encoding="utf-8",
+            errors="replace",
+        )
+
+        self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
+        self.assertIn('"status": "ok"', completed.stdout)
+        self.assertIn('"production_applicable": false', completed.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

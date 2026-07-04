@@ -1,0 +1,243 @@
+{
+  "status": "ok",
+  "bundle_dir": "<temporary_operator_onboarding_bundle>",
+  "case_count": 5,
+  "failed_cases": [],
+  "cases": [
+    {
+      "case": "missing_manifest",
+      "status": "ok",
+      "expected": "bundle check fails when operator_onboarding_manifest.json is missing",
+      "bundle_status": "failed",
+      "blocking_items": [
+        "manifest_not_ready",
+        "profile_not_production_ready",
+        "receipt_sample_missing",
+        "production_readiness_gate_not_applicable"
+      ],
+      "manifest": {
+        "status": "missing",
+        "ready": false,
+        "errors": [
+          "manifest_missing"
+        ],
+        "warnings": []
+      },
+      "sample_redaction": {
+        "status": "ok",
+        "ready": true,
+        "finding_count": 0,
+        "findings": []
+      },
+      "sample_ready": true,
+      "receipts": {
+        "status": "missing",
+        "ready": false,
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "receipt_sample_missing"
+        ],
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "unsafe_health_method",
+      "status": "ok",
+      "expected": "bundle check fails when manifest allows a mutating health-check method",
+      "bundle_status": "failed",
+      "blocking_items": [
+        "manifest_not_ready",
+        "profile_not_production_ready",
+        "receipt_sample_missing",
+        "production_readiness_gate_not_applicable"
+      ],
+      "manifest": {
+        "status": "failed",
+        "ready": false,
+        "errors": [
+          "health_check_policy.allowed_methods_contains_unsafe_POST"
+        ],
+        "warnings": []
+      },
+      "sample_redaction": {
+        "status": "ok",
+        "ready": true,
+        "finding_count": 0,
+        "findings": []
+      },
+      "sample_ready": true,
+      "receipts": {
+        "status": "missing",
+        "ready": false,
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "receipt_sample_missing"
+        ],
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "sample_redaction_leak",
+      "status": "ok",
+      "expected": "bundle check fails when sanitized samples contain secrets, contact data, subscriber identifiers, MAC/IP, internal hostnames, or precise location data",
+      "bundle_status": "failed",
+      "blocking_items": [
+        "sample_redaction_not_ready",
+        "profile_not_production_ready",
+        "receipt_sample_missing",
+        "production_readiness_gate_not_applicable"
+      ],
+      "manifest": {
+        "status": "ok",
+        "ready": true,
+        "errors": [],
+        "warnings": []
+      },
+      "sample_redaction": {
+        "status": "failed",
+        "ready": false,
+        "finding_count": 10,
+        "findings": [
+          {
+            "path": "tickets.json.api_key",
+            "kind": "sensitive_key_value",
+            "detail": "secret-like key has a non-redacted value"
+          },
+          {
+            "path": "tickets.json.support_email",
+            "kind": "email_like_value",
+            "detail": "sample contains an email-like value"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.imsi",
+            "kind": "subscriber_identifier_like_value",
+            "detail": "sample contains a raw subscriber/device identifier"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.imei",
+            "kind": "subscriber_identifier_like_value",
+            "detail": "sample contains a raw subscriber/device identifier"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.access_mac",
+            "kind": "mac_like_value",
+            "detail": "sample contains a raw MAC address"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.user_plane_ipv6",
+            "kind": "ipv6_like_value",
+            "detail": "sample contains a raw IPv6 address"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.source_host",
+            "kind": "internal_host_like_value",
+            "detail": "sample contains a raw internal hostname"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.site_latitude",
+            "kind": "location_like_value",
+            "detail": "sample contains a raw location, address, or coordinate value"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.site_longitude",
+            "kind": "location_like_value",
+            "detail": "sample contains a raw location, address, or coordinate value"
+          },
+          {
+            "path": "tickets.json.raw_subscriber_trace.site_address",
+            "kind": "location_like_value",
+            "detail": "sample contains a raw location, address, or coordinate value"
+          }
+        ]
+      },
+      "sample_ready": true,
+      "receipts": {
+        "status": "missing",
+        "ready": false,
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "receipt_sample_missing"
+        ],
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "missing_receipt_sample",
+      "status": "ok",
+      "expected": "bundle check blocks pilot onboarding when no external NOC receipt sample is supplied",
+      "bundle_status": "failed",
+      "blocking_items": [
+        "profile_not_production_ready",
+        "receipt_sample_missing",
+        "production_readiness_gate_not_applicable"
+      ],
+      "manifest": {
+        "status": "ok",
+        "ready": true,
+        "errors": [],
+        "warnings": []
+      },
+      "sample_redaction": {
+        "status": "ok",
+        "ready": true,
+        "finding_count": 0,
+        "findings": []
+      },
+      "sample_ready": true,
+      "receipts": {
+        "status": "missing",
+        "ready": false,
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "receipt_sample_missing"
+        ],
+        "blocked_incidents": []
+      }
+    },
+    {
+      "case": "bad_receipt_sample",
+      "status": "ok",
+      "expected": "bundle check blocks pilot onboarding when external NOC receipt sample violates the contract",
+      "bundle_status": "failed",
+      "blocking_items": [
+        "profile_not_production_ready",
+        "receipt_sample_not_ready",
+        "production_readiness_gate_not_applicable"
+      ],
+      "manifest": {
+        "status": "ok",
+        "ready": true,
+        "errors": [],
+        "warnings": []
+      },
+      "sample_redaction": {
+        "status": "ok",
+        "ready": true,
+        "finding_count": 0,
+        "findings": []
+      },
+      "sample_ready": true,
+      "receipts": {
+        "status": "failed",
+        "ready": false,
+        "contract_ready": false,
+        "closeout_ready": false,
+        "top_level_errors": [
+          "closeout_ready_required_but_blocked"
+        ],
+        "blocked_incidents": [
+          {
+            "incident_id": "INC-BAD-BUNDLE-RECEIPT",
+            "closeout_blockers": [
+              "verification_receipts_missing"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

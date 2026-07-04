@@ -1,0 +1,45 @@
+{
+  "audit_packet_id": "AUD-CASE-FALSE-ALARM-009",
+  "status": "ready",
+  "incident_id": "INC-CASE-FALSE-ALARM-009",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "告警仅为 minor/warning 级别，未出现 critical 或 major 告警",
+    "KPI 与基线相比未出现显著劣化",
+    "拓扑服务链未发现 degraded、congested 或 down 链路",
+    "未发现匹配工单或客户投诉，暂无用户感知影响",
+    "告警域集中在单小区 RAN 侧，缺少跨域或跨链路佐证",
+    "历史案例 HIST-20260610-009 与当前症状相似，根因为 Alarm noise or transient low-impact RAN warning without user-visible service degradation.，相似度 0.64",
+    "知识库存在 false_alarm_low_impact 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

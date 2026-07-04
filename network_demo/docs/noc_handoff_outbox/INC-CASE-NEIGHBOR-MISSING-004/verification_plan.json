@@ -1,0 +1,119 @@
+[
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-01",
+    "source_action_step": 1,
+    "metric": "确认故障对象与时间窗匹配",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-02",
+    "source_action_step": 1,
+    "metric": "确认首要证据链成立",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-03",
+    "source_action_step": 2,
+    "metric": "handover_success_rate_pct > 97.5",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-04",
+    "source_action_step": 2,
+    "metric": "drop_rate_pct < 0.4",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-05",
+    "source_action_step": 2,
+    "metric": "rrc_success_rate_pct > 98.5",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-06",
+    "source_action_step": 3,
+    "metric": "无新增 critical 传输告警",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-07",
+    "source_action_step": 3,
+    "metric": "投诉量不再增加",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-08",
+    "source_action_step": 4,
+    "metric": "投诉量不再增加",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-NEIGHBOR-MISSING-004-09",
+    "source_action_step": 4,
+    "metric": "无线链路失败告警清除",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  }
+]

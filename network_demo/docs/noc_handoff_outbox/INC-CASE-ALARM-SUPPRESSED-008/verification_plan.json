@@ -1,0 +1,145 @@
+[
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-01",
+    "source_action_step": 1,
+    "metric": "确认故障对象与时间窗匹配",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-02",
+    "source_action_step": 1,
+    "metric": "确认首要证据链成立",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-03",
+    "source_action_step": 2,
+    "metric": "rrc_success_rate_pct > 98",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-04",
+    "source_action_step": 2,
+    "metric": "dl_throughput_mbps > 220",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-05",
+    "source_action_step": 2,
+    "metric": "cell_oper_state == enabled",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-06",
+    "source_action_step": 2,
+    "metric": "no suppressed service-impacting alarm",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-07",
+    "source_action_step": 3,
+    "metric": "无新增 critical 传输告警",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-08",
+    "source_action_step": 3,
+    "metric": "投诉量不再增加",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 5,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-09",
+    "source_action_step": 4,
+    "metric": "cell_oper_state == enabled",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-10",
+    "source_action_step": 4,
+    "metric": "RRC 成功率恢复",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  },
+  {
+    "checkpoint_id": "VERIFY-CASE-ALARM-SUPPRESSED-008-11",
+    "source_action_step": 4,
+    "metric": "无新增客户投诉",
+    "owner": "监控值班",
+    "status": "pending_after_action",
+    "observation_window_minutes": 15,
+    "evidence_to_collect": [
+      "KPI snapshot",
+      "active alarm query",
+      "ticket/complaint delta"
+    ]
+  }
+]

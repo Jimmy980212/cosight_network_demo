@@ -1,0 +1,146 @@
+[
+  {
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-01",
+    "source_action_step": 1,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-PK-008-5G-01 监控值班 observe 处置交接",
+    "description": "复核 gNB-NJ-PK-008 的告警抑制、心跳告警和小区服务状态，保留配置、KPI、拓扑和投诉快照。",
+    "owner": "监控值班",
+    "target": "NJ-PK-008-5G-01",
+    "priority": "P2",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+      "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+      "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `alarm_suppressed_outage` 使用 owner `监控值班` 的策略。",
+      "命中维护/故障窗口：MW-20260617-PK-RAN-SUPPRESSION"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ALARM-SUPPRESSED-008",
+      "cell:NJ-PK-008-5G-01",
+      "root_cause:告警抑制导致小区退服漏告警"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-02",
+    "source_action_step": 2,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-PK-008-5G-01 监控值班 observe 处置交接",
+    "description": "优先恢复标准告警升级和心跳告警策略，保留抑制配置、KPI、拓扑和投诉证据，并派无线维护 owner 复核小区服务状态。",
+    "owner": "监控值班",
+    "target": "NJ-PK-008-5G-01",
+    "priority": "P2",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+      "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+      "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+    ],
+    "verification_kpis": [
+      "rrc_success_rate_pct > 98",
+      "dl_throughput_mbps > 220",
+      "cell_oper_state == enabled",
+      "no suppressed service-impacting alarm"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `alarm_suppressed_outage` 使用 owner `监控值班` 的策略。",
+      "命中维护/故障窗口：MW-20260617-PK-RAN-SUPPRESSION"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ALARM-SUPPRESSED-008",
+      "cell:NJ-PK-008-5G-01",
+      "root_cause:告警抑制导致小区退服漏告警"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-PK-008-5G-01 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-PK-008-5G-01",
+    "priority": "P2",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+      "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+      "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `alarm_suppressed_outage` 使用 owner `监控值班` 的策略。",
+      "命中维护/故障窗口：MW-20260617-PK-RAN-SUPPRESSION"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ALARM-SUPPRESSED-008",
+      "cell:NJ-PK-008-5G-01",
+      "root_cause:告警抑制导致小区退服漏告警"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ALARM-SUPPRESSED-008-04",
+    "source_action_step": 4,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-PK-008-5G-01 无线维护 approval_required 处置交接",
+    "description": "若恢复告警升级后小区仍不可用，派无线维护 owner 处理退服并回传复测证据。",
+    "owner": "无线维护",
+    "target": "NJ-PK-008-5G-01",
+    "priority": "P2",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+      "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+      "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+    ],
+    "verification_kpis": [
+      "cell_oper_state == enabled",
+      "RRC 成功率恢复",
+      "无新增客户投诉"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `alarm_suppressed_outage` 使用 owner `监控值班` 的策略。",
+      "命中维护/故障窗口：MW-20260617-PK-RAN-SUPPRESSION",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ALARM-SUPPRESSED-008",
+      "cell:NJ-PK-008-5G-01",
+      "root_cause:告警抑制导致小区退服漏告警"
+    ]
+  }
+]

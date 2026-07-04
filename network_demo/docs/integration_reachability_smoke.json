@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "profile_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\profiles\\operator_noc_profile.env.example.json",
+  "reachability_status": "ok",
+  "production_gate_status": "failed",
+  "production_applicable": false,
+  "failed_sections": [],
+  "reachability_checks": [
+    {
+      "ok": true,
+      "section": "data_sources",
+      "url": "http://<redacted>/health",
+      "url_redacted": true,
+      "method": "GET",
+      "status_code": 200,
+      "accepted_status_codes": [
+        200,
+        204,
+        301,
+        302,
+        401,
+        403,
+        405
+      ],
+      "auth_header_names": [
+        "X-API-Key",
+        "X-Data-Domain",
+        "X-NOC-Tenant"
+      ],
+      "error": null
+    },
+    {
+      "ok": true,
+      "section": "handoff",
+      "url": "http://<redacted>/health",
+      "url_redacted": true,
+      "method": "GET",
+      "status_code": 200,
+      "accepted_status_codes": [
+        200,
+        204,
+        301,
+        302,
+        401,
+        403,
+        405
+      ],
+      "auth_header_names": [
+        "X-NOC-Handoff-Key",
+        "X-NOC-Tenant"
+      ],
+      "error": null
+    },
+    {
+      "ok": true,
+      "section": "receipt",
+      "url": "http://<redacted>/health",
+      "url_redacted": true,
+      "method": "GET",
+      "status_code": 200,
+      "accepted_status_codes": [
+        200,
+        204,
+        301,
+        302,
+        401,
+        403,
+        405
+      ],
+      "auth_header_names": [
+        "X-NOC-Receipt-Key",
+        "X-NOC-Tenant"
+      ],
+      "error": null
+    }
+  ],
+  "checks": {
+    "reachability_ok": true,
+    "all_sections_reachable": true,
+    "production_gate_blocks_local_profile": true,
+    "local_profile_not_production_applicable": true
+  }
+}

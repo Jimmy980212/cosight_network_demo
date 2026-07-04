@@ -1,0 +1,320 @@
+{
+  "schema_version": "operator_sample_quality_matrix.v1",
+  "status": "waiting_for_operator_samples",
+  "production_sample_ready": false,
+  "sample_dir": null,
+  "mapping_profile": "mock_vendor_envelope",
+  "mapping_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\vendor_field_mappings.json",
+  "require_redaction": true,
+  "summary": {
+    "dataset_count": 8,
+    "present_count": 0,
+    "missing_count": 8,
+    "ready_count": 0,
+    "blocked_count": 8,
+    "failure_categories": {
+      "missing_file": 8
+    },
+    "warning_categories": {},
+    "profile_warnings": 0,
+    "contract_warnings": 0,
+    "redaction_findings": 0
+  },
+  "go_no_go": {
+    "sample_coverage_ready": false,
+    "field_mapping_ready": false,
+    "contract_ready": true,
+    "redaction_ready": true,
+    "quality_ready": false,
+    "production_sample_ready": false
+  },
+  "sample_coverage": {
+    "sample_dir": null,
+    "external_samples_required": false,
+    "expected_files": [
+      "kpi_samples.json",
+      "alarm_events.json",
+      "topology.json",
+      "config_snapshots.json",
+      "tickets.json",
+      "fault_cases.json",
+      "business_impact.json",
+      "action_policy.json"
+    ],
+    "found_files": [],
+    "missing_files": []
+  },
+  "profile_check": {
+    "status": "failed",
+    "production_sample_ready": false,
+    "summary": {
+      "passed": 8,
+      "failed": 0,
+      "warnings": 0,
+      "precheck_errors": 1
+    },
+    "quality_summary": {
+      "page_conflicts": 0,
+      "duplicate_records": 0,
+      "out_of_order_timestamps": 0,
+      "invalid_timestamps": 0,
+      "non_object_records": 0,
+      "mapping_profile_unmatched": []
+    },
+    "precheck_errors": [
+      "--require-external-samples needs --sample-dir."
+    ]
+  },
+  "contract_check": {
+    "status": "ok",
+    "summary": {
+      "dataset_count": 8,
+      "passed": 8,
+      "failed": 0,
+      "top_level_errors": 0,
+      "warnings": 0
+    },
+    "missing_files": [],
+    "failure_category_counts": {},
+    "warning_category_counts": {},
+    "next_best_action": "Proceed to real_api profile check and controlled pilot acceptance."
+  },
+  "redaction": {
+    "status": "ok",
+    "ready": true,
+    "sample_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data",
+    "files_scanned": 10,
+    "finding_count": 0,
+    "findings": [],
+    "errors": [],
+    "required": true
+  },
+  "dataset_matrix": [
+    {
+      "dataset": "kpi_samples",
+      "file": "kpi_samples.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "alarm_events",
+      "file": "alarm_events.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "topology",
+      "file": "topology.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "config_snapshots",
+      "file": "config_snapshots.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "tickets",
+      "file": "tickets.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "fault_cases",
+      "file": "fault_cases.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "business_impact",
+      "file": "business_impact.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    },
+    {
+      "dataset": "action_policy",
+      "file": "action_policy.json",
+      "sample_present": false,
+      "sample_path": null,
+      "profile_status": "ok",
+      "contract_status": "ok",
+      "redaction_status": "ok",
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "quality_open_items": [
+        "sample_file_missing"
+      ],
+      "failure_categories": [
+        "missing_file"
+      ],
+      "warning_categories": [],
+      "ready": false,
+      "next_action": "Add the sanitized operator sample file for this dataset."
+    }
+  ],
+  "next_best_action": "Collect all required sanitized operator sample files before pilot go/no-go.",
+  "evidence_boundary_note": "This matrix proves sanitized operator sample readiness only when all rows are ready. It does not make the system production applicable without a real operator profile, endpoint reachability, NOC receipt evidence, and pilot authorization."
+}

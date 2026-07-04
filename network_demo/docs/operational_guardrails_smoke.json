@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "guardrail_status": "ready_for_noc_review",
+  "checks": {
+    "guardrails_present": true,
+    "diagnosis_ready": true,
+    "operator_evidence_blocked_for_synthetic": true,
+    "external_submission_blocked_by_default": true,
+    "auto_execution_blocked_by_guardrails": true,
+    "ticket_closure_allowed_after_receipt_replay": true,
+    "human_takeover_required": true,
+    "hard_stop_count_sufficient": true,
+    "operator_evidence_hard_stop_triggered": true,
+    "manual_or_approval_hard_stop_triggered": true,
+    "external_receipt_evidence_required": true,
+    "expert_feedback_required": true,
+    "acceptance_metrics_expose_guardrails": true
+  },
+  "failed_checks": [],
+  "human_takeover_required": true,
+  "triggered_hard_stops": [
+    "operator_evidence_missing",
+    "manual_or_approval_action_pending"
+  ],
+  "hard_stop_count": 8,
+  "triggered_hard_stop_count": 2,
+  "external_submission_allowed": false,
+  "auto_execution_allowed": false,
+  "ticket_closure_allowed": true,
+  "json_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operational_guardrails_smoke.json",
+  "markdown_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operational_guardrails_smoke.md"
+}

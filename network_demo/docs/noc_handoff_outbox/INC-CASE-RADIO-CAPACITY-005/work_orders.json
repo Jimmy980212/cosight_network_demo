@@ -1,0 +1,146 @@
+[
+  {
+    "work_order_id": "WO-CASE-RADIO-CAPACITY-005-01",
+    "source_action_step": 1,
+    "work_order_type": "policy_review",
+    "status": "blocked_for_manual_review",
+    "title": "NJ-JN-005-5G-01 无线优化 manual_only 处置交接",
+    "description": "核查 NJ-JN-005-5G-01 的 SINR/CQI、干扰噪声、邻区负荷和现场干扰源。",
+    "owner": "无线优化",
+    "target": "NJ-JN-005-5G-01",
+    "priority": "P1",
+    "risk_level": "critical",
+    "action_type": "manual_only",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": true,
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `manual_only`：High-risk field or network change action that must remain manual in this demo.",
+      "根因类别 `radio_interference` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JN-EVENT",
+      "当前窗口阻止该动作类型，必须改为派单或审批后人工执行。",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-RADIO-CAPACITY-005",
+      "cell:NJ-JN-005-5G-01",
+      "root_cause:无线干扰或无线质量劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-RADIO-CAPACITY-005-02",
+    "source_action_step": 2,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-JN-005-5G-01 无线优化 approval_required 处置交接",
+    "description": "传输侧恢复后复核无线侧；若 KPI 仍异常，再执行负载均衡、干扰排查和邻区参数核查。",
+    "owner": "无线优化",
+    "target": "NJ-JN-005-5G-01",
+    "priority": "P1",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ],
+    "verification_kpis": [
+      "prb_utilization_pct < 75",
+      "sinr_avg_db > 15",
+      "cqi_avg > 9"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `radio_interference` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JN-EVENT",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-RADIO-CAPACITY-005",
+      "cell:NJ-JN-005-5G-01",
+      "root_cause:无线干扰或无线质量劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-RADIO-CAPACITY-005-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-JN-005-5G-01 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-JN-005-5G-01",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `radio_interference` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JN-EVENT"
+    ],
+    "audit_tags": [
+      "scenario:CASE-RADIO-CAPACITY-005",
+      "cell:NJ-JN-005-5G-01",
+      "root_cause:无线干扰或无线质量劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-RADIO-CAPACITY-005-04",
+    "source_action_step": 4,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-JN-005-5G-01 传输专业 observe 处置交接",
+    "description": "若干扰排查后吞吐仍未恢复，复核传输时延、丢包和业务链状态。",
+    "owner": "传输专业",
+    "target": "gNB-NJ-JN-005",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "保存当前小区参数快照。",
+      "明确受影响小区、邻区和干扰证据。",
+      "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+    ],
+    "verification_kpis": [
+      "packet_loss_pct < 0.1",
+      "backhaul_latency_ms < 10"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `radio_interference` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JN-EVENT"
+    ],
+    "audit_tags": [
+      "scenario:CASE-RADIO-CAPACITY-005",
+      "cell:NJ-JN-005-5G-01",
+      "root_cause:无线干扰或无线质量劣化"
+    ]
+  }
+]

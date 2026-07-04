@@ -1,0 +1,26 @@
+[
+  {
+    "dry_run_id": "DRY-CASE-UPF-LATENCY-007-01",
+    "work_order_id": "WO-CASE-UPF-LATENCY-007-01",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "核查 UPF-NJ-MEC-02 的 UPF CPU、N6/GTP-U 队列、PDU 会话成功率和用户面路径时延。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-UPF-LATENCY-007-03",
+    "work_order_id": "WO-CASE-UPF-LATENCY-007-03",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-UPF-LATENCY-007-04",
+    "work_order_id": "WO-CASE-UPF-LATENCY-007-04",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "若 UPF/N6 侧恢复后 KPI 仍异常，复核接入回传链路、传输汇聚和无线侧负荷。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "status": "ok",
+  "profile_path": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\network-demo-profile-qppm8h3o\\mock_noc_full_loop.json",
+  "data_base_url": "http://127.0.0.1:51233",
+  "handoff_base_url": "http://127.0.0.1:51234",
+  "receipt_base_url": "http://127.0.0.1:51235",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "primary_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+  "data_modes": [
+    "real_api"
+  ],
+  "source_systems": [
+    "mock_oss_nms_profile"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "source_fallback_used": false,
+  "handoff_status": "ok",
+  "handoff_submitted_count": 20,
+  "handoff_failed_count": 0,
+  "handoff_received_counts": {
+    "work_orders": 4,
+    "approval_requests": 1,
+    "manual_dispatches": 1,
+    "automation_dry_run": 3,
+    "customer_update": 1,
+    "verification_plan": 9,
+    "audit_packet": 1
+  },
+  "receipt_status": "applied",
+  "receipt_closeout_state": "close_ready",
+  "receipt_applied_count": 14,
+  "receipt_request_count": 1,
+  "ready_for_ticket_closure": true,
+  "checks": {
+    "data_mode_from_profile": true,
+    "source_system_from_profile": true,
+    "source_fallback_disabled": true,
+    "handoff_mode_from_profile": true,
+    "handoff_submission_ok": true,
+    "handoff_server_received_all": true,
+    "receipt_mode_from_profile": true,
+    "receipt_applied": true,
+    "receipt_server_called_once": true,
+    "receipt_close_ready": true,
+    "ticket_closure_ready": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "profile_name": "mock_noc_actor_runtime_full_loop",
+  "data_sources": {
+    "mode": "real_api",
+    "source_system": "mock_oss_nms_actor_profile",
+    "base_url": "http://127.0.0.1:44861",
+    "endpoints": {
+      "kpi_samples": "/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor",
+      "alarm_events": "/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor",
+      "topology": "/datasets/topology.json?page_size=5&require_headers=1&format=vendor",
+      "config_snapshots": "/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor",
+      "tickets": "/datasets/tickets.json?page_size=5&require_headers=1&format=vendor",
+      "fault_cases": "/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor",
+      "business_impact": "/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor",
+      "action_policy": "/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor"
+    },
+    "auth": {
+      "api_key": "mock-api-key",
+      "api_key_header": "X-API-Key",
+      "headers": {
+        "X-NOC-Tenant": "network-demo"
+      }
+    },
+    "timeout_seconds": 5,
+    "max_pages": 20,
+    "allow_synthetic_fallback": false,
+    "field_mapping_path": "network_demo/adapters/vendor_field_mappings.json",
+    "field_mapping_profile": "mock_vendor_envelope"
+  },
+  "handoff": {
+    "mode": "real_api",
+    "base_url": "http://127.0.0.1:44862",
+    "auth": {
+      "api_key": "mock-handoff-key",
+      "api_key_header": "X-NOC-Handoff-Key",
+      "headers": {
+        "X-NOC-Tenant": "network-demo"
+      }
+    },
+    "timeout_seconds": 5
+  },
+  "receipt": {
+    "mode": "real_api",
+    "base_url": "http://127.0.0.1:44863",
+    "url": "/incident-receipts/{incident_id}",
+    "auth": {
+      "api_key": "mock-receipt-key",
+      "api_key_header": "X-NOC-Receipt-Key",
+      "headers": {
+        "X-NOC-Tenant": "network-demo"
+      }
+    },
+    "timeout_seconds": 5
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "metadata": {
+    "dataset": "network_config_snapshots",
+    "version": "1.0",
+    "scenario_id": "CASE-5G-SPEED-DROP-001",
+    "description": "Synthetic configuration snapshots and changes used as supporting evidence."
+  },
+  "snapshots": [
+    {
+      "snapshot_id": "CFG-20260617-0900",
+      "timestamp": "2026-06-17 09:00:00",
+      "ne_id": "gNB-NJ-GL-001",
+      "cell_id": "NJ-GL-001-5G-01",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 400
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1000",
+      "timestamp": "2026-06-17 10:00:00",
+      "ne_id": "gNB-NJ-GL-001",
+      "cell_id": "NJ-GL-001-5G-01",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 400
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1030-GL002",
+      "timestamp": "2026-06-17 10:30:00",
+      "ne_id": "gNB-NJ-GL-002",
+      "cell_id": "NJ-GL-002-5G-01",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 380
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1115-GL002",
+      "timestamp": "2026-06-17 11:15:00",
+      "ne_id": "gNB-NJ-GL-002",
+      "cell_id": "NJ-GL-002-5G-01",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 380
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1300-XW003",
+      "timestamp": "2026-06-17 13:00:00",
+      "ne_id": "gNB-NJ-XW-003",
+      "cell_id": "NJ-XW-003-5G-02",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "time_to_trigger_ms": 160,
+        "a3_offset_db": 2,
+        "max_active_users": 360
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1400-XW003",
+      "timestamp": "2026-06-17 14:00:00",
+      "ne_id": "gNB-NJ-XW-003",
+      "cell_id": "NJ-XW-003-5G-02",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 7,
+        "time_to_trigger_ms": 320,
+        "a3_offset_db": 5,
+        "max_active_users": 360
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1430-QH004",
+      "timestamp": "2026-06-17 14:30:00",
+      "ne_id": "gNB-NJ-QH-004",
+      "cell_id": "NJ-QH-004-5G-03",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "time_to_trigger_ms": 160,
+        "a3_offset_db": 2,
+        "neighbor_cells": [
+          "NJ-GL-001-5G-01",
+          "NJ-QH-004-5G-02"
+        ],
+        "max_active_users": 360
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1500-QH004",
+      "timestamp": "2026-06-17 15:00:00",
+      "ne_id": "gNB-NJ-QH-004",
+      "cell_id": "NJ-QH-004-5G-03",
+      "parameters": {
+        "dl_power_dbm": 45,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 5,
+        "time_to_trigger_ms": 320,
+        "a3_offset_db": 4,
+        "neighbor_cells": [
+          "NJ-QH-004-5G-02"
+        ],
+        "max_active_users": 360
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1530-JN005",
+      "timestamp": "2026-06-17 15:30:00",
+      "ne_id": "gNB-NJ-JN-005",
+      "cell_id": "NJ-JN-005-5G-01",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 480
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1615-JN005",
+      "timestamp": "2026-06-17 16:15:00",
+      "ne_id": "gNB-NJ-JN-005",
+      "cell_id": "NJ-JN-005-5G-01",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 480
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1630-GL006",
+      "timestamp": "2026-06-17 16:30:00",
+      "ne_id": "gNB-NJ-GL-006",
+      "cell_id": "NJ-GL-006-5G-02",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 420
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1715-GL006",
+      "timestamp": "2026-06-17 17:15:00",
+      "ne_id": "gNB-NJ-GL-006",
+      "cell_id": "NJ-GL-006-5G-02",
+      "parameters": {
+        "dl_power_dbm": 46,
+        "nr_bandwidth_mhz": 100,
+        "scheduler_mode": "proportional_fair",
+        "qci_9_weight": 8,
+        "handover_margin_db": 3,
+        "max_active_users": 420
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1800-JY007",
+      "timestamp": "2026-06-17 18:00:00",
+      "ne_id": "UPF-NJ-MEC-02",
+      "cell_id": "NJ-JY-007-5G-01",
+      "parameters": {
+        "upf_selection_policy": "mec_local_preferred",
+        "n6_qos_profile": "enterprise_gold_v1",
+        "gtp_u_queue_limit": 8000,
+        "session_shard": "mec-east",
+        "qos_meter": "balanced"
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1835-JY007",
+      "timestamp": "2026-06-17 18:35:00",
+      "ne_id": "UPF-NJ-MEC-02",
+      "cell_id": "NJ-JY-007-5G-01",
+      "parameters": {
+        "upf_selection_policy": "mec_local_preferred",
+        "n6_qos_profile": "enterprise_gold_v2",
+        "gtp_u_queue_limit": 5000,
+        "session_shard": "mec-east",
+        "qos_meter": "strict"
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-2010-YH009",
+      "timestamp": "2026-06-17 20:10:00",
+      "ne_id": "gNB-NJ-YH-009",
+      "cell_id": "NJ-YH-009-5G-01",
+      "parameters": {
+        "dl_power_dbm": 43,
+        "ssb_power_dbm": 23,
+        "handover_margin_db": 3,
+        "time_to_trigger_ms": 160,
+        "a3_offset_db": 2,
+        "load_balance_switch": "enabled",
+        "alarm_escalation_profile": "standard_minor_observe"
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1900-PK008",
+      "timestamp": "2026-06-17 19:00:00",
+      "ne_id": "gNB-NJ-PK-008",
+      "cell_id": "NJ-PK-008-5G-01",
+      "parameters": {
+        "cell_admin_state": "unlocked",
+        "cell_oper_state": "enabled",
+        "alarm_escalation_profile": "standard_service_impact",
+        "heartbeat_alarm_enabled": true,
+        "rrc_admission_control": "normal",
+        "max_active_users": 320
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-1930-PK008",
+      "timestamp": "2026-06-17 19:30:00",
+      "ne_id": "gNB-NJ-PK-008",
+      "cell_id": "NJ-PK-008-5G-01",
+      "parameters": {
+        "cell_admin_state": "unlocked",
+        "cell_oper_state": "disabled",
+        "alarm_escalation_profile": "suppressed_maintenance",
+        "heartbeat_alarm_enabled": false,
+        "rrc_admission_control": "blocked",
+        "max_active_users": 320
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-2030-JY010",
+      "timestamp": "2026-06-17 20:30:00",
+      "ne_id": "UPF-NJ-MEC-03",
+      "cell_id": "NJ-JY-010-5G-01",
+      "parameters": {
+        "upf_selection_policy": "mec_local_preferred",
+        "n6_qos_profile": "enterprise_platinum_v1",
+        "gtp_u_queue_limit": 9000,
+        "sla_jitter_guard_ms": 12,
+        "qos_meter": "balanced"
+      }
+    },
+    {
+      "snapshot_id": "CFG-20260617-2105-JY010",
+      "timestamp": "2026-06-17 21:05:00",
+      "ne_id": "UPF-NJ-MEC-03",
+      "cell_id": "NJ-JY-010-5G-01",
+      "parameters": {
+        "upf_selection_policy": "mec_local_preferred",
+        "n6_qos_profile": "enterprise_platinum_v2_strict",
+        "gtp_u_queue_limit": 5200,
+        "sla_jitter_guard_ms": 6,
+        "qos_meter": "strict"
+      }
+    }
+  ],
+  "change_records": [
+    {
+      "change_id": "CHG-20260617-0012",
+      "timestamp": "2026-06-17 09:36:00",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-01",
+      "title": "Aggregation ring temporary traffic migration",
+      "description": "Traffic from adjacent access ring was temporarily migrated to VLAN 5101 during fiber maintenance.",
+      "risk_level": "medium",
+      "status": "implemented",
+      "expected_impact": "Increased utilization on aggregation uplink for NJ-GL access ring."
+    },
+    {
+      "change_id": "CHG-20260617-0088",
+      "timestamp": "2026-06-17 13:42:00",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-XW-003",
+      "title": "Mobility handover parameter optimization",
+      "description": "Handover margin and time-to-trigger were increased to reduce ping-pong handovers near the Xuanwu cell border.",
+      "risk_level": "high",
+      "status": "implemented",
+      "expected_impact": "May delay inter-cell handover and increase radio link failures at cell edge."
+    },
+    {
+      "change_id": "CHG-20260617-0112",
+      "timestamp": "2026-06-17 14:46:00",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-QH-004",
+      "title": "Neighbor relation cleanup and handover parameter adjustment",
+      "description": "A planned cleanup removed neighbor NJ-GL-001-5G-01 and increased handover time-to-trigger for the Qinhuai border sector.",
+      "risk_level": "high",
+      "status": "implemented",
+      "expected_impact": "May cause delayed handover, radio link failures, and drop-rate increase near the cell border."
+    },
+    {
+      "change_id": "CHG-20260617-0168",
+      "timestamp": "2026-06-17 16:44:00",
+      "domain": "Transport",
+      "ne_id": "PTN-NJ-GL-AGG-02",
+      "title": "Aggregation ring traffic migration for event protection",
+      "description": "Traffic migration moved adjacent access-ring load onto VLAN 5206 during short maintenance of the parallel protection path.",
+      "risk_level": "medium",
+      "status": "implemented",
+      "expected_impact": "Increased utilization and packet-loss risk on the shared aggregation uplink for NJ-GL-006 and neighboring cells."
+    },
+    {
+      "change_id": "CHG-20260617-0197",
+      "timestamp": "2026-06-17 18:12:00",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-02",
+      "title": "UPF N6 QoS policy update for enterprise slice",
+      "description": "Updated UPF N6 QoS and GTP-U queue policy for VLAN 5707 enterprise traffic; the new strict meter may increase user-plane latency under burst load.",
+      "risk_level": "high",
+      "status": "implemented",
+      "expected_impact": "May raise UPF CPU, N6 queueing latency, GTP-U retransmission, and reduce PDU session success rate for enterprise slice users."
+    },
+    {
+      "change_id": "CHG-20260617-0208",
+      "timestamp": "2026-06-17 19:20:00",
+      "domain": "RAN",
+      "ne_id": "gNB-NJ-PK-008",
+      "title": "Temporary alarm suppression profile for site maintenance",
+      "description": "Applied suppressed_maintenance profile and disabled heartbeat alarm escalation while generator maintenance was in progress.",
+      "risk_level": "high",
+      "status": "implemented",
+      "expected_impact": "May mask cell unavailable alarms and delay NOC escalation if the cell service state degrades."
+    },
+    {
+      "change_id": "CHG-20260617-0256",
+      "timestamp": "2026-06-17 20:48:00",
+      "domain": "Core",
+      "ne_id": "UPF-NJ-MEC-03",
+      "title": "Platinum enterprise SLA QoS policy tightening",
+      "description": "Changed UPF N6 QoS and GTP-U queue policy for VLAN 5710 platinum enterprise private-network traffic.",
+      "risk_level": "high",
+      "status": "implemented",
+      "expected_impact": "May increase N6 queueing latency, latency jitter, UPF CPU pressure, and PDU session degradation for platinum SLA users."
+    }
+  ]
+}

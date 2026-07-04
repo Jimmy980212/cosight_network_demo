@@ -1,0 +1,20 @@
+[
+  {
+    "approval_id": "APR-CASE-TRANSPORT-MULTICELL-006-02",
+    "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-02",
+    "status": "blocked_for_manual_review",
+    "approval_route": [
+      "NOC bridge",
+      "传输专业",
+      "值班长",
+      "网络变更委员会"
+    ],
+    "risk_level": "critical",
+    "reason": "动作类型 `manual_only`：High-risk field or network change action that must remain manual in this demo.; 根因类别 `transport_congestion` 使用 owner `传输专业` 的策略。; 命中维护/故障窗口：MW-20260617-GL-TRANSPORT-02",
+    "rollback_prerequisites": [
+      "确认当前临时迁移或保护倒换仍在生效。",
+      "确认回退路径容量足够且无 active critical 告警。",
+      "记录回退前后的 KPI 与告警快照。"
+    ]
+  }
+]

@@ -1,0 +1,460 @@
+{
+  "profiles": {
+    "mock_vendor_envelope": {
+      "description": "Local mock vendor envelope used to verify field normalization before connecting real OSS/NMS/CMDB/ticket APIs.",
+      "datasets": {
+        "kpi_samples": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "records": {
+              "path": "result.tables.kpiRecords",
+              "copy_unmapped": true,
+              "field_map": {
+                "timestamp": "sampleTime",
+                "cell_id": "cellObjectId",
+                "site_id": "siteObjectId"
+              }
+            },
+            "baselines": {
+              "path": "result.tables.kpiBaselines",
+              "copy_unmapped": true,
+              "field_map": {
+                "cell_id": "cellObjectId"
+              }
+            }
+          }
+        },
+        "alarm_events": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "records": {
+              "path": "result.tables.activeAlarms",
+              "copy_unmapped": true,
+              "field_map": {
+                "alarm_id": "alarmObjectId",
+                "timestamp": "eventTime",
+                "clear_time": "clearTime",
+                "ne_id": "managedElementId",
+                "site_id": "siteObjectId",
+                "cell_id": "cellObjectId"
+              }
+            },
+            "correlation_rules": {
+              "path": "result.tables.correlationRules",
+              "copy_unmapped": true,
+              "field_map": {
+                "rule_id": "correlationRuleId"
+              }
+            }
+          }
+        },
+        "topology": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "nodes": {
+              "path": "result.tables.cmdbNodes",
+              "copy_unmapped": true,
+              "field_map": {
+                "id": "resourceId"
+              }
+            },
+            "links": {
+              "path": "result.tables.cmdbLinks",
+              "copy_unmapped": true,
+              "field_map": {
+                "source": "sourceResourceId",
+                "target": "targetResourceId"
+              }
+            },
+            "service_chains": {
+              "path": "result.tables.serviceChains",
+              "copy_unmapped": true,
+              "field_map": {
+                "cell_id": "cellObjectId"
+              }
+            }
+          }
+        },
+        "config_snapshots": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "snapshots": {
+              "path": "result.tables.configSnapshots",
+              "copy_unmapped": true,
+              "field_map": {
+                "snapshot_id": "snapshotObjectId",
+                "timestamp": "sampleTime",
+                "ne_id": "managedElementId",
+                "cell_id": "cellObjectId"
+              }
+            },
+            "change_records": {
+              "path": "result.tables.changeOrders",
+              "copy_unmapped": true,
+              "field_map": {
+                "change_id": "changeOrderId",
+                "timestamp": "submitTime",
+                "ne_id": "managedElementId"
+              }
+            }
+          }
+        },
+        "tickets": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "records": {
+              "path": "result.tables.workOrders",
+              "copy_unmapped": true,
+              "field_map": {
+                "ticket_id": "workOrderId",
+                "created_at": "createTime",
+                "related_cell_id": "cellObjectId"
+              }
+            }
+          }
+        },
+        "fault_cases": {
+          "objects": {
+            "metadata": {"path": "result.metadata"}
+          },
+          "collections": {
+            "records": {
+              "path": "result.tables.knowledgeCases",
+              "copy_unmapped": true,
+              "field_map": {
+                "case_id": "knowledgeCaseId"
+              }
+            }
+          }
+        },
+        "business_impact": {
+          "objects": {
+            "metadata": {"path": "result.metadata"},
+            "root_cause_profiles": {"path": "result.objects.rootCauseProfiles"}
+          },
+          "collections": {
+            "cell_profiles": {
+              "path": "result.tables.cellBusinessProfiles",
+              "copy_unmapped": true,
+              "field_map": {
+                "cell_id": "cellObjectId"
+              }
+            },
+            "priority_policy": {
+              "path": "result.tables.priorityPolicies",
+              "copy_unmapped": true,
+              "field_map": {
+                "priority": "priorityCode"
+              }
+            }
+          }
+        },
+        "action_policy": {
+          "objects": {
+            "metadata": {"path": "result.metadata"},
+            "root_cause_policies": {"path": "result.objects.rootCausePolicies"}
+          },
+          "collections": {
+            "action_type_definitions": {
+              "path": "result.tables.actionTypes",
+              "copy_unmapped": true,
+              "field_map": {
+                "action_type": "actionCode"
+              }
+            },
+            "maintenance_windows": {
+              "path": "result.tables.maintenanceWindows",
+              "copy_unmapped": true,
+              "field_map": {
+                "window_id": "maintenanceWindowId"
+              }
+            },
+            "audit_requirements": {
+              "path": "result.tables.auditRequirements",
+              "copy_unmapped": true,
+              "field_map": {}
+            }
+          }
+        }
+      }
+    },
+    "operator_variant_aliases": {
+      "extends": "mock_vendor_envelope",
+      "description": "Operator-style field variants used to prove alias-path, enum, timestamp, and unit normalization for sanitized OSS/NMS samples.",
+      "datasets": {
+        "kpi_samples": {
+          "collections": {
+            "records": {
+              "field_map": {
+                "timestamp": {
+                  "sources": ["sampleTime", "collectTime", "measurementTime"],
+                  "transform": "timestamp"
+                },
+                "cell_id": ["cellObjectId", "cellId", "nci"],
+                "site_id": ["siteObjectId", "siteCode"],
+                "dl_throughput_mbps": {
+                  "sources": [
+                    "dl_throughput_mbps",
+                    {"path": "dlThroughputKbps", "transform": "mbps_from_kbps"}
+                  ]
+                },
+                "packet_loss_pct": {
+                  "sources": [
+                    "packet_loss_pct",
+                    {"path": "packetLossRatio", "transform": "percent_fraction_to_pct"}
+                  ]
+                },
+                "backhaul_latency_ms": {
+                  "sources": [
+                    "backhaul_latency_ms",
+                    {"path": "backhaulLatencyUs", "transform": "ms_from_us"}
+                  ]
+                }
+              }
+            },
+            "baselines": {
+              "field_map": {
+                "cell_id": ["cellObjectId", "cellId", "nci"],
+                "dl_throughput_mbps": {
+                  "sources": [
+                    "dl_throughput_mbps",
+                    {"path": "dlThroughputKbps", "transform": "mbps_from_kbps"}
+                  ]
+                },
+                "backhaul_latency_ms": {
+                  "sources": [
+                    "backhaul_latency_ms",
+                    {"path": "backhaulLatencyUs", "transform": "ms_from_us"}
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "alarm_events": {
+          "collections": {
+            "records": {
+              "field_map": {
+                "alarm_id": ["alarmObjectId", "alarmNo", "eventId"],
+                "timestamp": {
+                  "sources": ["eventTime", "raisedAt", "occurTime"],
+                  "transform": "timestamp"
+                },
+                "clear_time": {
+                  "sources": ["clearTime", "clearedAt"],
+                  "transform": "timestamp"
+                },
+                "ne_id": ["managedElementId", "neName", "neId"],
+                "site_id": ["siteObjectId", "siteCode"],
+                "cell_id": ["cellObjectId", "cellId", "nci"],
+                "severity": {
+                  "sources": ["severity", "perceivedSeverity"],
+                  "enum": {
+                    "CRITICAL": "critical",
+                    "MAJOR": "major",
+                    "MINOR": "minor",
+                    "WARNING": "minor",
+                    "CLEARED": "cleared"
+                  }
+                },
+                "status": {
+                  "sources": ["status", "eventStatus"],
+                  "enum": {
+                    "ACTIVE": "active",
+                    "CLEARED": "cleared"
+                  }
+                }
+              }
+            },
+            "correlation_rules": {
+              "field_map": {
+                "rule_id": ["correlationRuleId", "ruleCode"]
+              }
+            }
+          }
+        },
+        "topology": {
+          "collections": {
+            "nodes": {
+              "field_map": {
+                "id": ["resourceId", "objectId", "nodeId"]
+              }
+            },
+            "links": {
+              "field_map": {
+                "source": ["sourceResourceId", "aEndId", "sourceNode"],
+                "target": ["targetResourceId", "zEndId", "targetNode"]
+              }
+            },
+            "service_chains": {
+              "field_map": {
+                "cell_id": ["cellObjectId", "cellId", "nci"]
+              }
+            }
+          }
+        },
+        "config_snapshots": {
+          "collections": {
+            "snapshots": {
+              "field_map": {
+                "snapshot_id": ["snapshotObjectId", "snapshotNo", "configSnapshotId"],
+                "timestamp": {
+                  "sources": ["sampleTime", "snapshotTime", "collectTime"],
+                  "transform": "timestamp"
+                },
+                "ne_id": ["managedElementId", "neName", "neId"],
+                "cell_id": ["cellObjectId", "cellId", "nci"]
+              }
+            },
+            "change_records": {
+              "field_map": {
+                "change_id": ["changeOrderId", "changeNo", "changeId"],
+                "timestamp": {
+                  "sources": ["submitTime", "changeTime", "approvalTime"],
+                  "transform": "timestamp"
+                },
+                "ne_id": ["managedElementId", "neName", "neId"],
+                "risk_level": {
+                  "sources": ["risk_level", "riskLevel"],
+                  "enum": {
+                    "HIGH": "high",
+                    "MEDIUM": "medium",
+                    "LOW": "low"
+                  }
+                },
+                "status": {
+                  "sources": ["status", "changeStatus"],
+                  "enum": {
+                    "PLANNED": "planned",
+                    "APPROVED": "approved",
+                    "IMPLEMENTED": "implemented",
+                    "ROLLED_BACK": "rolled_back",
+                    "CLOSED": "closed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tickets": {
+          "collections": {
+            "records": {
+              "field_map": {
+                "ticket_id": ["workOrderId", "ticketNo", "orderId"],
+                "created_at": {
+                  "sources": ["createTime", "createdAt", "submitTime"],
+                  "transform": "timestamp"
+                },
+                "related_cell_id": ["cellObjectId", "cellId", "nci"],
+                "related_ne_id": ["managedElementId", "neName", "neId"],
+                "status": {
+                  "sources": ["status", "ticketStatus"],
+                  "enum": {
+                    "OPEN": "open",
+                    "IN_PROGRESS": "in_progress",
+                    "IMPLEMENTED": "implemented",
+                    "CLOSED": "closed",
+                    "RESOLVED": "resolved",
+                    "PENDING": "pending"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fault_cases": {
+          "collections": {
+            "records": {
+              "field_map": {
+                "case_id": ["knowledgeCaseId", "caseNo", "caseId"],
+                "root_cause_category": ["root_cause_category", "rootCauseCategory", "rootCauseType"],
+                "root_cause": ["root_cause", "rootCause", "causeSummary"],
+                "risk_notes": ["risk_notes", "riskNotes", "riskControls"]
+              }
+            }
+          }
+        },
+        "business_impact": {
+          "collections": {
+            "cell_profiles": {
+              "field_map": {
+                "cell_id": ["cellObjectId", "cellId", "nci"],
+                "baseline_active_users": {
+                  "sources": ["baseline_active_users", "baselineUsers"],
+                  "transform": "int"
+                },
+                "busy_hour_multiplier": {
+                  "sources": ["busy_hour_multiplier", "busyHourMultiplier"],
+                  "transform": "float"
+                },
+                "vip_user_ratio": {
+                  "sources": ["vip_user_ratio", "vipUserRatio"],
+                  "transform": "float"
+                },
+                "enterprise_services": ["enterprise_services", "enterpriseServices"],
+                "sla_profile": ["sla_profile", "slaProfile"],
+                "customer_segment": ["customer_segment", "customerSegment"]
+              }
+            },
+            "priority_policy": {
+              "field_map": {
+                "priority": ["priorityCode", "priority", "priorityLevel"],
+                "min_affected_users": {
+                  "sources": ["min_affected_users", "minAffectedUsers"],
+                  "transform": "int"
+                },
+                "min_sla_risk": {
+                  "sources": ["min_sla_risk", "minSlaRisk"],
+                  "transform": "float"
+                }
+              }
+            }
+          }
+        },
+        "action_policy": {
+          "collections": {
+            "action_type_definitions": {
+              "field_map": {
+                "action_type": ["actionCode", "actionType", "actionName"],
+                "automation_allowed": {
+                  "sources": ["automation_allowed", "automationAllowed"],
+                  "transform": "bool"
+                },
+                "approval_required": {
+                  "sources": ["approval_required", "approvalRequired"],
+                  "transform": "bool"
+                },
+                "default_risk_level": ["default_risk_level", "defaultRiskLevel"]
+              }
+            },
+            "maintenance_windows": {
+              "field_map": {
+                "window_id": ["maintenanceWindowId", "windowNo", "windowId"],
+                "start_time": {
+                  "sources": ["start_time", "startTime"],
+                  "transform": "timestamp"
+                },
+                "end_time": {
+                  "sources": ["end_time", "endTime"],
+                  "transform": "timestamp"
+                },
+                "allowed_action_types": ["allowed_action_types", "allowedActionTypes"],
+                "blocked_action_types": ["blocked_action_types", "blockedActionTypes"]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

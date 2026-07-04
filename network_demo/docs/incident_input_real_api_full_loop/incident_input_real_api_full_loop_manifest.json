@@ -1,0 +1,253 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "incident": {
+    "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+    "cell_id": "NJ-GL-001-5G-01",
+    "site_id": "NJ-GL-001",
+    "ne_id": "PTN-NJ-GL-AGG-01",
+    "incident_time": "2026-06-17 10:00:00",
+    "window": [
+      "2026-06-17 09:30:00",
+      "2026-06-17 10:30:00"
+    ],
+    "input_metadata": {
+      "schema": "noc_event_input_v1",
+      "input_mode": "json",
+      "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+      "match_reason": "explicit_scenario_id",
+      "extracted_fields": [
+        "cell_id",
+        "city",
+        "district",
+        "end_time",
+        "incident_id",
+        "incident_time",
+        "ne_id",
+        "scenario_id",
+        "service",
+        "site_id",
+        "start_time"
+      ],
+      "field_sources": {
+        "cell_id": "json_payload",
+        "city": "json_payload",
+        "district": "json_payload",
+        "end_time": "derived",
+        "incident_id": "json_payload",
+        "incident_time": "json_payload",
+        "ne_id": "json_payload",
+        "scenario_id": "json_payload",
+        "service": "json_payload",
+        "site_id": "json_payload",
+        "start_time": "derived"
+      },
+      "warnings": [],
+      "pilot_readiness": {
+        "schema": "noc_event_input_pilot_readiness_v1",
+        "ready": true,
+        "errors": [],
+        "warnings": [],
+        "match_reason": "explicit_scenario_id",
+        "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+        "required_fields": {
+          "incident_id": true,
+          "incident_time": true,
+          "time_window": true,
+          "affected_network_object": true,
+          "non_fallback_scenario_match": true
+        }
+      }
+    }
+  },
+  "runtime_overrides": {
+    "NETWORK_DEMO_DATA_MODE": "real_api",
+    "NETWORK_DEMO_HANDOFF_MODE": "real_api",
+    "NETWORK_DEMO_RECEIPT_MODE": "real_api",
+    "NETWORK_DEMO_INTEGRATION_PROFILE_PATH": "C:\\Users\\lenovo\\AppData\\Local\\Temp\\network-demo-incident-profile-g1blderk\\mock_noc_incident_input_full_loop.json"
+  },
+  "artifacts": {
+    "markdown_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_report.md",
+    "json_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_report.json",
+    "html_dashboard": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_dashboard.html",
+    "replay_trace": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\replay_trace.json",
+    "manifest_json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\incident_input_real_api_full_loop\\incident_input_real_api_full_loop_manifest.json"
+  },
+  "primary_root_cause": {
+    "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+    "confidence": 0.98,
+    "evidence_strength": "strong"
+  },
+  "business_impact": {
+    "affected_users": 784,
+    "business_priority": "P1",
+    "sla_risk": 1.0,
+    "mttr_saved_minutes": 40
+  },
+  "noc_handoff": {
+    "work_orders": 4,
+    "approvals": 1,
+    "manual_dispatch": 1,
+    "dry_run": 3,
+    "verification_points": 9,
+    "submission_mode": "real_api",
+    "submission_status": "ok",
+    "submitted_count": 20,
+    "failed_count": 0
+  },
+  "verification_closeout": {
+    "present": true,
+    "verification_results": 9,
+    "ticket_closeout_actions": 4,
+    "audit_packet_update_ready": true,
+    "closeout_state": "pending_manual_owner_execution",
+    "ready_for_auto_closure": false
+  },
+  "noc_receipt": {
+    "status": "applied",
+    "mode": "real_api",
+    "applied_count": 14,
+    "post_receipt_closeout_state": "close_ready",
+    "ready_for_ticket_closure": true,
+    "verification_pass_count": 9,
+    "ticket_close_ready_count": 4
+  },
+  "tool_inventory": {
+    "network_kpi_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_kpi",
+        "compare_baseline",
+        "detect_kpi_anomaly",
+        "rank_degraded_cells",
+        "summarize_kpi_window"
+      ],
+      "elapsed_ms": 2212.64
+    },
+    "network_alarm_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_active_alarms",
+        "query_alarm_history",
+        "build_alarm_timeline",
+        "correlate_alarms",
+        "get_alarm_rules"
+      ],
+      "elapsed_ms": 1958.4
+    },
+    "network_topology_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_cell_topology",
+        "query_service_chain",
+        "query_ne_dependency",
+        "find_impacted_services",
+        "find_degraded_paths"
+      ],
+      "elapsed_ms": 1900.28
+    },
+    "network_config_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_config_snapshots",
+        "diff_config_snapshots",
+        "query_change_records",
+        "identify_risky_changes",
+        "correlate_changes_with_incident"
+      ],
+      "elapsed_ms": 2180.67
+    },
+    "network_ticket_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_tickets",
+        "query_complaints",
+        "correlate_tickets_with_incident",
+        "generate_dispatch_actions",
+        "suggest_recovery_verification"
+      ],
+      "elapsed_ms": 2039.91
+    },
+    "network_knowledge_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "retrieve_similar_fault_cases",
+        "query_fault_playbook",
+        "explain_diagnosis_rule",
+        "recommend_next_probe",
+        "summarize_case_lessons"
+      ],
+      "elapsed_ms": 2041.91
+    },
+    "network_impact_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "estimate_affected_users",
+        "estimate_sla_risk",
+        "rank_business_priority",
+        "estimate_mttr_saving",
+        "generate_customer_statement"
+      ],
+      "elapsed_ms": 2155.9
+    },
+    "network_policy_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "list_action_policies",
+        "classify_action",
+        "govern_closed_loop_actions",
+        "check_maintenance_window",
+        "build_audit_requirements"
+      ],
+      "elapsed_ms": 3004.74
+    }
+  },
+  "scorecard_snapshot": {
+    "status": "ok",
+    "scenario_count": 10,
+    "accuracy": {
+      "top1_pass_count": 10,
+      "top1_accuracy": 1.0,
+      "top3_pass_count": 10,
+      "top3_accuracy": 1.0
+    },
+    "closed_loop_governance": {
+      "closed_loop_complete_count": 10,
+      "closed_loop_complete_rate": 1.0,
+      "action_governance_pass_count": 10,
+      "action_governance_pass_rate": 1.0,
+      "audit_chain_pass_count": 10,
+      "audit_chain_pass_rate": 1.0,
+      "safety_policy_violations": 0,
+      "noc_handoff_pass_count": 10,
+      "noc_handoff_pass_rate": 1.0,
+      "handoff_submission_pass_count": 10,
+      "handoff_submission_pass_rate": 1.0,
+      "handoff_submitted_total": 201,
+      "handoff_failed_total": 0,
+      "verification_closeout_pass_count": 10,
+      "verification_closeout_pass_rate": 1.0,
+      "verification_result_total": 98,
+      "ticket_closeout_action_total": 40,
+      "customer_update_ready_count": 10,
+      "customer_update_ready_rate": 1.0,
+      "audit_packet_ready_count": 10,
+      "audit_packet_ready_rate": 1.0,
+      "audit_packet_update_pass_count": 10,
+      "audit_packet_update_pass_rate": 1.0,
+      "work_order_total": 40,
+      "approval_request_total": 15,
+      "manual_dispatch_total": 4,
+      "automation_dry_run_total": 24,
+      "verification_plan_total": 98
+    },
+    "business_value": {
+      "business_value_complete_count": 10,
+      "business_value_complete_rate": 1.0,
+      "p1_scenario_count": 7,
+      "affected_users_total": 6230,
+      "avg_sla_risk": 0.84,
+      "mttr_saved_minutes_total": 346
+    }
+  }
+}

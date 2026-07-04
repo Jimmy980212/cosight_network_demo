@@ -1,0 +1,452 @@
+{
+  "schema_version": "netsight.workflow.v1",
+  "workflow_id": "network_diagnosis_award_workflow",
+  "name": "NetSight-CoPilot 5G NOC diagnosis workflow",
+  "positioning": "competition_demo_and_controlled_pilot_preparation",
+  "production_applicable": false,
+  "evidence_boundary": "synthetic/replay data modeled on operator NOC fields and workflows; not real production evidence",
+  "entry_event": {
+    "type": "noc_incident",
+    "accepted_inputs": [
+      "scenario_catalog.scenario_id",
+      "natural_language_incident_question",
+      "mock_real_api_incident_payload"
+    ],
+    "required_fields": [
+      "affected_object",
+      "incident_time",
+      "city",
+      "district",
+      "service",
+      "symptom",
+      "operator_boundary_acknowledgement"
+    ],
+    "example": "南京鼓楼区 5G 小区 NJ-GL-001-5G-01 下行速率突降并伴随投诉，请完成 Co-Sight planner、actor、DAG、MCP 取证、T-CEGR、Decision Frontier 和 NOC 闭环交付，但不要声称生产上线。"
+  },
+  "actor_roles": [
+    {
+      "role": "co_sight_planner",
+      "responsibility": "识别通信网络任务并把自然语言事件路由到 NetworkDiagnosisActor。"
+    },
+    {
+      "role": "network_diagnosis_actor",
+      "responsibility": "编排 5G 网络诊断 DAG、调用 MCP 工具、沉淀共享证据并生成闭环报告。"
+    },
+    {
+      "role": "evidence_collector",
+      "responsibility": "并发收集 KPI、告警、拓扑、配置、工单、知识库等多域证据。"
+    },
+    {
+      "role": "tcegr_reasoner",
+      "responsibility": "构建 Temporal Causal Evidence Graph，执行根因排序、反证和 counterfactual ablation。"
+    },
+    {
+      "role": "active_probe_advisor",
+      "responsibility": "基于 Expected Information Gain 推荐下一步 MCP 取证，不授权生产动作。"
+    },
+    {
+      "role": "decision_frontier_governor",
+      "responsibility": "按误派风险、动作风险、审批、MTTR 节省和业务风险排序处置动作。"
+    },
+    {
+      "role": "noc_handoff_owner",
+      "responsibility": "生成工单草稿、审批请求、人工派单、验证计划、客户说明和审计包。"
+    },
+    {
+      "role": "readiness_gate_auditor",
+      "responsibility": "聚合 scorecard、数据审计、回执、生产证据 blocker，并保持 production_applicable=false。"
+    }
+  ],
+  "dag": {
+    "parallel_groups": [
+      {
+        "group_id": "parallel_evidence_collection",
+        "fan_out_from": "identify",
+        "nodes": [
+          "kpi",
+          "alarm",
+          "topology",
+          "config",
+          "ticket"
+        ],
+        "join_at": "knowledge"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "identify",
+        "name": "识别受影响对象与时间窗",
+        "depends_on": [],
+        "actor": "network_diagnosis_actor",
+        "outputs": [
+          "IncidentContext"
+        ]
+      },
+      {
+        "id": "kpi",
+        "name": "KPI 与基线异常分析",
+        "depends_on": [
+          "identify"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_kpi_mcp.summarize_kpi_window",
+          "network_kpi_mcp.detect_kpi_anomaly"
+        ],
+        "outputs": [
+          "kpi_summary",
+          "kpi_anomalies"
+        ]
+      },
+      {
+        "id": "alarm",
+        "name": "告警时间线与关联分析",
+        "depends_on": [
+          "identify"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_alarm_mcp.build_alarm_timeline",
+          "network_alarm_mcp.correlate_alarms"
+        ],
+        "outputs": [
+          "alarm_timeline",
+          "alarm_correlation"
+        ]
+      },
+      {
+        "id": "topology",
+        "name": "拓扑服务链与劣化路径分析",
+        "depends_on": [
+          "identify"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_topology_mcp.find_degraded_paths",
+          "network_topology_mcp.find_impacted_services",
+          "network_topology_mcp.query_service_chain"
+        ],
+        "outputs": [
+          "degraded_paths",
+          "impacted_services",
+          "service_chain"
+        ]
+      },
+      {
+        "id": "config",
+        "name": "配置变更与割接风险分析",
+        "depends_on": [
+          "identify"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_config_mcp.diff_config_snapshots",
+          "network_config_mcp.query_config_snapshots",
+          "network_config_mcp.query_change_records",
+          "network_config_mcp.correlate_changes_with_incident",
+          "network_config_mcp.identify_risky_changes"
+        ],
+        "outputs": [
+          "config_diff",
+          "change_records",
+          "risky_changes"
+        ]
+      },
+      {
+        "id": "ticket",
+        "name": "投诉工单与维护单时间对齐",
+        "depends_on": [
+          "identify"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_ticket_mcp.query_tickets",
+          "network_ticket_mcp.query_complaints",
+          "network_ticket_mcp.correlate_tickets_with_incident"
+        ],
+        "outputs": [
+          "tickets",
+          "complaints",
+          "incident_ticket_correlation"
+        ]
+      },
+      {
+        "id": "knowledge",
+        "name": "历史案例与处置知识检索",
+        "depends_on": [
+          "kpi",
+          "alarm",
+          "topology",
+          "config",
+          "ticket"
+        ],
+        "actor": "evidence_collector",
+        "mcp_tools": [
+          "network_knowledge_mcp.retrieve_similar_fault_cases",
+          "network_knowledge_mcp.query_fault_playbook",
+          "network_knowledge_mcp.explain_diagnosis_rule",
+          "network_knowledge_mcp.summarize_case_lessons",
+          "network_knowledge_mcp.recommend_next_probe"
+        ],
+        "outputs": [
+          "similar_fault_cases",
+          "playbook",
+          "baseline_next_probes"
+        ]
+      },
+      {
+        "id": "tcegr",
+        "name": "T-CEGR 时序因果证据图推理与反事实消融",
+        "depends_on": [
+          "knowledge"
+        ],
+        "actor": "tcegr_reasoner",
+        "mcp_tools": [
+          "network_causal_mcp.rank_root_causes_tcegr"
+        ],
+        "outputs": [
+          "incident_evidence_graph",
+          "root_cause_ranking",
+          "counterfactual_ablation",
+          "counter_evidence",
+          "evidence_gaps"
+        ]
+      },
+      {
+        "id": "rca",
+        "name": "多证据融合根因排序",
+        "depends_on": [
+          "kpi",
+          "alarm",
+          "topology",
+          "config",
+          "ticket",
+          "knowledge",
+          "tcegr"
+        ],
+        "actor": "network_diagnosis_actor",
+        "branch_rules": [
+          "if transport evidence dominates, demote pure radio root causes but keep radio verification probes",
+          "if missing evidence is detected, request active_probe before high-risk action",
+          "if wrong/low-impact alarm is likely, recommend observe-only path"
+        ],
+        "outputs": [
+          "ranked_root_causes",
+          "conflict_resolution",
+          "next_best_evidence"
+        ]
+      },
+      {
+        "id": "impact",
+        "name": "业务影响与 SLA 风险评估",
+        "depends_on": [
+          "rca"
+        ],
+        "actor": "network_diagnosis_actor",
+        "mcp_tools": [
+          "network_impact_mcp.estimate_affected_users",
+          "network_impact_mcp.estimate_sla_risk",
+          "network_impact_mcp.rank_business_priority",
+          "network_impact_mcp.estimate_mttr_saving",
+          "network_impact_mcp.generate_customer_statement"
+        ],
+        "outputs": [
+          "affected_users",
+          "sla_risk",
+          "business_priority",
+          "customer_statement"
+        ]
+      },
+      {
+        "id": "active_probe",
+        "name": "Active Evidence Probe / EIG 主动取证推荐",
+        "depends_on": [
+          "tcegr",
+          "impact"
+        ],
+        "actor": "active_probe_advisor",
+        "mcp_tools": [
+          "network_causal_mcp.recommend_active_evidence_probes"
+        ],
+        "loop_back_to": [
+          "kpi",
+          "alarm",
+          "topology",
+          "config",
+          "ticket",
+          "knowledge"
+        ],
+        "loop_condition": "if uncertainty or evidence_gap remains above scenario threshold, recommend the next highest EIG evidence probe and re-run RCA after human-approved collection",
+        "outputs": [
+          "eig_active_probes",
+          "expected_uncertainty_reduction",
+          "probe_cost"
+        ]
+      },
+      {
+        "id": "action",
+        "name": "生成处置、回退与验证方案",
+        "depends_on": [
+          "rca",
+          "impact",
+          "active_probe"
+        ],
+        "actor": "network_diagnosis_actor",
+        "mcp_tools": [
+          "network_ticket_mcp.suggest_recovery_verification",
+          "network_ticket_mcp.generate_dispatch_actions"
+        ],
+        "outputs": [
+          "recommended_actions",
+          "rollback_plan",
+          "verification_plan"
+        ]
+      },
+      {
+        "id": "governance",
+        "name": "动作治理与审批边界校验",
+        "depends_on": [
+          "action"
+        ],
+        "actor": "decision_frontier_governor",
+        "mcp_tools": [
+          "network_policy_mcp.govern_closed_loop_actions"
+        ],
+        "outputs": [
+          "governed_actions",
+          "approval_requirements",
+          "hard_stops"
+        ]
+      },
+      {
+        "id": "decision_frontier",
+        "name": "Decision Frontier 多目标动作排序",
+        "depends_on": [
+          "governance"
+        ],
+        "actor": "decision_frontier_governor",
+        "mcp_tools": [
+          "network_causal_mcp.recommend_action_frontier"
+        ],
+        "outputs": [
+          "pareto_actions",
+          "false_dispatch_risk",
+          "action_risk",
+          "expected_mttr_saving",
+          "approval_hit"
+        ]
+      },
+      {
+        "id": "handoff",
+        "name": "生成 NOC 工单、审批与验证交接包",
+        "depends_on": [
+          "decision_frontier"
+        ],
+        "actor": "noc_handoff_owner",
+        "outputs": [
+          "work_orders",
+          "approval_requests",
+          "manual_dispatches",
+          "customer_update",
+          "audit_packet"
+        ]
+      },
+      {
+        "id": "receipt",
+        "name": "NOC 回执回放与关单条件校验",
+        "depends_on": [
+          "handoff"
+        ],
+        "actor": "noc_handoff_owner",
+        "outputs": [
+          "receipt_reconciliation",
+          "verification_closeout",
+          "ticket_closeout_readiness"
+        ]
+      },
+      {
+        "id": "report",
+        "name": "生成闭环报告、cockpit 与验收材料",
+        "depends_on": [
+          "receipt"
+        ],
+        "actor": "readiness_gate_auditor",
+        "outputs": [
+          "diagnosis_report",
+          "competition_cockpit",
+          "scorecard",
+          "final_award_check"
+        ]
+      }
+    ]
+  },
+  "control_flow": {
+    "parallelism": "kpi, alarm, topology, config and ticket nodes fan out after identify and join before knowledge/T-CEGR.",
+    "branching": [
+      "transport_congestion path",
+      "radio_interference path",
+      "mobility_config path",
+      "core_upf_latency path",
+      "alarm_suppression path",
+      "false_alarm_low_impact observe-only path"
+    ],
+    "loop_or_backtracking": [
+      "active_probe loops back to the highest information-gain MCP evidence source when uncertainty or evidence gaps remain.",
+      "T-CEGR counterfactual ablation removes evidence domains to check whether Top1 remains stable.",
+      "receipt verification can reopen manual dispatch or additional verification when a replayed receipt fails."
+    ],
+    "human_in_the_loop": [
+      "high-risk actions require approval",
+      "manual dispatch remains manual-only",
+      "production gate prevents production claims without operator evidence"
+    ]
+  },
+  "root_cause_ranking": {
+    "algorithm": "T-CEGR",
+    "minimum_reasoning_hops": 4,
+    "hop_examples": [
+      "incident context -> KPI/alarm/topology/config/ticket evidence",
+      "evidence -> historical cases and playbook",
+      "knowledge -> temporal causal evidence graph and counter-evidence",
+      "root cause ranking -> business impact and action governance",
+      "decision frontier -> NOC handoff and receipt closeout"
+    ],
+    "benchmark_artifacts": [
+      "network_demo/docs/tcegr_algorithm_benchmark.json",
+      "network_demo/docs/tcegr_algorithm_benchmark.md"
+    ]
+  },
+  "noc_handoff": {
+    "handoff_mode": "local_replay_and_dry_run",
+    "external_submission_allowed": false,
+    "artifacts": [
+      "network_demo/docs/noc_handoff_outbox/",
+      "network_demo/docs/noc_receipt_multi_scenario_smoke.json",
+      "network_demo/docs/noc_receipt_multi_scenario_smoke.md"
+    ]
+  },
+  "audit_outputs": [
+    "network_demo/docs/scorecard.json",
+    "network_demo/docs/dataset_realism_audit.json",
+    "network_demo/docs/production_readiness_gate.json",
+    "network_demo/docs/final_award_check.json"
+  ],
+  "production_gate": {
+    "competition_ready_required": true,
+    "controlled_pilot_ready_required": true,
+    "production_applicable_required": false,
+    "required_blockers_until_real_operator_evidence": [
+      "real_operator_profile",
+      "operator_sample_mapping",
+      "noc_receipt_contract_check",
+      "noc_expert_feedback_production"
+    ]
+  },
+  "validation_commands": [
+    "npm --prefix network_demo\\docs\\competition_cockpit test",
+    ".\\.venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_presentation_artifacts_smoke.py",
+    ".\\.venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_dataset_realism_audit.py",
+    ".\\.venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_production_readiness_gate.py",
+    ".\\.venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_final_award_check.py"
+  ]
+}

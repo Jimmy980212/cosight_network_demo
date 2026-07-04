@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "contract_generated": true,
+    "default_sample_closeout_ready": true,
+    "grey_receipt_structural_passes": true,
+    "grey_receipt_not_closeout_ready": true,
+    "missing_required_field_blocked": true,
+    "redaction_leak_blocked": true,
+    "directory_sample_supported": true
+  },
+  "positive_summary": {
+    "incident_count": 1,
+    "failed_incidents": 0,
+    "closeout_ready_incidents": 1,
+    "closeout_blocked_incidents": 0,
+    "top_level_errors": 0
+  },
+  "grey_closeout_blockers": [
+    [
+      "verification_receipts_missing",
+      "approval_not_approved",
+      "execution_not_complete"
+    ]
+  ]
+}

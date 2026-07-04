@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "contract_status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "contract_generated": true,
+    "covers_all_datasets": true,
+    "has_required_sample_files": true,
+    "all_datasets_have_collections": true,
+    "all_datasets_have_records": true,
+    "all_datasets_have_required_fields": true,
+    "all_datasets_have_vendor_mapping": true,
+    "has_redaction_requirements": true,
+    "has_contract_check_command": true,
+    "has_sample_validation_command": true,
+    "has_bundle_validation_command": true,
+    "acceptance_requires_readiness_gate": true
+  },
+  "dataset_count": 8,
+  "missing": {
+    "collections": [],
+    "records": [],
+    "required_fields": [],
+    "vendor_mapping": []
+  }
+}

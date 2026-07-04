@@ -1,0 +1,91 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "canonical_template_ready": true,
+    "canonical_contract_passes_with_draft": true,
+    "vendor_template_ready": true,
+    "vendor_contract_passes_with_draft": true,
+    "alias_template_ready": true,
+    "alias_contract_passes_with_draft": true,
+    "alias_extends_operator_variant_profile": true,
+    "missing_sample_reported": true
+  },
+  "cases": [
+    {
+      "case": "canonical_samples_generate_profile",
+      "status": "ok",
+      "template_status": "ready_for_contract_check",
+      "contract_status": "ok",
+      "summary": {
+        "dataset_count": 8,
+        "mapped_datasets": 8,
+        "datasets_needing_review": 0,
+        "missing_samples": 0,
+        "unreadable_samples": 0
+      },
+      "contract_summary": {
+        "dataset_count": 8,
+        "passed": 8,
+        "failed": 0,
+        "top_level_errors": 0,
+        "warnings": 0
+      },
+      "next_best_action": "Run operator data contract check with --mapping-path pointing to the draft profile."
+    },
+    {
+      "case": "vendor_samples_generate_profile",
+      "status": "ok",
+      "template_status": "ready_for_contract_check",
+      "contract_status": "ok",
+      "summary": {
+        "dataset_count": 8,
+        "mapped_datasets": 8,
+        "datasets_needing_review": 0,
+        "missing_samples": 0,
+        "unreadable_samples": 0
+      },
+      "contract_summary": {
+        "dataset_count": 8,
+        "passed": 8,
+        "failed": 0,
+        "top_level_errors": 0,
+        "warnings": 0
+      },
+      "next_best_action": "Run operator data contract check with --mapping-path pointing to the draft profile."
+    },
+    {
+      "case": "operator_alias_samples_generate_profile",
+      "status": "ok",
+      "template_status": "ready_for_contract_check",
+      "contract_status": "ok",
+      "summary": {
+        "dataset_count": 8,
+        "mapped_datasets": 8,
+        "datasets_needing_review": 0,
+        "missing_samples": 0,
+        "unreadable_samples": 0
+      },
+      "contract_summary": {
+        "dataset_count": 8,
+        "passed": 8,
+        "failed": 0,
+        "top_level_errors": 0,
+        "warnings": 0
+      },
+      "next_best_action": "Run operator data contract check with --mapping-path pointing to the draft profile."
+    },
+    {
+      "case": "missing_sample_reported",
+      "status": "ok",
+      "template_status": "needs_samples",
+      "summary": {
+        "dataset_count": 8,
+        "mapped_datasets": 7,
+        "datasets_needing_review": 1,
+        "missing_samples": 1,
+        "unreadable_samples": 0
+      }
+    }
+  ]
+}

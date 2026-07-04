@@ -1,0 +1,145 @@
+[
+  {
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+    "source_action_step": 1,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-GL-001-5G-01 传输专业 observe 处置交接",
+    "description": "核查 PTN-NJ-GL-AGG-01 上相关业务 VLAN 的临时迁移流量、链路利用率、丢包和时延。",
+    "owner": "传输专业",
+    "target": "PTN-NJ-GL-AGG-01",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认当前临时迁移或保护倒换仍在生效。",
+      "确认回退路径容量足够且无 active critical 告警。",
+      "记录回退前后的 KPI 与告警快照。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `transport_congestion` 使用 owner `传输专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-GL-TRANSPORT"
+    ],
+    "audit_tags": [
+      "scenario:CASE-5G-SPEED-DROP-001",
+      "cell:NJ-GL-001-5G-01",
+      "root_cause:传输汇聚链路拥塞，诱因为临时流量迁移/割接变更"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+    "source_action_step": 2,
+    "work_order_type": "policy_review",
+    "status": "blocked_for_manual_review",
+    "title": "NJ-GL-001-5G-01 传输专业 manual_only 处置交接",
+    "description": "优先回滚或重平衡 PTN-NJ-GL-AGG-01 上 VLAN 5101 的临时迁移流量，必要时切换保护路径或扩容。",
+    "owner": "传输专业",
+    "target": "PTN-NJ-GL-AGG-01",
+    "priority": "P1",
+    "risk_level": "critical",
+    "action_type": "manual_only",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": true,
+    "rollback_prerequisites": [
+      "确认当前临时迁移或保护倒换仍在生效。",
+      "确认回退路径容量足够且无 active critical 告警。",
+      "记录回退前后的 KPI 与告警快照。"
+    ],
+    "verification_kpis": [
+      "packet_loss_pct < 0.1",
+      "backhaul_latency_ms < 10",
+      "dl_throughput_mbps > 250"
+    ],
+    "policy_reasons": [
+      "动作类型 `manual_only`：High-risk field or network change action that must remain manual in this demo.",
+      "根因类别 `transport_congestion` 使用 owner `传输专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-GL-TRANSPORT",
+      "当前窗口阻止该动作类型，必须改为派单或审批后人工执行。",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-5G-SPEED-DROP-001",
+      "cell:NJ-GL-001-5G-01",
+      "root_cause:传输汇聚链路拥塞，诱因为临时流量迁移/割接变更"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-GL-001-5G-01 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-GL-001-5G-01",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认当前临时迁移或保护倒换仍在生效。",
+      "确认回退路径容量足够且无 active critical 告警。",
+      "记录回退前后的 KPI 与告警快照。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `transport_congestion` 使用 owner `传输专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-GL-TRANSPORT"
+    ],
+    "audit_tags": [
+      "scenario:CASE-5G-SPEED-DROP-001",
+      "cell:NJ-GL-001-5G-01",
+      "root_cause:传输汇聚链路拥塞，诱因为临时流量迁移/割接变更"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+    "source_action_step": 4,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-GL-001-5G-01 无线优化 observe 处置交接",
+    "description": "若传输恢复后无线 KPI 仍异常，进入无线干扰、容量和参数复核流程。",
+    "owner": "无线优化",
+    "target": "NJ-GL-001-5G-01",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认当前临时迁移或保护倒换仍在生效。",
+      "确认回退路径容量足够且无 active critical 告警。",
+      "记录回退前后的 KPI 与告警快照。"
+    ],
+    "verification_kpis": [
+      "PRB/CQI/SINR 指标恢复",
+      "RRC/切换成功率恢复"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `transport_congestion` 使用 owner `传输专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-GL-TRANSPORT"
+    ],
+    "audit_tags": [
+      "scenario:CASE-5G-SPEED-DROP-001",
+      "cell:NJ-GL-001-5G-01",
+      "root_cause:传输汇聚链路拥塞，诱因为临时流量迁移/割接变更"
+    ]
+  }
+]

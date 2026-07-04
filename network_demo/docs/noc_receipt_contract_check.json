@@ -1,0 +1,208 @@
+{
+  "status": "ok",
+  "contract_ready": true,
+  "closeout_ready": true,
+  "require_redaction": true,
+  "require_closeout_ready": true,
+  "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+  "summary": {
+    "incident_count": 1,
+    "failed_incidents": 0,
+    "closeout_ready_incidents": 1,
+    "closeout_blocked_incidents": 0,
+    "top_level_errors": 0
+  },
+  "top_level_errors": [],
+  "redaction": {
+    "status": "ok",
+    "ready": true,
+    "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+    "files_scanned": 1,
+    "finding_count": 0,
+    "findings": [],
+    "errors": []
+  },
+  "incidents": [
+    {
+      "index": 0,
+      "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+      "status": "ok",
+      "closeout_ready": true,
+      "closeout_blockers": [],
+      "collections": [
+        {
+          "name": "work_order_receipts",
+          "status": "ok",
+          "present": true,
+          "record_count": 4,
+          "record_errors": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "approval_receipts",
+          "status": "ok",
+          "present": true,
+          "record_count": 1,
+          "record_errors": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "verification_receipts",
+          "status": "ok",
+          "present": true,
+          "record_count": 9,
+          "record_errors": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "contract_spec": {
+    "schema_version": "1.0",
+    "payload_shapes": [
+      "single incident object",
+      "object with receipts[] incident list",
+      "list of incident objects"
+    ],
+    "incident_required_fields": [
+      "incident_id"
+    ],
+    "incident_recommended_fields": [
+      "source_system",
+      "captured_at"
+    ],
+    "collections": {
+      "work_order_receipts": {
+        "required": true,
+        "min_records": 1,
+        "required_fields": [
+          "receipt_id",
+          "work_order_id",
+          "external_ticket_id",
+          "owner_acknowledgement"
+        ],
+        "any_of": [
+          [
+            "status",
+            "execution_status"
+          ]
+        ],
+        "state_field": "execution_status or status",
+        "allowed_states": [
+          "aborted",
+          "accepted",
+          "blocked",
+          "canceled",
+          "cancelled",
+          "closed",
+          "complete",
+          "completed",
+          "delayed",
+          "error",
+          "errored",
+          "executed",
+          "expired",
+          "failed",
+          "failure",
+          "in_progress",
+          "no_response",
+          "not_executed",
+          "observed",
+          "partial",
+          "partial_success",
+          "partially_completed",
+          "partially_executed",
+          "pending",
+          "queued",
+          "running",
+          "scheduled",
+          "skipped",
+          "sla_timeout",
+          "submitted",
+          "succeeded",
+          "success",
+          "timed_out",
+          "timeout",
+          "verified"
+        ]
+      },
+      "approval_receipts": {
+        "required": true,
+        "min_records": 0,
+        "required_fields": [
+          "receipt_id",
+          "approval_id",
+          "work_order_id",
+          "decision"
+        ],
+        "any_of": [],
+        "state_field": "decision",
+        "allowed_states": [
+          "approve",
+          "approved",
+          "declined",
+          "denied",
+          "deny",
+          "more_evidence",
+          "need_evidence",
+          "needs_evidence",
+          "not_approved",
+          "ok",
+          "pass",
+          "passed",
+          "pending_evidence",
+          "reject",
+          "rejected",
+          "requires_evidence",
+          "supplement_required",
+          "supplemental_evidence_required"
+        ]
+      },
+      "verification_receipts": {
+        "required": true,
+        "min_records": 0,
+        "required_fields": [
+          "receipt_id",
+          "result_state",
+          "collected_at",
+          "source_system",
+          "evidence_refs"
+        ],
+        "any_of": [
+          [
+            "checkpoint_id",
+            "verification_result_id"
+          ]
+        ],
+        "state_field": "result_state",
+        "allowed_states": [
+          "fail",
+          "failed",
+          "ng",
+          "not_ok",
+          "ok",
+          "pass",
+          "passed"
+        ]
+      }
+    },
+    "closeout_ready_rules": [
+      "at least one work_order_receipt is present",
+      "at least one verification_receipt is present",
+      "all approval decisions are approved/pass/ok",
+      "all work-order execution states are executed/observed/closed/verified/complete",
+      "all work-order receipts include owner_acknowledgement=true",
+      "all verification result_state values are pass/passed/ok"
+    ],
+    "redaction_rules": [
+      "No credentials, tokens, cookies, API keys, or secret-like fields.",
+      "No raw customer identifiers, mobile numbers, emails, URLs, or IPv4 addresses.",
+      "Use stable synthetic IDs for incidents, tickets, work orders, approvals, and evidence refs."
+    ]
+  }
+}

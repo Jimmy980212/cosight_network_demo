@@ -1,0 +1,26 @@
+[
+  {
+    "dry_run_id": "DRY-CASE-FALSE-ALARM-009-01",
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-01",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "保留 NJ-YH-009-5G-01 的告警、KPI、拓扑和工单快照，确认当前不满足故障升级条件。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-FALSE-ALARM-009-02",
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-02",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "暂不升级为故障工单或改网处置，保留告警、KPI、拓扑和工单快照，观察 15 分钟并等待复现或用户投诉。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-FALSE-ALARM-009-03",
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-03",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  }
+]

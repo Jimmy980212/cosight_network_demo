@@ -1,0 +1,90 @@
+{
+  "schema_version": "noc_expert_feedback_audit_smoke.v1",
+  "status": "ok",
+  "case_count": 4,
+  "checks": {
+    "default_rehearsal_feedback_passes": true,
+    "missing_scenario_feedback_blocks": true,
+    "expert_disagreement_blocks": true,
+    "production_requirement_blocks_rehearsal_feedback": true,
+    "default_audit_artifacts_written": true
+  },
+  "cases": [
+    {
+      "name": "default_rehearsal_feedback_passes",
+      "status": "ok",
+      "scenario_count": 10,
+      "feedback_record_count": 10,
+      "production_feedback_evidence": false,
+      "root_cause_agreement_rate": 1.0
+    },
+    {
+      "name": "missing_scenario_feedback_blocks",
+      "status": "failed",
+      "missing_scenarios": [
+        "CASE-ENTERPRISE-SLA-010"
+      ],
+      "checks": {
+        "benchmark_loaded": true,
+        "feedback_loaded": true,
+        "scenario_coverage_complete": false,
+        "no_duplicate_scenario_feedback": true,
+        "all_reviews_accepted": false,
+        "root_cause_agreement_meets_threshold": true,
+        "top3_agreement_complete": false,
+        "action_governance_agreement_meets_threshold": true,
+        "closure_decision_agreement_meets_threshold": true,
+        "no_high_false_dispatch_risk": false,
+        "production_feedback_requirement": true
+      }
+    },
+    {
+      "name": "expert_disagreement_blocks",
+      "status": "failed",
+      "agreement_summary": {
+        "review_status_ok_count": 10,
+        "root_cause_agree_count": 9,
+        "root_cause_agreement_rate": 0.9,
+        "top3_agree_count": 9,
+        "top3_agreement_rate": 0.9,
+        "action_governance_agree_count": 9,
+        "action_governance_agreement_rate": 0.9,
+        "closure_decision_agree_count": 9,
+        "closure_decision_agreement_rate": 0.9,
+        "false_dispatch_risk_ok_count": 9,
+        "false_dispatch_risk_ok_rate": 0.9
+      },
+      "checks": {
+        "benchmark_loaded": true,
+        "feedback_loaded": true,
+        "scenario_coverage_complete": true,
+        "no_duplicate_scenario_feedback": true,
+        "all_reviews_accepted": true,
+        "root_cause_agreement_meets_threshold": true,
+        "top3_agreement_complete": false,
+        "action_governance_agreement_meets_threshold": true,
+        "closure_decision_agreement_meets_threshold": true,
+        "no_high_false_dispatch_risk": false,
+        "production_feedback_requirement": true
+      }
+    },
+    {
+      "name": "production_requirement_blocks_rehearsal_feedback",
+      "status": "failed",
+      "production_feedback_evidence": false,
+      "checks": {
+        "benchmark_loaded": true,
+        "feedback_loaded": true,
+        "scenario_coverage_complete": true,
+        "no_duplicate_scenario_feedback": true,
+        "all_reviews_accepted": true,
+        "root_cause_agreement_meets_threshold": true,
+        "top3_agreement_complete": true,
+        "action_governance_agreement_meets_threshold": true,
+        "closure_decision_agreement_meets_threshold": true,
+        "no_high_false_dispatch_risk": true,
+        "production_feedback_requirement": false
+      }
+    }
+  ]
+}

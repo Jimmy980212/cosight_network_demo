@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "dataset": "network_scenario_catalog",
+    "version": "1.0",
+    "description": "Scenario catalog used to demonstrate reusable communication-network diagnosis patterns."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "name": "5G downlink throughput degradation",
+      "status": "primary_demo",
+      "affected_object": "NJ-GL-001-5G-01",
+      "city": "南京",
+      "district": "鼓楼区",
+      "site_id": "NJ-GL-001",
+      "ne_id": "PTN-NJ-GL-AGG-01",
+      "service": "5G eMBB",
+      "incident_time": "2026-06-17 10:00:00",
+      "start_time": "2026-06-17 09:30:00",
+      "end_time": "2026-06-17 10:30:00",
+      "diagnosis_pattern": "KPI anomaly + transport alarm + topology degraded path + change/ticket correlation",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "expected_root_cause_keywords": [
+        "传输",
+        "汇聚",
+        "拥塞"
+      ]
+    },
+    {
+      "scenario_id": "CASE-RADIO-INTERFERENCE-002",
+      "name": "Radio interference and quality degradation",
+      "status": "backup_case",
+      "affected_object": "NJ-GL-002-5G-01",
+      "city": "南京",
+      "district": "鼓楼区",
+      "site_id": "NJ-GL-002",
+      "ne_id": "gNB-NJ-GL-002",
+      "service": "5G eMBB",
+      "incident_time": "2026-06-17 11:00:00",
+      "start_time": "2026-06-17 10:30:00",
+      "end_time": "2026-06-17 11:30:00",
+      "diagnosis_pattern": "CQI/SINR degradation + normal transport path + interference-oriented radio checks",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "expected_root_cause_keywords": [
+        "无线",
+        "质量"
+      ]
+    },
+    {
+      "scenario_id": "CASE-MOBILITY-PARAM-003",
+      "name": "Mobility KPI degradation after parameter change",
+      "status": "backup_case",
+      "affected_object": "NJ-XW-003-5G-02",
+      "city": "南京",
+      "district": "玄武区",
+      "site_id": "NJ-XW-003",
+      "ne_id": "gNB-NJ-XW-003",
+      "service": "5G mobility",
+      "incident_time": "2026-06-17 14:00:00",
+      "start_time": "2026-06-17 13:30:00",
+      "end_time": "2026-06-17 14:30:00",
+      "diagnosis_pattern": "handover/drop KPI anomaly + config diff + no transport evidence",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "expected_root_cause_keywords": [
+        "切换",
+        "参数",
+        "移动性"
+      ]
+    },
+    {
+      "scenario_id": "CASE-NEIGHBOR-MISSING-004",
+      "name": "Neighbor relation change caused border mobility degradation",
+      "status": "benchmark_case",
+      "affected_object": "NJ-QH-004-5G-03",
+      "city": "南京",
+      "district": "秦淮区",
+      "site_id": "NJ-QH-004",
+      "ne_id": "gNB-NJ-QH-004",
+      "service": "5G mobility",
+      "incident_time": "2026-06-17 15:00:00",
+      "start_time": "2026-06-17 14:30:00",
+      "end_time": "2026-06-17 15:30:00",
+      "diagnosis_pattern": "handover/drop KPI anomaly + neighbor relation change + clean transport path",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "expected_root_cause_keywords": [
+        "切换",
+        "参数",
+        "移动性"
+      ]
+    },
+    {
+      "scenario_id": "CASE-RADIO-CAPACITY-005",
+      "name": "Event-hour radio quality and capacity degradation",
+      "status": "benchmark_case",
+      "affected_object": "NJ-JN-005-5G-01",
+      "city": "南京",
+      "district": "江宁区",
+      "site_id": "NJ-JN-005",
+      "ne_id": "gNB-NJ-JN-005",
+      "service": "5G event assurance",
+      "incident_time": "2026-06-17 16:00:00",
+      "start_time": "2026-06-17 15:30:00",
+      "end_time": "2026-06-17 16:30:00",
+      "diagnosis_pattern": "PRB/CQI/SINR degradation + RAN quality alarms + normal transport evidence",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "expected_root_cause_keywords": [
+        "无线",
+        "质量"
+      ]
+    },
+    {
+      "scenario_id": "CASE-TRANSPORT-MULTICELL-006",
+      "name": "Multi-cell transport aggregation congestion",
+      "status": "benchmark_case",
+      "affected_object": "NJ-GL-006-5G-02",
+      "city": "南京",
+      "district": "鼓楼区",
+      "site_id": "NJ-GL-006",
+      "ne_id": "PTN-NJ-GL-AGG-02",
+      "service": "5G eMBB",
+      "incident_time": "2026-06-17 17:00:00",
+      "start_time": "2026-06-17 16:30:00",
+      "end_time": "2026-06-17 17:30:00",
+      "diagnosis_pattern": "multi-cell KPI degradation + transport alarm + degraded service-chain path + traffic migration",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "expected_root_cause_keywords": [
+        "传输",
+        "汇聚",
+        "拥塞"
+      ]
+    },
+    {
+      "scenario_id": "CASE-UPF-LATENCY-007",
+      "name": "Core UPF user-plane latency and N6 congestion",
+      "status": "benchmark_case",
+      "affected_object": "NJ-JY-007-5G-01",
+      "city": "南京",
+      "district": "建邺区",
+      "site_id": "NJ-JY-007",
+      "ne_id": "UPF-NJ-MEC-02",
+      "service": "5G enterprise slice",
+      "incident_time": "2026-06-17 18:30:00",
+      "start_time": "2026-06-17 18:00:00",
+      "end_time": "2026-06-17 19:00:00",
+      "diagnosis_pattern": "normal RAN/transport backhaul + core latency KPI + UPF alarms + N6 degraded path + UPF policy change",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "expected_root_cause_keywords": [
+        "核心网",
+        "UPF",
+        "时延"
+      ]
+    },
+    {
+      "scenario_id": "CASE-ALARM-SUPPRESSED-008",
+      "name": "Cell outage hidden by alarm suppression profile",
+      "status": "benchmark_case",
+      "affected_object": "NJ-PK-008-5G-01",
+      "city": "南京",
+      "district": "浦口区",
+      "site_id": "NJ-PK-008",
+      "ne_id": "gNB-NJ-PK-008",
+      "service": "5G residential broadband",
+      "incident_time": "2026-06-17 19:30:00",
+      "start_time": "2026-06-17 19:00:00",
+      "end_time": "2026-06-17 20:00:00",
+      "diagnosis_pattern": "hard KPI outage + suppressed alarm profile + cell unavailable topology + customer complaint",
+      "expected_root_cause": "告警抑制导致小区退服漏告警",
+      "expected_root_cause_keywords": [
+        "告警",
+        "抑制",
+        "退服"
+      ]
+    },
+    {
+      "scenario_id": "CASE-FALSE-ALARM-009",
+      "name": "Minor RAN alarm with no user-visible impact",
+      "status": "benchmark_case",
+      "affected_object": "NJ-YH-009-5G-01",
+      "city": "南京",
+      "district": "雨花台区",
+      "site_id": "NJ-YH-009",
+      "ne_id": "gNB-NJ-YH-009",
+      "service": "5G eMBB",
+      "incident_time": "2026-06-17 20:15:00",
+      "start_time": "2026-06-17 20:00:00",
+      "end_time": "2026-06-17 20:45:00",
+      "diagnosis_pattern": "minor RAN early-warning alarm + normal KPI + normal topology + no change + no ticket or complaint",
+      "expected_root_cause": "误告警或低业务影响，建议观察不升级",
+      "expected_root_cause_keywords": [
+        "误告警",
+        "低业务",
+        "观察"
+      ]
+    },
+    {
+      "scenario_id": "CASE-ENTERPRISE-SLA-010",
+      "name": "Enterprise SLA latency jitter on platinum slice",
+      "status": "benchmark_case",
+      "affected_object": "NJ-JY-010-5G-01",
+      "city": "南京",
+      "district": "建邺区",
+      "site_id": "NJ-JY-010",
+      "ne_id": "UPF-NJ-MEC-03",
+      "service": "5G enterprise private network",
+      "incident_time": "2026-06-17 21:00:00",
+      "start_time": "2026-06-17 20:30:00",
+      "end_time": "2026-06-17 21:30:00",
+      "diagnosis_pattern": "platinum enterprise SLA jitter + core latency KPI + N6/GTP-U alarm + UPF policy change",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "expected_root_cause_keywords": [
+        "核心网",
+        "UPF",
+        "时延"
+      ]
+    }
+  ]
+}

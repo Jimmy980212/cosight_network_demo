@@ -1,0 +1,247 @@
+{
+  "status": "ok",
+  "cases": [
+    {
+      "name": "json_payload",
+      "question": "{\"incident_id\": \"INC-NOC-20260623-001\", \"city\": \"南京\", \"district\": \"建邺区\", \"cell_id\": \"NJ-JY-010-5G-01\", \"site_id\": \"NJ-JY-010\", \"ne_id\": \"UPF-NJ-MEC-03\", \"service\": \"5G enterprise private network\", \"incident_time\": \"2026-06-17T21:00:00\", \"symptom\": \"政企切片 SLA 抖动，N6/GTP-U 时延升高\"}",
+      "scenario_id": "CASE-ENTERPRISE-SLA-010",
+      "context_overrides": {
+        "incident_id": "INC-NOC-20260623-001",
+        "city": "南京",
+        "district": "建邺区",
+        "cell_id": "NJ-JY-010-5G-01",
+        "site_id": "NJ-JY-010",
+        "ne_id": "UPF-NJ-MEC-03",
+        "service": "5G enterprise private network",
+        "incident_time": "2026-06-17 21:00:00",
+        "start_time": "2026-06-17 20:30:00",
+        "end_time": "2026-06-17 21:30:00"
+      },
+      "metadata": {
+        "schema": "noc_event_input_v1",
+        "input_mode": "json",
+        "matched_scenario_id": "CASE-ENTERPRISE-SLA-010",
+        "match_reason": "cell_id",
+        "extracted_fields": [
+          "cell_id",
+          "city",
+          "district",
+          "end_time",
+          "incident_id",
+          "incident_time",
+          "ne_id",
+          "service",
+          "site_id",
+          "start_time"
+        ],
+        "field_sources": {
+          "cell_id": "json_payload",
+          "city": "json_payload",
+          "district": "json_payload",
+          "end_time": "derived",
+          "incident_id": "json_payload",
+          "incident_time": "json_payload",
+          "ne_id": "json_payload",
+          "service": "json_payload",
+          "site_id": "json_payload",
+          "start_time": "derived"
+        },
+        "warnings": []
+      },
+      "pilot_readiness": {
+        "schema": "noc_event_input_pilot_readiness_v1",
+        "ready": true,
+        "errors": [],
+        "warnings": [],
+        "match_reason": "cell_id",
+        "matched_scenario_id": "CASE-ENTERPRISE-SLA-010",
+        "required_fields": {
+          "incident_id": true,
+          "incident_time": true,
+          "time_window": true,
+          "affected_network_object": true,
+          "non_fallback_scenario_match": true
+        }
+      }
+    },
+    {
+      "name": "key_value_text",
+      "question": "故障单号: NOC-20260623-002; 城市: 南京; 区县: 鼓楼区; 小区: NJ-GL-001-5G-01; 网元: PTN-NJ-GL-AGG-01; 故障时间: 2026-06-17 10:00:00; 业务: 5G eMBB; 下行速率突降并伴随丢包",
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "context_overrides": {
+        "incident_id": "NOC-20260623-002",
+        "incident_time": "2026-06-17 10:00:00",
+        "city": "南京",
+        "district": "鼓楼区",
+        "cell_id": "NJ-GL-001-5G-01",
+        "ne_id": "PTN-NJ-GL-AGG-01",
+        "service": "5G eMBB",
+        "start_time": "2026-06-17 09:30:00",
+        "end_time": "2026-06-17 10:30:00",
+        "site_id": "NJ-GL-001"
+      },
+      "metadata": {
+        "schema": "noc_event_input_v1",
+        "input_mode": "text",
+        "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+        "match_reason": "cell_id",
+        "extracted_fields": [
+          "cell_id",
+          "city",
+          "district",
+          "end_time",
+          "incident_id",
+          "incident_time",
+          "ne_id",
+          "service",
+          "site_id",
+          "start_time"
+        ],
+        "field_sources": {
+          "cell_id": "key_value_text",
+          "city": "key_value_text",
+          "district": "key_value_text",
+          "end_time": "derived",
+          "incident_id": "key_value_text",
+          "incident_time": "key_value_text",
+          "ne_id": "key_value_text",
+          "service": "key_value_text",
+          "site_id": "derived",
+          "start_time": "derived"
+        },
+        "warnings": [
+          "site_id_derived_from_cell_id"
+        ]
+      },
+      "pilot_readiness": {
+        "schema": "noc_event_input_pilot_readiness_v1",
+        "ready": true,
+        "errors": [],
+        "warnings": [
+          "site_id_derived_from_cell_id"
+        ],
+        "match_reason": "cell_id",
+        "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+        "required_fields": {
+          "incident_id": true,
+          "incident_time": true,
+          "time_window": true,
+          "affected_network_object": true,
+          "non_fallback_scenario_match": true
+        }
+      }
+    },
+    {
+      "name": "free_text",
+      "question": "南京浦口区 NJ-PK-008-5G-01 在 2026-06-17 19:30 出现退服，疑似告警抑制导致漏告警",
+      "scenario_id": "CASE-ALARM-SUPPRESSED-008",
+      "context_overrides": {
+        "cell_id": "NJ-PK-008-5G-01",
+        "incident_time": "2026-06-17 19:30:00",
+        "service": "5G eMBB",
+        "city": "南京",
+        "district": "浦口区",
+        "start_time": "2026-06-17 19:00:00",
+        "end_time": "2026-06-17 20:00:00",
+        "site_id": "NJ-PK-008"
+      },
+      "metadata": {
+        "schema": "noc_event_input_v1",
+        "input_mode": "text",
+        "matched_scenario_id": "CASE-ALARM-SUPPRESSED-008",
+        "match_reason": "cell_id",
+        "extracted_fields": [
+          "cell_id",
+          "city",
+          "district",
+          "end_time",
+          "incident_time",
+          "service",
+          "site_id",
+          "start_time"
+        ],
+        "field_sources": {
+          "cell_id": "free_text",
+          "city": "free_text",
+          "district": "free_text",
+          "end_time": "derived",
+          "incident_time": "free_text",
+          "service": "free_text",
+          "site_id": "derived",
+          "start_time": "derived"
+        },
+        "warnings": [
+          "site_id_derived_from_cell_id"
+        ]
+      },
+      "pilot_readiness": {
+        "schema": "noc_event_input_pilot_readiness_v1",
+        "ready": false,
+        "errors": [
+          "incident_id_missing"
+        ],
+        "warnings": [
+          "site_id_derived_from_cell_id"
+        ],
+        "match_reason": "cell_id",
+        "matched_scenario_id": "CASE-ALARM-SUPPRESSED-008",
+        "required_fields": {
+          "incident_id": false,
+          "incident_time": true,
+          "time_window": true,
+          "affected_network_object": true,
+          "non_fallback_scenario_match": true
+        }
+      }
+    },
+    {
+      "name": "fallback_text",
+      "question": "请帮我看一下网络体验不好，先给一个排障建议。",
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "context_overrides": {},
+      "metadata": {
+        "schema": "noc_event_input_v1",
+        "input_mode": "text",
+        "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+        "match_reason": "fallback_first_scenario",
+        "extracted_fields": [],
+        "field_sources": {},
+        "warnings": []
+      },
+      "pilot_readiness": {
+        "schema": "noc_event_input_pilot_readiness_v1",
+        "ready": false,
+        "errors": [
+          "incident_id_missing",
+          "incident_time_missing_or_unparsed",
+          "time_window_missing",
+          "affected_network_object_missing",
+          "unsafe_scenario_match:fallback_first_scenario"
+        ],
+        "warnings": [],
+        "match_reason": "fallback_first_scenario",
+        "matched_scenario_id": "CASE-5G-SPEED-DROP-001",
+        "required_fields": {
+          "incident_id": false,
+          "incident_time": false,
+          "time_window": false,
+          "affected_network_object": false,
+          "non_fallback_scenario_match": false
+        }
+      }
+    }
+  ],
+  "checks": {
+    "json_incident_id_extracted": true,
+    "json_time_window_derived": true,
+    "json_matches_enterprise_sla_case": true,
+    "kv_cell_and_ne_extracted": true,
+    "kv_incident_id_normalized_for_input": true,
+    "free_text_keyword_match": true,
+    "free_text_site_id_derived": true,
+    "json_pilot_readiness_passes": true,
+    "kv_pilot_readiness_passes": true,
+    "free_text_without_incident_id_not_pilot_ready": true,
+    "fallback_text_not_pilot_ready": true
+  }
+}

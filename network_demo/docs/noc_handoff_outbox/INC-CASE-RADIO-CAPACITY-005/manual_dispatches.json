@@ -1,0 +1,10 @@
+[
+  {
+    "dispatch_id": "DISP-CASE-RADIO-CAPACITY-005-01",
+    "work_order_id": "WO-CASE-RADIO-CAPACITY-005-01",
+    "owner": "无线优化",
+    "target": "NJ-JN-005-5G-01",
+    "status": "blocked_for_manual_review",
+    "bridge_instruction": "仅生成派单与审批材料，智能体不得自动执行该动作。"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "default_preflight_generated": true,
+    "default_is_read_only_and_non_submitting": true,
+    "default_keeps_production_false": true,
+    "baseline_rehearsal_ready_but_strict_gate_blocked": true,
+    "exposes_expected_hard_stops": true,
+    "hard_stops_include_owner_and_validation": true,
+    "owner_action_queue_present": true,
+    "dataset_checklist_complete": true,
+    "commands_split_run_now_from_blocked": true,
+    "blocked_commands_require_external_readiness": true,
+    "commands_carry_expert_feedback_path": true,
+    "rehearsal_bundle_not_production_evidence": true,
+    "approved_authorization_alone_not_enough": true,
+    "evidence_pack_skips_demo": true,
+    "safety_boundary_is_explicit": true
+  },
+  "default_status": "waiting_for_operator_evidence",
+  "default_production_applicable": false,
+  "default_safe_to_run_external_submission": false,
+  "rehearsal_status": "waiting_for_operator_evidence",
+  "authorization_only_status": "waiting_for_operator_evidence",
+  "hard_stop_count": 10,
+  "dataset_count": 8
+}

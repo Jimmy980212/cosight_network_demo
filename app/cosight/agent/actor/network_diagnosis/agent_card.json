@@ -1,0 +1,16 @@
+{
+  "agent_id": "network_diagnosis",
+  "agent_name": "NetSight-CoPilot NOC 智能体",
+  "agent_description": "面向通信网络 NOC 的根因诊断与闭环处置智能体，支持 KPI、告警、拓扑、配置、工单、知识库、业务影响和动作治理多域证据融合。",
+  "agent_icon": "fault_agent.svg",
+  "skills": [
+    "network_kpi_mcp",
+    "network_alarm_mcp",
+    "network_topology_mcp",
+    "network_config_mcp",
+    "network_ticket_mcp",
+    "network_knowledge_mcp",
+    "network_impact_mcp",
+    "network_policy_mcp"
+  ]
+}

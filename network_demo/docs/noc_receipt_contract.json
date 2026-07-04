@@ -1,0 +1,232 @@
+{
+  "status": "ok",
+  "schema_version": "1.0",
+  "contract_spec": {
+    "schema_version": "1.0",
+    "payload_shapes": [
+      "single incident object",
+      "object with receipts[] incident list",
+      "list of incident objects"
+    ],
+    "incident_required_fields": [
+      "incident_id"
+    ],
+    "incident_recommended_fields": [
+      "source_system",
+      "captured_at"
+    ],
+    "collections": {
+      "work_order_receipts": {
+        "required": true,
+        "min_records": 1,
+        "required_fields": [
+          "receipt_id",
+          "work_order_id",
+          "external_ticket_id",
+          "owner_acknowledgement"
+        ],
+        "any_of": [
+          [
+            "status",
+            "execution_status"
+          ]
+        ],
+        "state_field": "execution_status or status",
+        "allowed_states": [
+          "aborted",
+          "accepted",
+          "blocked",
+          "canceled",
+          "cancelled",
+          "closed",
+          "complete",
+          "completed",
+          "delayed",
+          "error",
+          "errored",
+          "executed",
+          "expired",
+          "failed",
+          "failure",
+          "in_progress",
+          "no_response",
+          "not_executed",
+          "observed",
+          "partial",
+          "partial_success",
+          "partially_completed",
+          "partially_executed",
+          "pending",
+          "queued",
+          "running",
+          "scheduled",
+          "skipped",
+          "sla_timeout",
+          "submitted",
+          "succeeded",
+          "success",
+          "timed_out",
+          "timeout",
+          "verified"
+        ]
+      },
+      "approval_receipts": {
+        "required": true,
+        "min_records": 0,
+        "required_fields": [
+          "receipt_id",
+          "approval_id",
+          "work_order_id",
+          "decision"
+        ],
+        "any_of": [],
+        "state_field": "decision",
+        "allowed_states": [
+          "approve",
+          "approved",
+          "declined",
+          "denied",
+          "deny",
+          "more_evidence",
+          "need_evidence",
+          "needs_evidence",
+          "not_approved",
+          "ok",
+          "pass",
+          "passed",
+          "pending_evidence",
+          "reject",
+          "rejected",
+          "requires_evidence",
+          "supplement_required",
+          "supplemental_evidence_required"
+        ]
+      },
+      "verification_receipts": {
+        "required": true,
+        "min_records": 0,
+        "required_fields": [
+          "receipt_id",
+          "result_state",
+          "collected_at",
+          "source_system",
+          "evidence_refs"
+        ],
+        "any_of": [
+          [
+            "checkpoint_id",
+            "verification_result_id"
+          ]
+        ],
+        "state_field": "result_state",
+        "allowed_states": [
+          "fail",
+          "failed",
+          "ng",
+          "not_ok",
+          "ok",
+          "pass",
+          "passed"
+        ]
+      }
+    },
+    "closeout_ready_rules": [
+      "at least one work_order_receipt is present",
+      "at least one verification_receipt is present",
+      "all approval decisions are approved/pass/ok",
+      "all work-order execution states are executed/observed/closed/verified/complete",
+      "all work-order receipts include owner_acknowledgement=true",
+      "all verification result_state values are pass/passed/ok"
+    ],
+    "redaction_rules": [
+      "No credentials, tokens, cookies, API keys, or secret-like fields.",
+      "No raw customer identifiers, mobile numbers, emails, URLs, IPv4/IPv6 addresses, MAC addresses, IMSI, IMEI, ICCID, or MSISDN.",
+      "Use stable synthetic IDs for incidents, tickets, work orders, approvals, and evidence refs."
+    ]
+  },
+  "default_sample": {
+    "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipts.json",
+    "exists": true,
+    "incident_count": 1,
+    "work_order_receipts": 4,
+    "approval_receipts": 1,
+    "verification_receipts": 9
+  },
+  "edge_case_samples": [
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\approval_rejected.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 1,
+      "approval_receipts": 1,
+      "verification_receipts": 0,
+      "case_name": "approval_rejected"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\execution_missing_after_approval.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 1,
+      "approval_receipts": 1,
+      "verification_receipts": 0,
+      "case_name": "execution_missing_after_approval"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\needs_evidence.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 1,
+      "approval_receipts": 1,
+      "verification_receipts": 0,
+      "case_name": "needs_evidence"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\partial_execution.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 2,
+      "approval_receipts": 1,
+      "verification_receipts": 0,
+      "case_name": "partial_execution"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_delayed.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 4,
+      "approval_receipts": 1,
+      "verification_receipts": 8,
+      "case_name": "verification_delayed"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_failed.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 4,
+      "approval_receipts": 1,
+      "verification_receipts": 1,
+      "case_name": "verification_failed"
+    },
+    {
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\work_order_timeout.json",
+      "exists": true,
+      "incident_count": 1,
+      "work_order_receipts": 2,
+      "approval_receipts": 1,
+      "verification_receipts": 0,
+      "case_name": "work_order_timeout"
+    }
+  ],
+  "validation_commands": [
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_receipt_contract_check.py --sample-path D:\\secure\\samples\\noc_receipts.json --require-redaction",
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_receipt_contract_check.py --sample-path D:\\secure\\samples\\noc_receipts.json --require-redaction --require-closeout-ready",
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_receipt_contract_check_smoke.py"
+  ],
+  "acceptance_criteria": [
+    "External receipt samples pass structural contract validation.",
+    "Samples pass redaction scanning with zero findings.",
+    "Closeout-ready evidence passes only when execution, approval, owner acknowledgement, and verification receipts are all complete.",
+    "Rejected approval, missing execution, partial execution, failed verification, and timeout samples remain not closeout-ready.",
+    "ready_for_ticket_closure is claimed only after the real_api demo or receipt replay applies external receipts."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight-copilot.local/schemas/topology.schema.json",
+  "title": "NetSight-CoPilot topology",
+  "type": "object",
+  "required": ["metadata", "nodes", "links", "service_chains"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataset", "version"],
+      "additionalProperties": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "type": "string" },
+          "name": { "type": "string" },
+          "site_id": { "type": "string" },
+          "city": { "type": "string" },
+          "district": { "type": "string" },
+          "source_system": { "type": "string" },
+          "source_mode": { "type": "string" },
+          "source_dataset": { "type": "string" },
+          "source_record_id": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "target", "type", "status"],
+        "properties": {
+          "source": { "type": "string" },
+          "target": { "type": "string" },
+          "type": { "type": "string" },
+          "status": { "type": "string" },
+          "service_vlan": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "service_chains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cell_id", "service", "path"],
+        "properties": {
+          "cell_id": { "type": "string" },
+          "service": { "type": "string" },
+          "path": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "service_vlan": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    },
+    "_adapter_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

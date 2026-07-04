@@ -1,0 +1,53 @@
+{
+  "mode": "local_json",
+  "status": "ok",
+  "incident_id": "INC-CASE-NEIGHBOR-MISSING-004",
+  "submitted_count": 19,
+  "failed_count": 0,
+  "outbox_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004",
+  "summary_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\submission_summary.json",
+  "results": [
+    {
+      "resource": "work_orders",
+      "status": "ok",
+      "count": 4,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\work_orders.json"
+    },
+    {
+      "resource": "approval_requests",
+      "status": "ok",
+      "count": 3,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\approval_requests.json"
+    },
+    {
+      "resource": "manual_dispatches",
+      "status": "ok",
+      "count": 0,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\manual_dispatches.json"
+    },
+    {
+      "resource": "automation_dry_run",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\automation_dry_run.json"
+    },
+    {
+      "resource": "customer_update",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\customer_update.json"
+    },
+    {
+      "resource": "verification_plan",
+      "status": "ok",
+      "count": 9,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\verification_plan.json"
+    },
+    {
+      "resource": "audit_packet",
+      "status": "ok",
+      "count": 1,
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-NEIGHBOR-MISSING-004\\audit_packet.json"
+    }
+  ]
+}

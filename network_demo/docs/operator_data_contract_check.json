@@ -1,0 +1,615 @@
+{
+  "status": "ok",
+  "sample_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data",
+  "contract_json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_data_contract.json",
+  "contract_status": "ok",
+  "sample_mode": "canonical",
+  "mapping_profile": null,
+  "mapping_path": null,
+  "missing_files": [],
+  "missing_contracts": [],
+  "summary": {
+    "dataset_count": 8,
+    "passed": 8,
+    "failed": 0,
+    "top_level_errors": 0,
+    "warnings": 0
+  },
+  "failure_category_counts": {},
+  "warning_category_counts": {},
+  "datasets": [
+    {
+      "file": "kpi_samples.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "kpi_samples",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "baselines",
+            "metadata",
+            "records"
+          ],
+          "top_level_collections": {
+            "records": 37,
+            "baselines": 10
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 2,
+      "collections": [
+        {
+          "name": "baselines",
+          "status": "ok",
+          "present": true,
+          "record_count": 10,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 13,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "records",
+          "status": "ok",
+          "present": true,
+          "record_count": 37,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 18,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "alarm_events.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "alarm_events",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "correlation_rules",
+            "metadata",
+            "records"
+          ],
+          "top_level_collections": {
+            "records": 25,
+            "correlation_rules": 6
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 2,
+      "collections": [
+        {
+          "name": "correlation_rules",
+          "status": "ok",
+          "present": true,
+          "record_count": 6,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 5,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "records",
+          "status": "ok",
+          "present": true,
+          "record_count": 25,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 12,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "topology.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "topology",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "links",
+            "metadata",
+            "nodes",
+            "service_chains"
+          ],
+          "top_level_collections": {
+            "nodes": 47,
+            "links": 49,
+            "service_chains": 11
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 3,
+      "collections": [
+        {
+          "name": "links",
+          "status": "ok",
+          "present": true,
+          "record_count": 49,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 4,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "nodes",
+          "status": "ok",
+          "present": true,
+          "record_count": 47,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 3,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "service_chains",
+          "status": "ok",
+          "present": true,
+          "record_count": 11,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 4,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "config_snapshots.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "config_snapshots",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "change_records",
+            "metadata",
+            "snapshots"
+          ],
+          "top_level_collections": {
+            "snapshots": 19,
+            "change_records": 7
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 2,
+      "collections": [
+        {
+          "name": "change_records",
+          "status": "ok",
+          "present": true,
+          "record_count": 7,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 9,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "snapshots",
+          "status": "ok",
+          "present": true,
+          "record_count": 19,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 5,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "tickets.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "tickets",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "metadata",
+            "records"
+          ],
+          "top_level_collections": {
+            "records": 18
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 1,
+      "collections": [
+        {
+          "name": "records",
+          "status": "ok",
+          "present": true,
+          "record_count": 18,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 8,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "fault_cases.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "fault_cases",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "metadata",
+            "records"
+          ],
+          "top_level_collections": {
+            "records": 10
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 1,
+      "collections": [
+        {
+          "name": "records",
+          "status": "ok",
+          "present": true,
+          "record_count": 10,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 13,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "business_impact.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "business_impact",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "cell_profiles",
+            "metadata",
+            "priority_policy",
+            "root_cause_profiles"
+          ],
+          "top_level_collections": {
+            "cell_profiles": 10,
+            "priority_policy": 3
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 2,
+      "collections": [
+        {
+          "name": "cell_profiles",
+          "status": "ok",
+          "present": true,
+          "record_count": 10,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 10,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "priority_policy",
+          "status": "ok",
+          "present": true,
+          "record_count": 3,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 4,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "file": "action_policy.json",
+      "status": "ok",
+      "sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy.json",
+      "sample_candidates": [
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy_response.json",
+        "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy.sample.json"
+      ],
+      "normalization": {
+        "applied": false
+      },
+      "mapping_diagnostics": {
+        "applied": false,
+        "profile": "mock_vendor_envelope",
+        "mapping_path": null,
+        "dataset": "action_policy",
+        "payload_shape": "canonical_or_unmapped",
+        "sample_shape": {
+          "root_type": "object",
+          "top_level_keys": [
+            "action_type_definitions",
+            "audit_requirements",
+            "maintenance_windows",
+            "metadata",
+            "root_cause_policies"
+          ],
+          "top_level_collections": {
+            "action_type_definitions": 4,
+            "maintenance_windows": 8,
+            "audit_requirements": 8
+          },
+          "pagination_keys": []
+        },
+        "missing_vendor_paths": [],
+        "matched_vendor_paths": [],
+        "alias_resolution": [],
+        "envelope_type_mismatches": [],
+        "missing_required_target_mappings": [],
+        "unmapped_vendor_fields": [],
+        "pagination_keys": [],
+        "errors": [],
+        "warnings": []
+      },
+      "collection_count": 2,
+      "collections": [
+        {
+          "name": "action_type_definitions",
+          "status": "ok",
+          "present": true,
+          "record_count": 4,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 6,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "name": "maintenance_windows",
+          "status": "ok",
+          "present": true,
+          "record_count": 8,
+          "expected_min_records": 1,
+          "non_object_record_count": 0,
+          "required_field_count": 9,
+          "missing_required_fields": [],
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "failure_categories": [],
+      "warning_categories": [],
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "redaction": {
+    "status": "skipped",
+    "ready": true,
+    "required": false,
+    "finding_count": 0,
+    "findings": [],
+    "errors": []
+  },
+  "errors": [],
+  "warnings": [],
+  "next_best_action": "Proceed to real_api profile check and controlled pilot acceptance."
+}

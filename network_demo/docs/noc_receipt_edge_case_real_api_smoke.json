@@ -1,0 +1,361 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "case_count": 8,
+  "failed_cases": [],
+  "cases": [
+    {
+      "case_name": "approval_rejected",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\approval_rejected.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42542",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "approval_rejected",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 0,
+      "approval_rejected_count": 1,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "approval_resolution_or_replan"
+      ]
+    },
+    {
+      "case_name": "needs_evidence",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\needs_evidence.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42545",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "needs_evidence",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 0,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 1,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "supplemental_evidence"
+      ]
+    },
+    {
+      "case_name": "verification_failed",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_failed.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42549",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 6,
+      "closeout_state": "verification_failed",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 1,
+      "verification_pending_count": 8,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "failed_verification_followup"
+      ]
+    },
+    {
+      "case_name": "work_order_timeout",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\work_order_timeout.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42555",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_timeout_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 3,
+      "closeout_state": "external_work_order_timeout",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 1,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "external_work_order_timeout_followup"
+      ]
+    },
+    {
+      "case_name": "partial_execution",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\partial_execution.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42560",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_partial_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 3,
+      "closeout_state": "execution_partial",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 1,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "partial_execution_followup"
+      ]
+    },
+    {
+      "case_name": "execution_missing_after_approval",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\execution_missing_after_approval.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42562",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_missing_after_approval_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "execution_missing",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 1,
+      "audit_pending_records": [
+        "missing_execution_receipt"
+      ]
+    },
+    {
+      "case_name": "verification_delayed",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_delayed.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42564",
+      "checks": {
+        "receipt_status_applied": true,
+        "receipt_mode_real_api": true,
+        "mock_endpoint_called_once": true,
+        "mock_request_matched": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_verification_pending_count": true
+      },
+      "mock_request_count": 1,
+      "mock_requests": [
+        {
+          "path": "/incident-receipts/INC-CASE-5G-SPEED-DROP-001",
+          "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+          "matched": true
+        }
+      ],
+      "receipt_mode": "real_api",
+      "receipt_status": "applied",
+      "applied_count": 13,
+      "closeout_state": "verification_pending",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 8,
+      "verification_fail_count": 0,
+      "verification_pending_count": 1,
+      "ticket_close_ready_count": 3,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": [
+        "delayed_verification_evidence"
+      ]
+    },
+    {
+      "case_name": "api_auth_failure",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\approval_rejected.json",
+      "status": "ok",
+      "base_url": "http://127.0.0.1:42566",
+      "checks": {
+        "receipt_status_failed": true,
+        "receipt_mode_real_api": true,
+        "auth_error_reported": true,
+        "mock_payload_not_released": true,
+        "not_ready_for_ticket_closure": true
+      },
+      "mock_request_count": 0,
+      "mock_requests": [],
+      "receipt_mode": "real_api",
+      "receipt_status": "failed",
+      "applied_count": 0,
+      "closeout_state": null,
+      "ready_for_ticket_closure": false,
+      "error": "HTTP Error 401: Unauthorized",
+      "approval_approved_count": 0,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 0,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "audit_pending_records": []
+    }
+  ]
+}

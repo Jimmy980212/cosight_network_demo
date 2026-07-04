@@ -1,0 +1,586 @@
+{
+  "status": "ok",
+  "base_url": "http://127.0.0.1:31934",
+  "dataset_count": 8,
+  "datasets": [
+    {
+      "filename": "kpi_samples.json",
+      "dataset": "kpi_samples",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 8,
+      "request_attempts": 8,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 8,
+        "request_attempts": 8,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=3"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=3",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=4"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=4",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=5"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=5",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=6"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=6",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=7"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=7",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=8"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=5&require_headers=1&format=vendor&page=8",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "records": 37,
+        "baselines": 10
+      },
+      "actual_collection_counts": {
+        "records": 37,
+        "baselines": 10
+      },
+      "expected_collection_counts": {
+        "records": 37,
+        "baselines": 10
+      }
+    },
+    {
+      "filename": "alarm_events.json",
+      "dataset": "alarm_events",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 5,
+      "request_attempts": 5,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 5,
+        "request_attempts": 5,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=3"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=3",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=4"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=4",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=5"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/alarm_events.json?page_size=5&require_headers=1&format=vendor&page=5",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "records": 25,
+        "correlation_rules": 6
+      },
+      "actual_collection_counts": {
+        "records": 25,
+        "correlation_rules": 6
+      },
+      "expected_collection_counts": {
+        "records": 25,
+        "correlation_rules": 6
+      }
+    },
+    {
+      "filename": "topology.json",
+      "dataset": "topology",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 10,
+      "request_attempts": 10,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 10,
+        "request_attempts": 10,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=3"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=3",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=4"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=4",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=5"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=5",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=6"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=6",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=7"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=7",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=8"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=8",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=9"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=9",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=10"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/topology.json?page_size=5&require_headers=1&format=vendor&page=10",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "nodes": 47,
+        "links": 49,
+        "service_chains": 11
+      },
+      "actual_collection_counts": {
+        "nodes": 47,
+        "links": 49,
+        "service_chains": 11
+      },
+      "expected_collection_counts": {
+        "nodes": 47,
+        "links": 49,
+        "service_chains": 11
+      }
+    },
+    {
+      "filename": "config_snapshots.json",
+      "dataset": "config_snapshots",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 4,
+      "request_attempts": 4,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 4,
+        "request_attempts": 4,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=3"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=3",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=4"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/config_snapshots.json?page_size=5&require_headers=1&format=vendor&page=4",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "snapshots": 19,
+        "change_records": 7
+      },
+      "actual_collection_counts": {
+        "snapshots": 19,
+        "change_records": 7
+      },
+      "expected_collection_counts": {
+        "snapshots": 19,
+        "change_records": 7
+      }
+    },
+    {
+      "filename": "tickets.json",
+      "dataset": "tickets",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 4,
+      "request_attempts": 4,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 4,
+        "request_attempts": 4,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=3"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=3",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=4"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/tickets.json?page_size=5&require_headers=1&format=vendor&page=4",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "records": 18
+      },
+      "actual_collection_counts": {
+        "records": 18
+      },
+      "expected_collection_counts": {
+        "records": 18
+      }
+    },
+    {
+      "filename": "fault_cases.json",
+      "dataset": "fault_cases",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 2,
+      "request_attempts": 2,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 2,
+        "request_attempts": 2,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/fault_cases.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "records": 10
+      },
+      "actual_collection_counts": {
+        "records": 10
+      },
+      "expected_collection_counts": {
+        "records": 10
+      }
+    },
+    {
+      "filename": "business_impact.json",
+      "dataset": "business_impact",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 2,
+      "request_attempts": 2,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 2,
+        "request_attempts": 2,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/business_impact.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "cell_profiles": 10,
+        "priority_policy": 3
+      },
+      "actual_collection_counts": {
+        "cell_profiles": 10,
+        "priority_policy": 3
+      },
+      "expected_collection_counts": {
+        "cell_profiles": 10,
+        "priority_policy": 3
+      }
+    },
+    {
+      "filename": "action_policy.json",
+      "dataset": "action_policy",
+      "mode": "real_api",
+      "source_system": "mock_oss_nms",
+      "endpoint": "http://127.0.0.1:31934/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor",
+      "page_count": 2,
+      "request_attempts": 2,
+      "retry_count": 0,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor",
+        "page_count": 2,
+        "request_attempts": 2,
+        "retry_count": 0,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": "http://127.0.0.1:31934/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor&page=2"
+          },
+          {
+            "url": "http://127.0.0.1:31934/datasets/action_policy.json?page_size=5&require_headers=1&format=vendor&page=2",
+            "attempts": 1,
+            "retries": 0,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      },
+      "stamped_collections": {
+        "action_type_definitions": 4,
+        "maintenance_windows": 8
+      },
+      "actual_collection_counts": {
+        "action_type_definitions": 4,
+        "maintenance_windows": 8,
+        "audit_requirements": 8
+      },
+      "expected_collection_counts": {
+        "action_type_definitions": 4,
+        "maintenance_windows": 8,
+        "audit_requirements": 8
+      }
+    }
+  ],
+  "mcp_tool_source_datasets": {
+    "kpi_samples": [
+      "kpi_samples"
+    ],
+    "alarm_events": [
+      "alarm_events"
+    ],
+    "topology": [
+      "topology"
+    ],
+    "config_snapshots": [
+      "config_snapshots"
+    ],
+    "tickets": [
+      "tickets"
+    ],
+    "fault_cases": [
+      "fault_cases"
+    ],
+    "business_impact": [
+      "business_impact"
+    ],
+    "action_policy": [
+      "action_policy"
+    ]
+  },
+  "workflow": null,
+  "retry_diagnostics": {
+    "transient_failure_recovered": {
+      "status": "ok",
+      "filename": "kpi_samples.json",
+      "retry_count": 1,
+      "request_attempts": 2,
+      "page_count": 1,
+      "fetch_diagnostics": {
+        "start_endpoint": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=100&require_headers=1&format=vendor&fail_count=1&fail_status=503&failure_key=retry-success-kpi",
+        "page_count": 1,
+        "request_attempts": 2,
+        "retry_count": 1,
+        "pages": [
+          {
+            "url": "http://127.0.0.1:31934/datasets/kpi_samples.json?page_size=100&require_headers=1&format=vendor&fail_count=1&fail_status=503&failure_key=retry-success-kpi",
+            "attempts": 2,
+            "retries": 1,
+            "status_code": 200,
+            "next_page": null
+          }
+        ]
+      }
+    },
+    "persistent_failure_blocked": {
+      "status": "ok",
+      "filename": "alarm_events.json",
+      "error": "real_api request failed after 2 attempt(s): HTTP 503 Service Unavailable"
+    },
+    "max_pages_failure_blocked": {
+      "status": "ok",
+      "filename": "tickets.json",
+      "error": "real_api pagination exceeded NETWORK_DEMO_REAL_API_MAX_PAGES=1."
+    }
+  },
+  "fallback_disabled": true,
+  "pagination": {
+    "enabled": true,
+    "page_size": 5,
+    "endpoint_overrides": [
+      "NETWORK_DEMO_ACTION_POLICY_URL",
+      "NETWORK_DEMO_ALARM_EVENTS_URL",
+      "NETWORK_DEMO_BUSINESS_IMPACT_URL",
+      "NETWORK_DEMO_CONFIG_SNAPSHOTS_URL",
+      "NETWORK_DEMO_FAULT_CASES_URL",
+      "NETWORK_DEMO_KPI_SAMPLES_URL",
+      "NETWORK_DEMO_TICKETS_URL",
+      "NETWORK_DEMO_TOPOLOGY_URL"
+    ]
+  },
+  "auth_headers_checked": true,
+  "field_mapping": {
+    "enabled": true,
+    "profile": "mock_vendor_envelope"
+  }
+}

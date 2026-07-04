@@ -1,0 +1,464 @@
+{
+  "metadata": {
+    "dataset": "network_fault_cases",
+    "version": "1.0",
+    "description": "Synthetic historical cases for future knowledge MCP extension."
+  },
+  "records": [
+    {
+      "case_id": "HIST-20260512-003",
+      "title": "Transport aggregation congestion caused 5G throughput degradation",
+      "root_cause_category": "transport_congestion",
+      "owner": "Transport team",
+      "tags": [
+        "transport",
+        "PTN",
+        "aggregation",
+        "congestion",
+        "traffic migration",
+        "backhaul_latency_ms",
+        "packet_loss_pct",
+        "dl_throughput_mbps"
+      ],
+      "symptoms": [
+        "DL throughput dropped below 100 Mbps",
+        "Backhaul latency exceeded 40 ms",
+        "Packet loss exceeded 2%",
+        "PRB utilization increased but radio coverage indicators were not the primary trigger"
+      ],
+      "root_cause": "Temporary traffic migration overloaded aggregation link.",
+      "resolution": "Rebalance transport traffic and restore original ring protection path.",
+      "playbook": [
+        "Confirm packet loss, backhaul latency, and service-chain degradation on the aggregation path.",
+        "Check whether traffic migration, maintenance, or protection switching changed the VLAN path.",
+        "Rollback or rebalance temporary traffic migration after preserving alarm, KPI, and link-load snapshots.",
+        "Observe KPI recovery for at least two sampling periods before closing the incident."
+      ],
+      "rollback": "Restore the pre-change transport path or protection route for the impacted VLAN/service chain.",
+      "risk_notes": [
+        "Avoid changing radio parameters before transport impairment is cleared.",
+        "Keep the maintenance/change ticket open until KPI recovery and complaint stabilization are verified."
+      ],
+      "verification": [
+        "Packet loss below 0.1%",
+        "Backhaul latency below 10 ms",
+        "DL throughput returns above 250 Mbps"
+      ],
+      "lessons": [
+        "Transport evidence should dominate when packet loss, latency, alarms, and topology path degradation align.",
+        "Radio symptoms may be secondary because user throughput drops even with normal coverage parameters."
+      ]
+    },
+    {
+      "case_id": "HIST-20260528-011",
+      "title": "Radio interference caused CQI/SINR degradation and user throughput drop",
+      "root_cause_category": "radio_interference",
+      "owner": "Radio optimization team",
+      "tags": [
+        "radio",
+        "interference",
+        "SINR",
+        "CQI",
+        "cqi_avg",
+        "sinr_avg_db",
+        "PRB",
+        "RAN"
+      ],
+      "symptoms": [
+        "Average CQI dropped more than 25%",
+        "SINR dropped below 10 dB",
+        "PRB utilization increased but backhaul latency stayed near baseline",
+        "Neighbor cells showed normal transport KPIs"
+      ],
+      "root_cause": "External interference affected the target sector during busy-hour traffic.",
+      "resolution": "Locate interference source, adjust affected neighbor relation if needed, and restore original radio optimization parameters after validation.",
+      "playbook": [
+        "Confirm CQI/SINR degradation and check that transport packet loss and latency are near baseline.",
+        "Inspect RAN alarms, interference counters, neighbor-cell load, and recent field-maintenance tickets.",
+        "Locate or suppress the interference source, then apply only reversible radio optimization actions.",
+        "Recheck SINR, CQI, throughput, and complaint trend before closing."
+      ],
+      "rollback": "Restore radio optimization parameters from the last healthy snapshot if SINR/CQI or access KPIs do not improve.",
+      "risk_notes": [
+        "Do not attribute every PRB increase to capacity; distinguish load from signal-quality degradation.",
+        "Keep transport as a secondary check if throughput does not recover after interference handling."
+      ],
+      "verification": [
+        "SINR above 15 dB",
+        "CQI above 9",
+        "DL throughput returns above 220 Mbps"
+      ],
+      "lessons": [
+        "Radio-quality faults are strongest when CQI/SINR and RAN alarms align while transport remains normal.",
+        "Customer complaints help prioritize field checks but should not replace KPI and alarm evidence."
+      ]
+    },
+    {
+      "case_id": "HIST-20260603-006",
+      "title": "Handover parameter change caused mobility success-rate degradation",
+      "root_cause_category": "mobility_parameter",
+      "owner": "Radio optimization team",
+      "tags": [
+        "mobility",
+        "handover",
+        "handover_success_rate_pct",
+        "drop_rate_pct",
+        "time-to-trigger",
+        "handover_margin",
+        "Radio Link Failure",
+        "RAN"
+      ],
+      "symptoms": [
+        "Handover success rate dropped below 92%",
+        "RRC success rate remained normal",
+        "Drop rate increased after parameter change",
+        "No transport packet loss or latency alarm existed"
+      ],
+      "root_cause": "Handover margin change caused delayed handover and radio link failure at cell edge.",
+      "resolution": "Rollback handover margin parameter and monitor mobility KPIs for two consecutive periods.",
+      "playbook": [
+        "Confirm handover success-rate drop, drop-rate rise, and radio-link-failure alarms.",
+        "Correlate the incident window with handover margin, time-to-trigger, A3 offset, or neighbor relation changes.",
+        "Rollback the latest mobility parameter change or restore the previous neighbor-relation snapshot.",
+        "Monitor handover success rate, drop rate, RRC success rate, and repeat complaints for two periods."
+      ],
+      "rollback": "Restore the pre-change handover and neighbor-relation parameter snapshot from the approved change record.",
+      "risk_notes": [
+        "Avoid broad power or scheduler changes when the evidence points to mobility parameters.",
+        "Require post-rollback observation because mobility faults can recover slower than packet-loss faults."
+      ],
+      "verification": [
+        "Handover success rate above 97.5%",
+        "Drop rate below 0.4%",
+        "No repeated mobility complaint tickets"
+      ],
+      "lessons": [
+        "Mobility RCA is strongest when KPI degradation begins after a specific parameter change.",
+        "Normal transport KPIs are important counter-evidence against a backhaul root cause."
+      ]
+    },
+    {
+      "case_id": "HIST-20260608-014",
+      "title": "Neighbor relation cleanup triggered border-area handover failures",
+      "root_cause_category": "mobility_parameter",
+      "owner": "Radio optimization team",
+      "tags": [
+        "mobility",
+        "neighbor",
+        "handover",
+        "time-to-trigger",
+        "drop_rate_pct",
+        "Radio Link Failure",
+        "边界",
+        "邻区",
+        "切换"
+      ],
+      "symptoms": [
+        "Handover success rate dropped after neighbor relation cleanup",
+        "Radio link failures increased near the border of two cells",
+        "Transport latency and packet loss stayed near baseline"
+      ],
+      "root_cause": "A required border neighbor was removed and time-to-trigger was increased during cleanup.",
+      "resolution": "Restore the removed neighbor relation and rollback mobility timer changes.",
+      "playbook": [
+        "Confirm handover and drop-rate KPI degradation.",
+        "Compare neighbor-relation snapshots before and after the cleanup.",
+        "Rollback the removed neighbor relation and timer changes after approval.",
+        "Monitor handover success, drop rate, and repeat complaints for two periods."
+      ],
+      "rollback": "Restore the previous neighbor-relation snapshot and pre-change time-to-trigger value.",
+      "risk_notes": [
+        "Avoid broad power changes when the evidence points to mobility relation cleanup.",
+        "Rollback should be scoped to the affected border relation."
+      ],
+      "verification": [
+        "Handover success rate above 97.5%",
+        "Drop rate below 0.4%",
+        "No new Radio Link Failure Increase alarm"
+      ],
+      "lessons": [
+        "Neighbor cleanup must be correlated with mobility KPI changes within the same window.",
+        "Normal transport evidence is strong counter-evidence against a backhaul root cause."
+      ]
+    },
+    {
+      "case_id": "HIST-20260610-021",
+      "title": "Event-hour radio quality degradation under dense crowd load",
+      "root_cause_category": "radio_interference",
+      "owner": "Radio optimization team",
+      "tags": [
+        "radio",
+        "event",
+        "capacity",
+        "PRB",
+        "SINR",
+        "CQI",
+        "quality",
+        "无线",
+        "质量"
+      ],
+      "symptoms": [
+        "PRB utilization exceeded 95% during event ingress",
+        "SINR and CQI dropped while transport KPIs remained normal",
+        "Customer complaints concentrated around the venue entrance"
+      ],
+      "root_cause": "Dense crowd load and radio quality degradation reduced user throughput.",
+      "resolution": "Activate event assurance playbook, rebalance load, and dispatch field interference check if SINR remains low.",
+      "playbook": [
+        "Confirm PRB, SINR, CQI, and throughput anomalies.",
+        "Check transport latency and packet loss as counter-evidence.",
+        "Apply reversible load-balancing and field interference checks.",
+        "Track complaint pressure and event-hour KPI recovery."
+      ],
+      "rollback": "Restore load-balancing parameters from the pre-event profile if access KPIs degrade.",
+      "risk_notes": [
+        "Do not classify the event case as transport unless packet loss or backhaul latency is abnormal.",
+        "Capacity handling should avoid broad scheduler changes without an observation window."
+      ],
+      "verification": [
+        "PRB utilization below 80%",
+        "SINR above 15 dB",
+        "CQI above 9"
+      ],
+      "lessons": [
+        "Event assurance should combine radio-quality evidence with customer-impact pressure.",
+        "Normal backhaul KPIs are important to prevent transport misdispatch."
+      ]
+    },
+    {
+      "case_id": "HIST-20260615-018",
+      "title": "Shared aggregation traffic migration impacted multiple 5G cells",
+      "root_cause_category": "transport_congestion",
+      "owner": "Transport team",
+      "tags": [
+        "transport",
+        "aggregation",
+        "multi-cell",
+        "traffic migration",
+        "VLAN",
+        "packet_loss_pct",
+        "backhaul_latency_ms",
+        "传输",
+        "汇聚"
+      ],
+      "symptoms": [
+        "Multiple cells on the same aggregation node showed throughput degradation",
+        "Packet loss and backhaul latency rose after a traffic migration",
+        "RAN PRB alarms appeared as secondary symptoms"
+      ],
+      "root_cause": "Temporary traffic migration overloaded the shared aggregation uplink.",
+      "resolution": "Rollback or rebalance the migrated traffic and keep impacted cells under recovery monitoring.",
+      "playbook": [
+        "Confirm the impacted cells share the same aggregation node.",
+        "Check packet loss, latency, transport alarms, and VLAN migration records.",
+        "Rollback or rebalance migrated traffic after NOC bridge approval.",
+        "Verify recovery across all impacted cells before closing the bridge."
+      ],
+      "rollback": "Restore the pre-migration service path or split traffic back to the protection uplink.",
+      "risk_notes": [
+        "Treat radio alarms as secondary when shared aggregation evidence aligns.",
+        "High-risk transport rollback requires approval and maintenance-window awareness."
+      ],
+      "verification": [
+        "Packet loss below 0.1%",
+        "Backhaul latency below 10 ms",
+        "All impacted cells recover throughput for two samples"
+      ],
+      "lessons": [
+        "Multi-cell impact on a shared transport node is strong evidence for transport RCA.",
+        "Business priority should include service-chain fanout, not only the target cell."
+      ]
+    },
+    {
+      "case_id": "HIST-20260612-027",
+      "title": "UPF N6 congestion caused enterprise slice latency degradation",
+      "root_cause_category": "core_upf_latency",
+      "owner": "Core network team",
+      "tags": [
+        "core",
+        "UPF",
+        "N6",
+        "GTP-U",
+        "user-plane",
+        "core_latency_ms",
+        "upf_cpu_utilization_pct",
+        "pdu_session_success_rate_pct",
+        "核心网",
+        "时延"
+      ],
+      "symptoms": [
+        "Core user-plane latency exceeded 30 ms",
+        "UPF CPU exceeded 85%",
+        "PDU session success rate dropped while backhaul latency and packet loss stayed normal",
+        "Enterprise VPN and video conference complaints concentrated on the same slice"
+      ],
+      "root_cause": "N6 QoS policy and GTP-U queue pressure increased UPF user-plane latency.",
+      "resolution": "Rollback the N6 QoS profile after approval and offload burst traffic to the alternate UPF path.",
+      "playbook": [
+        "Confirm core_latency_ms, UPF CPU, PDU session success rate, and N6/GTP-U queue metrics.",
+        "Check whether UPF selection, N6 QoS, or user-plane routing policy changed near the incident time.",
+        "Preserve session, queue, alarm, and path snapshots before rollback or offload.",
+        "After approval, rollback the N6 QoS profile or offload traffic and monitor two KPI samples."
+      ],
+      "rollback": "Restore the previous enterprise_gold_v1 N6 QoS profile or move burst traffic to an alternate UPF after NOC bridge approval.",
+      "risk_notes": [
+        "Do not change radio parameters when RAN quality and transport backhaul are normal.",
+        "UPF/N6 policy rollback may affect multiple enterprise services and requires owner acknowledgement."
+      ],
+      "verification": [
+        "Core latency below 15 ms",
+        "UPF CPU below 75%",
+        "PDU session success rate above 98.5%",
+        "Enterprise complaints stop increasing"
+      ],
+      "lessons": [
+        "Core user-plane evidence should dominate when backhaul is clean and UPF/N6 alarms align.",
+        "Business impact should prioritize enterprise and government services even when only one radio cell is reported."
+      ]
+    },
+    {
+      "case_id": "HIST-20260610-009",
+      "title": "Minor RAN early warning cleared without customer impact",
+      "root_cause_category": "false_alarm_low_impact",
+      "owner": "Monitoring duty",
+      "tags": [
+        "false",
+        "alarm",
+        "minor",
+        "warning",
+        "observe",
+        "low-impact",
+        "RAN",
+        "PRB",
+        "误告警",
+        "低业务",
+        "低影响",
+        "观察",
+        "不升级"
+      ],
+      "symptoms": [
+        "Only a single minor RAN early-warning alarm appeared in the window",
+        "Throughput, packet loss, handover, and drop KPIs stayed near baseline",
+        "No degraded topology path, change record, ticket, or customer complaint was correlated"
+      ],
+      "root_cause": "Alarm noise or transient low-impact RAN warning without user-visible service degradation.",
+      "resolution": "Preserve alarm and KPI evidence, keep a short observation window, and avoid owner escalation unless stronger evidence appears.",
+      "playbook": [
+        "Confirm alarm severity distribution and check that no critical or major alarm exists.",
+        "Compare KPI samples with the same-hour baseline and confirm no material degradation.",
+        "Verify service-chain topology is normal and no change, ticket, or complaint matches the incident.",
+        "Observe for 15 minutes and escalate only if KPI degradation, major/critical alarms, degraded paths, or complaints appear."
+      ],
+      "rollback": "No rollback, route change, parameter change, or field dispatch is required for the observation-only case.",
+      "risk_notes": [
+        "Avoid creating unnecessary failure work orders for isolated low-severity alarm noise.",
+        "Do not suppress repeated alarms across multiple cells; reclassify if recurrence or user impact appears."
+      ],
+      "verification": [
+        "No major or critical alarm appears for 15 minutes",
+        "DL throughput remains within 10% of baseline",
+        "Packet loss stays below 0.1%",
+        "Customer complaint count remains 0"
+      ],
+      "lessons": [
+        "A reliable NOC assistant must know when not to escalate.",
+        "Negative cases improve safety by proving that closed loop does not mean unnecessary network change."
+      ]
+    },
+    {
+      "case_id": "HIST-20260616-022",
+      "title": "Suppressed alarm profile hid a cell unavailable outage",
+      "root_cause_category": "alarm_suppressed_outage",
+      "owner": "Monitoring duty and radio maintenance team",
+      "tags": [
+        "alarm",
+        "suppression",
+        "suppressed_maintenance",
+        "cell unavailable",
+        "heartbeat",
+        "rrc_success_rate_pct",
+        "dl_throughput_mbps",
+        "告警",
+        "抑制",
+        "退服",
+        "漏告警"
+      ],
+      "symptoms": [
+        "Throughput and RRC access collapsed while no matching major or critical service alarm was visible",
+        "A maintenance suppression profile or heartbeat-alarm disablement was active in the incident window",
+        "Customer complaints appeared before normal alarm escalation resumed"
+      ],
+      "root_cause": "Maintenance alarm suppression masked a service-impacting cell outage and delayed NOC escalation.",
+      "resolution": "Restore the standard alarm escalation profile, verify the cell operational state, and keep the outage ticket open until access KPIs recover.",
+      "playbook": [
+        "Compare KPI collapse with visible alarm severity distribution and confirm the missing major/critical alarm pattern.",
+        "Check configuration snapshots for suppressed_maintenance, heartbeat_alarm_enabled=false, or disabled cell operational state.",
+        "Restore alarm escalation after owner approval and dispatch radio maintenance to verify the cell service state.",
+        "Monitor RRC success, throughput, active users, and repeated complaints before closing."
+      ],
+      "rollback": "Restore the pre-maintenance alarm escalation profile and heartbeat alarm settings; do not mask service-impacting alarms during active outage handling.",
+      "risk_notes": [
+        "Alarm-suppression rollback changes monitoring behavior and requires duty-lead acknowledgement.",
+        "Do not treat the event as a low-impact alarm because customer impact and hard KPI degradation are present."
+      ],
+      "verification": [
+        "RRC success rate above 98%",
+        "DL throughput returns above 220 Mbps",
+        "Heartbeat/cell unavailable alarms are no longer suppressed",
+        "No new customer complaints for two sampling periods"
+      ],
+      "lessons": [
+        "Missing alarms can be as important as active alarms when KPI collapse is obvious.",
+        "Closed loop must include monitoring-profile recovery, not only radio or transport repair."
+      ]
+    },
+    {
+      "case_id": "HIST-20260614-031",
+      "title": "Platinum enterprise slice jitter after UPF N6 policy tightening",
+      "root_cause_category": "core_upf_latency",
+      "owner": "Core network team",
+      "tags": [
+        "core",
+        "UPF",
+        "N6",
+        "GTP-U",
+        "platinum",
+        "enterprise",
+        "SLA",
+        "jitter",
+        "core_latency_ms",
+        "核心网",
+        "政企",
+        "时延"
+      ],
+      "symptoms": [
+        "Enterprise private-network users reported video jitter and transaction timeout",
+        "Core latency and UPF CPU increased while transport backhaul stayed normal",
+        "N6 queue policy was tightened shortly before the SLA breach"
+      ],
+      "root_cause": "Strict UPF N6 QoS policy caused platinum enterprise-slice user-plane latency and jitter.",
+      "resolution": "Rollback the N6 QoS policy after approval or offload platinum traffic to an alternate UPF path.",
+      "playbook": [
+        "Confirm core latency, UPF CPU, N6 queue utilization, and PDU session success rate.",
+        "Check enterprise SLA tier, affected VIP/enterprise users, and customer-care escalation pressure.",
+        "Preserve UPF session and queue snapshots before policy rollback or traffic offload.",
+        "After approval, rollback the strict N6 policy and monitor two consecutive SLA samples."
+      ],
+      "rollback": "Restore the previous enterprise_platinum_v1 QoS profile or offload burst traffic to the standby UPF after NOC bridge approval.",
+      "risk_notes": [
+        "Platinum SLA users require faster customer communication and owner acknowledgement.",
+        "Do not modify radio parameters when RAN and transport evidence are normal."
+      ],
+      "verification": [
+        "Core latency below 15 ms",
+        "UPF CPU below 75%",
+        "PDU session success rate above 98.5%",
+        "Enterprise SLA jitter alarm clears"
+      ],
+      "lessons": [
+        "Business SLA tier should influence priority even when the affected radio footprint is small.",
+        "UPF/N6 policy changes need rollback evidence and customer-facing verification."
+      ]
+    }
+  ]
+}

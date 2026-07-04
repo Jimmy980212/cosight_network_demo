@@ -1,0 +1,53 @@
+[
+  {
+    "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-01",
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-01",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "无线优化",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。; 命中维护/故障窗口：MW-20260617-QH-RAN",
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ]
+  },
+  {
+    "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-02",
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-02",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "无线优化",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。; 命中维护/故障窗口：MW-20260617-QH-RAN",
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ]
+  },
+  {
+    "approval_id": "APR-CASE-NEIGHBOR-MISSING-004-04",
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-04",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "监控值班",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。; 命中维护/故障窗口：MW-20260617-QH-RAN",
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ]
+  }
+]

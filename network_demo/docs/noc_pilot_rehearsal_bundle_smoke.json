@@ -1,0 +1,35 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "bundle_dir": "<temporary_noc_pilot_rehearsal_bundle>",
+  "bundle_status": "failed",
+  "bundle_production_applicable": false,
+  "bundle_blocking_items": [
+    "profile_not_production_ready",
+    "production_readiness_gate_not_applicable"
+  ],
+  "evidence_status": "ready_for_operator_handoff",
+  "evidence_blocking_items": [
+    "profile_not_production_ready",
+    "endpoint_reachability_failed",
+    "production_readiness_gate_not_applicable"
+  ],
+  "checks": {
+    "generator_status_ok": true,
+    "generator_marks_rehearsal_only": true,
+    "generator_keeps_production_false": true,
+    "all_required_files_present": true,
+    "writes_all_dataset_samples": true,
+    "pilot_authorization_ready": true,
+    "operator_data_contract_ready": true,
+    "noc_receipt_contract_ready": true,
+    "bundle_manifest_ready": true,
+    "bundle_samples_ready": true,
+    "bundle_receipts_ready": true,
+    "bundle_not_production_applicable": true,
+    "bundle_tracks_profile_blocker": true,
+    "evidence_pack_uses_bundle": true,
+    "evidence_pack_keeps_production_false": true,
+    "evidence_pack_contracts_ready": true
+  }
+}

@@ -1,0 +1,4288 @@
+{
+  "schema_version": "tcegr_algorithm_benchmark.v1",
+  "algorithm": "T-CEGR",
+  "algorithm_name": "Temporal Causal Evidence Graph Reasoner",
+  "decision_frontier_algorithm": "T-CEGR+Decision Frontier",
+  "production_applicable": false,
+  "scenario_count": 10,
+  "top1_pass_count": 10,
+  "top1_accuracy": 1.0,
+  "top3_pass_count": 10,
+  "top3_accuracy": 1.0,
+  "counter_evidence_coverage_rate": 1.0,
+  "ablation_top1_stability_rate": 1.0,
+  "ablation_top3_overlap_rate": 0.9722,
+  "missing_evidence_top1_stability_rate": 1.0,
+  "noise_top1_stability_rate": 1.0,
+  "baseline_top1_changed_count": 0,
+  "baseline_top3_overlap_rate": 0.8333,
+  "go_no_go_pass_count": 10,
+  "avg_graph_node_count": 58.0,
+  "avg_graph_edge_count": 129.1,
+  "avg_support_edge_count": 72.1,
+  "avg_counter_evidence_edge_count": 16.0,
+  "avg_next_probe_count": 6.0,
+  "active_probe_algorithm": "Active Evidence Probe / Expected Information Gain",
+  "active_probe_ready_count": 10,
+  "active_probe_ready_rate": 1.0,
+  "mean_eig_information_gain": 0.2037,
+  "mean_eig_expected_uncertainty_reduction": 0.1872,
+  "mean_top_eig_information_gain": 0.2167,
+  "mean_top_eig_expected_uncertainty_reduction": 0.2017,
+  "decision_frontier_ready_count": 10,
+  "decision_frontier_ready_rate": 1.0,
+  "avg_decision_frontier_pareto_action_count": 2.4,
+  "action_policy_comparison_summary": {
+    "baseline_action_policy": {
+      "avg_misdispatch_risk": 0.1253,
+      "avg_action_risk": 0.462,
+      "avg_expected_mttr_saving_minutes": 27.038,
+      "human_approval_hit_rate": 0.7
+    },
+    "tcegr_action_policy": {
+      "avg_misdispatch_risk": 0.0864,
+      "avg_action_risk": 0.15,
+      "avg_expected_mttr_saving_minutes": 27.857,
+      "human_approval_hit_rate": 1.0
+    },
+    "tcegr_decision_frontier_policy": {
+      "avg_misdispatch_risk": 0.1173,
+      "avg_action_risk": 0.15,
+      "avg_expected_mttr_saving_minutes": 27.011,
+      "human_approval_hit_rate": 1.0
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "name": "5G downlink throughput degradation",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "expected_keywords": [
+        "传输",
+        "汇聚",
+        "拥塞"
+      ],
+      "top1_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "top1_category": "transport_congestion",
+      "top1_confidence": 0.8564,
+      "top1_uncertainty": 0.1668,
+      "top1_support_score": 0.6926,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 0.8333,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 0.6667,
+      "graph_node_count": 53,
+      "graph_edge_count": 124,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 14,
+      "evidence_gap_edge_count": 20,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:transport_congestion"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1716,
+          "temporal_alignment": 0.75,
+          "reason": "matched KPI metrics: backhaul_latency_ms, dl_throughput_mbps, packet_loss_pct"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:transport_congestion"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.1248,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:transport_congestion"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.1088,
+          "temporal_alignment": 0.55,
+          "reason": "degraded_links=2, category_path_hits=2"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:transport_congestion"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:transport_congestion"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.084,
+          "temporal_alignment": 0.9788,
+          "reason": "alarm domains={'RAN': 2, 'Transport': 2}"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1716,
+        "alarm": 0.084,
+        "topology": 0.1088,
+        "config": 0.1248,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0287,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.0148
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 3,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 3,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-kpi-09",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 4,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1785,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1672,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3047,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3601,
+          "rationale": "EIG balances uncertainty=0.3047, gap=0.345, business_risk=1.0, entropy=0.9918, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-3-kpi-06",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1613,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1511,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.2,
+          "current_uncertainty": 0.2715,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3429,
+          "rationale": "EIG balances uncertainty=0.2715, gap=0.2, business_risk=1.0, entropy=0.9918, cost=0.18.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-3-kpi-07",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1613,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1511,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.2,
+          "current_uncertainty": 0.2715,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3429,
+          "rationale": "EIG balances uncertainty=0.2715, gap=0.2, business_risk=1.0, entropy=0.9918, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-4-config-08",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 4,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.194,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.175,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3047,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3376,
+          "rationale": "EIG balances uncertainty=0.3047, gap=0.345, business_risk=1.0, entropy=0.9918, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-config-03",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1917,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1729,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.2844,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3353,
+          "rationale": "EIG balances uncertainty=0.2844, gap=0.345, business_risk=1.0, entropy=0.9918, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-config-04",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1917,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1729,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.2844,
+          "ranking_entropy": 0.9918,
+          "net_value": 0.3353,
+          "rationale": "EIG balances uncertainty=0.2844, gap=0.345, business_risk=1.0, entropy=0.9918, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-kpi-09",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.1785,
+        "top_expected_uncertainty_reduction": 0.1672,
+        "avg_information_gain": 0.1797,
+        "avg_expected_uncertainty_reduction": 0.165,
+        "ranking_entropy": 0.9918,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.0,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 36.24,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.6061,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.0331,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 34.26,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.566,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.0724,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 33.15,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5434,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0,
+      "tcegr_misdispatch_risk": 0.0331,
+      "frontier_misdispatch_risk": 0.0724,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 36.24,
+      "tcegr_expected_mttr_saving_minutes": 34.26,
+      "frontier_expected_mttr_saving_minutes": 33.15,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-RADIO-INTERFERENCE-002",
+      "name": "Radio interference and quality degradation",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "expected_keywords": [
+        "无线",
+        "质量"
+      ],
+      "top1_root_cause": "无线干扰或无线质量劣化",
+      "top1_category": "radio_interference",
+      "top1_confidence": 0.6518,
+      "top1_uncertainty": 0.2802,
+      "top1_support_score": 0.5042,
+      "top1_counter_score": 0.17,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 1.0,
+      "graph_node_count": 62,
+      "graph_edge_count": 133,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 17,
+      "evidence_gap_edge_count": 26,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:radio_interference"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.2156,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: cqi_avg, dl_throughput_mbps, prb_utilization_pct, sinr_avg_db"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:radio_interference"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:radio_interference"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0644,
+          "temporal_alignment": 0.9978,
+          "reason": "alarm domains={'RAN': 2}"
+        },
+        {
+          "path": [
+            "domain:ticket",
+            "candidate:radio_interference"
+          ],
+          "domain": "ticket",
+          "type": "supports",
+          "contribution": 0.0476,
+          "temporal_alignment": 1.0,
+          "reason": "ticket/complaint count=5"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:radio_interference"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.0234,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.2156,
+        "alarm": 0.0644,
+        "topology": 0.0192,
+        "config": 0.0234,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0117,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "query_service_chain",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "query_complaints",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "query_fault_playbook",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-2-kpi-06",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2339,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.2191,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4105,
+          "ranking_entropy": 0.964,
+          "net_value": 0.3177,
+          "rationale": "EIG balances uncertainty=0.4105, gap=0.455, business_risk=0.6088, entropy=0.964, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-2-config-05",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2542,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2293,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4105,
+          "ranking_entropy": 0.964,
+          "net_value": 0.3,
+          "rationale": "EIG balances uncertainty=0.4105, gap=0.455, business_risk=0.6088, entropy=0.964, cost=0.28.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-3-config-08",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2364,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2132,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.4109,
+          "ranking_entropy": 0.964,
+          "net_value": 0.2822,
+          "rationale": "EIG balances uncertainty=0.4109, gap=0.405, business_risk=0.6088, entropy=0.964, cost=0.28.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-3-config-09",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2364,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2132,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.4109,
+          "ranking_entropy": 0.964,
+          "net_value": 0.2822,
+          "rationale": "EIG balances uncertainty=0.4109, gap=0.405, business_risk=0.6088, entropy=0.964, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-3-knowledge-10",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1797,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.1696,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.4109,
+          "ranking_entropy": 0.964,
+          "net_value": 0.2711,
+          "rationale": "EIG balances uncertainty=0.4109, gap=0.405, business_risk=0.6088, entropy=0.964, cost=0.16.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-4-kpi-11",
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "tcegr_rank": 4,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1851,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1734,
+          "business_risk_score": 0.6088,
+          "evidence_gap_score": 0.31,
+          "current_uncertainty": 0.4184,
+          "ranking_entropy": 0.964,
+          "net_value": 0.2689,
+          "rationale": "EIG balances uncertainty=0.4184, gap=0.31, business_risk=0.6088, entropy=0.964, cost=0.18.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-2-kpi-06",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.2339,
+        "top_expected_uncertainty_reduction": 0.2191,
+        "avg_information_gain": 0.2209,
+        "avg_expected_uncertainty_reduction": 0.203,
+        "ranking_entropy": 0.964,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "manual_only",
+          "owner": "无线优化",
+          "false_dispatch_risk": 0.3132,
+          "action_risk": 1.0,
+          "expected_mttr_saving_minutes": 14.8,
+          "approval_hit": 0.0,
+          "multi_objective_score": 0.2669,
+          "human_approval_required": true
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1512,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 18.99,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4281,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1716,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 18.58,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4162,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 2,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.3132,
+      "tcegr_misdispatch_risk": 0.1512,
+      "frontier_misdispatch_risk": 0.1716,
+      "baseline_action_risk": 1.0,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 14.8,
+      "tcegr_expected_mttr_saving_minutes": 18.99,
+      "frontier_expected_mttr_saving_minutes": 18.58,
+      "baseline_approval_hit": 0.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 2,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-MOBILITY-PARAM-003",
+      "name": "Mobility KPI degradation after parameter change",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "expected_keywords": [
+        "切换",
+        "参数",
+        "移动性"
+      ],
+      "top1_root_cause": "切换参数变更导致移动性指标劣化",
+      "top1_category": "mobility_parameter",
+      "top1_confidence": 0.6691,
+      "top1_uncertainty": 0.2551,
+      "top1_support_score": 0.4414,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 0.6667,
+      "graph_node_count": 61,
+      "graph_edge_count": 132,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 16,
+      "evidence_gap_edge_count": 26,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1276,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: drop_rate_pct, handover_success_rate_pct"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.0851,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.0624,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0532,
+          "temporal_alignment": 0.9808,
+          "reason": "alarm domains={'RAN': 2}"
+        },
+        {
+          "path": [
+            "domain:ticket",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "ticket",
+          "type": "supports",
+          "contribution": 0.0476,
+          "temporal_alignment": 1.0,
+          "reason": "ticket/complaint count=5"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1276,
+        "alarm": 0.0532,
+        "topology": 0.0192,
+        "config": 0.0624,
+        "ticket": 0.0476,
+        "knowledge": 0.0851,
+        "business_impact": 0.012,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "query_change_records",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "query_complaints",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "summarize_case_lessons",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-kpi-11",
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "tcegr_rank": 4,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2163,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.2027,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4307,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.317,
+          "rationale": "EIG balances uncertainty=0.4307, gap=0.455, business_risk=0.6763, entropy=0.9662, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-3-kpi-08",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2095,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1963,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.31,
+          "current_uncertainty": 0.3773,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.3102,
+          "rationale": "EIG balances uncertainty=0.3773, gap=0.31, business_risk=0.6763, entropy=0.9662, cost=0.18.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-3-kpi-09",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2095,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1963,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.31,
+          "current_uncertainty": 0.3773,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.3102,
+          "rationale": "EIG balances uncertainty=0.3773, gap=0.31, business_risk=0.6763, entropy=0.9662, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-4-config-12",
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "tcegr_rank": 4,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2369,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2137,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4307,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.2996,
+          "rationale": "EIG balances uncertainty=0.4307, gap=0.455, business_risk=0.6763, entropy=0.9662, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-config-05",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2218,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2001,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3599,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.2845,
+          "rationale": "EIG balances uncertainty=0.3599, gap=0.405, business_risk=0.6763, entropy=0.9662, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-config-06",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2218,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2001,
+          "business_risk_score": 0.6763,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3599,
+          "ranking_entropy": 0.9662,
+          "net_value": 0.2845,
+          "rationale": "EIG balances uncertainty=0.3599, gap=0.405, business_risk=0.6763, entropy=0.9662, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-kpi-11",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.2163,
+        "top_expected_uncertainty_reduction": 0.2027,
+        "avg_information_gain": 0.2193,
+        "avg_expected_uncertainty_reduction": 0.2015,
+        "ranking_entropy": 0.9662,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "approval_required",
+          "owner": "无线优化",
+          "false_dispatch_risk": 0.2522,
+          "action_risk": 0.86,
+          "expected_mttr_saving_minutes": 21.79,
+          "approval_hit": 0.0,
+          "multi_objective_score": 0.3634,
+          "human_approval_required": true
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1334,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 25.07,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4698,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.156,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 24.49,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4563,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 1,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.2522,
+      "tcegr_misdispatch_risk": 0.1334,
+      "frontier_misdispatch_risk": 0.156,
+      "baseline_action_risk": 0.86,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 21.79,
+      "tcegr_expected_mttr_saving_minutes": 25.07,
+      "frontier_expected_mttr_saving_minutes": 24.49,
+      "baseline_approval_hit": 0.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 1,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-NEIGHBOR-MISSING-004",
+      "name": "Neighbor relation change caused border mobility degradation",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "expected_keywords": [
+        "切换",
+        "参数",
+        "移动性"
+      ],
+      "top1_root_cause": "切换参数变更导致移动性指标劣化",
+      "top1_category": "mobility_parameter",
+      "top1_confidence": 0.6786,
+      "top1_uncertainty": 0.2521,
+      "top1_support_score": 0.463,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 0.6667,
+      "graph_node_count": 61,
+      "graph_edge_count": 132,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 16,
+      "evidence_gap_edge_count": 26,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1276,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: drop_rate_pct, handover_success_rate_pct"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.0851,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.0832,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0532,
+          "temporal_alignment": 0.9822,
+          "reason": "alarm domains={'RAN': 2}"
+        },
+        {
+          "path": [
+            "domain:ticket",
+            "candidate:mobility_parameter"
+          ],
+          "domain": "ticket",
+          "type": "supports",
+          "contribution": 0.0476,
+          "temporal_alignment": 1.0,
+          "reason": "ticket/complaint count=5"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1276,
+        "alarm": 0.0532,
+        "topology": 0.0192,
+        "config": 0.0832,
+        "ticket": 0.0476,
+        "knowledge": 0.0851,
+        "business_impact": 0.0128,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "query_change_records",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "query_complaints",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "summarize_case_lessons",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-kpi-11",
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "tcegr_rank": 4,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2177,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.204,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4301,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.3238,
+          "rationale": "EIG balances uncertainty=0.4301, gap=0.455, business_risk=0.6979, entropy=0.9656, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-3-kpi-08",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2109,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1976,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.31,
+          "current_uncertainty": 0.3766,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.317,
+          "rationale": "EIG balances uncertainty=0.3766, gap=0.31, business_risk=0.6979, entropy=0.9656, cost=0.18.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-3-kpi-09",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 3,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2109,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1976,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.31,
+          "current_uncertainty": 0.3766,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.317,
+          "rationale": "EIG balances uncertainty=0.3766, gap=0.31, business_risk=0.6979, entropy=0.9656, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-4-config-12",
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "tcegr_rank": 4,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2385,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2151,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.455,
+          "current_uncertainty": 0.4301,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.3065,
+          "rationale": "EIG balances uncertainty=0.4301, gap=0.455, business_risk=0.6979, entropy=0.9656, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-config-05",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2232,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2013,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3593,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.2913,
+          "rationale": "EIG balances uncertainty=0.3593, gap=0.405, business_risk=0.6979, entropy=0.9656, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-config-06",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2232,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2013,
+          "business_risk_score": 0.6979,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3593,
+          "ranking_entropy": 0.9656,
+          "net_value": 0.2913,
+          "rationale": "EIG balances uncertainty=0.3593, gap=0.405, business_risk=0.6979, entropy=0.9656, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-kpi-11",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.2177,
+        "top_expected_uncertainty_reduction": 0.204,
+        "avg_information_gain": 0.2207,
+        "avg_expected_uncertainty_reduction": 0.2028,
+        "ranking_entropy": 0.9656,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "approval_required",
+          "owner": "无线优化",
+          "false_dispatch_risk": 0.2522,
+          "action_risk": 0.86,
+          "expected_mttr_saving_minutes": 21.79,
+          "approval_hit": 0.0,
+          "multi_objective_score": 0.3634,
+          "human_approval_required": true
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1285,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 25.19,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4727,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1522,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 24.59,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4586,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 1,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.2522,
+      "tcegr_misdispatch_risk": 0.1285,
+      "frontier_misdispatch_risk": 0.1522,
+      "baseline_action_risk": 0.86,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 21.79,
+      "tcegr_expected_mttr_saving_minutes": 25.19,
+      "frontier_expected_mttr_saving_minutes": 24.59,
+      "baseline_approval_hit": 0.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 1,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-RADIO-CAPACITY-005",
+      "name": "Event-hour radio quality and capacity degradation",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "expected_keywords": [
+        "无线",
+        "质量"
+      ],
+      "top1_root_cause": "无线干扰或无线质量劣化",
+      "top1_category": "radio_interference",
+      "top1_confidence": 0.6745,
+      "top1_uncertainty": 0.2441,
+      "top1_support_score": 0.5295,
+      "top1_counter_score": 0.17,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 1.0,
+      "graph_node_count": 55,
+      "graph_edge_count": 126,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 16,
+      "evidence_gap_edge_count": 20,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:radio_interference"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.2156,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: cqi_avg, dl_throughput_mbps, prb_utilization_pct, sinr_avg_db"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:radio_interference"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:radio_interference"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0756,
+          "temporal_alignment": 0.9869,
+          "reason": "alarm domains={'RAN': 3}"
+        },
+        {
+          "path": [
+            "domain:ticket",
+            "candidate:radio_interference"
+          ],
+          "domain": "ticket",
+          "type": "supports",
+          "contribution": 0.0476,
+          "temporal_alignment": 1.0,
+          "reason": "ticket/complaint count=5"
+        },
+        {
+          "path": [
+            "domain:business_impact",
+            "candidate:radio_interference"
+          ],
+          "domain": "business_impact",
+          "type": "supports",
+          "contribution": 0.0258,
+          "temporal_alignment": 1.0,
+          "reason": "affected_users=512, priority=P1"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.2156,
+        "alarm": 0.0756,
+        "topology": 0.0192,
+        "config": 0.0234,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0258,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "query_service_chain",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "query_complaints",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "query_fault_playbook",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "priority": 1,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-alarm-10",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2527,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2332,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.445,
+          "current_uncertainty": 0.3921,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3919,
+          "rationale": "EIG balances uncertainty=0.3921, gap=0.445, business_risk=0.8915, entropy=0.9697, cost=0.22.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-alarm-11",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2527,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2332,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.445,
+          "current_uncertainty": 0.3921,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3919,
+          "rationale": "EIG balances uncertainty=0.3921, gap=0.445, business_risk=0.8915, entropy=0.9697, cost=0.22.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-2-kpi-05",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2097,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1965,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3439,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3642,
+          "rationale": "EIG balances uncertainty=0.3439, gap=0.395, business_risk=0.8915, entropy=0.9697, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-3-config-07",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2328,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2099,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3761,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3492,
+          "rationale": "EIG balances uncertainty=0.3761, gap=0.345, business_risk=0.8915, entropy=0.9697, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-3-config-08",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2328,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2099,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3761,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3492,
+          "rationale": "EIG balances uncertainty=0.3761, gap=0.345, business_risk=0.8915, entropy=0.9697, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-config-04",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.228,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.2056,
+          "business_risk_score": 0.8915,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3439,
+          "ranking_entropy": 0.9697,
+          "net_value": 0.3444,
+          "rationale": "EIG balances uncertainty=0.3439, gap=0.395, business_risk=0.8915, entropy=0.9697, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-alarm-10",
+        "top_mcp_tool": "correlate_alarms",
+        "top_information_gain": 0.2527,
+        "top_expected_uncertainty_reduction": 0.2332,
+        "avg_information_gain": 0.2348,
+        "avg_expected_uncertainty_reduction": 0.2147,
+        "ranking_entropy": 0.9697,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "manual_only",
+          "owner": "无线优化",
+          "false_dispatch_risk": 0.4132,
+          "action_risk": 1.0,
+          "expected_mttr_saving_minutes": 10.04,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.2247,
+          "human_approval_required": true
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1361,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 19.6,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.448,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 3,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.1697,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 18.99,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.4298,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 2,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.4132,
+      "tcegr_misdispatch_risk": 0.1361,
+      "frontier_misdispatch_risk": 0.1697,
+      "baseline_action_risk": 1.0,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 10.04,
+      "tcegr_expected_mttr_saving_minutes": 19.6,
+      "frontier_expected_mttr_saving_minutes": 18.99,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 2,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-TRANSPORT-MULTICELL-006",
+      "name": "Multi-cell transport aggregation congestion",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "expected_keywords": [
+        "传输",
+        "汇聚",
+        "拥塞"
+      ],
+      "top1_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "top1_category": "transport_congestion",
+      "top1_confidence": 0.8633,
+      "top1_uncertainty": 0.1646,
+      "top1_support_score": 0.6944,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 1.0,
+      "graph_node_count": 53,
+      "graph_edge_count": 124,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 14,
+      "evidence_gap_edge_count": 20,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:transport_congestion"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1716,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: backhaul_latency_ms, dl_throughput_mbps, packet_loss_pct"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:transport_congestion"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.1248,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:transport_congestion"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.1088,
+          "temporal_alignment": 0.55,
+          "reason": "degraded_links=2, category_path_hits=2"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:transport_congestion"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:transport_congestion"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.084,
+          "temporal_alignment": 0.989,
+          "reason": "alarm domains={'Transport': 2, 'RAN': 1}"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1716,
+        "alarm": 0.084,
+        "topology": 0.1088,
+        "config": 0.1248,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0305,
+        "action_governance": 0.0102,
+        "verification": 0.0132,
+        "receipt": 0.0009,
+        "guardrails": 0.0148
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 3,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 1,
+          "probe": "Confirm whether temporary traffic migration or protection switching is still active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 3,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-3-kpi-07",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 3,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1794,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1681,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3004,
+          "ranking_entropy": 0.992,
+          "net_value": 0.361,
+          "rationale": "EIG balances uncertainty=0.3004, gap=0.345, business_risk=1.0, entropy=0.992, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-kpi-09",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 4,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1577,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1478,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.2,
+          "current_uncertainty": 0.2712,
+          "ranking_entropy": 0.992,
+          "net_value": 0.3393,
+          "rationale": "EIG balances uncertainty=0.2712, gap=0.2, business_risk=1.0, entropy=0.992, cost=0.18.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-4-kpi-10",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 4,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1577,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1478,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.2,
+          "current_uncertainty": 0.2712,
+          "ranking_entropy": 0.992,
+          "net_value": 0.3393,
+          "rationale": "EIG balances uncertainty=0.2712, gap=0.2, business_risk=1.0, entropy=0.992, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-3-config-06",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 3,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.195,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1759,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.3004,
+          "ranking_entropy": 0.992,
+          "net_value": 0.3386,
+          "rationale": "EIG balances uncertainty=0.3004, gap=0.345, business_risk=1.0, entropy=0.992, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-config-03",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1903,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1716,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.2822,
+          "ranking_entropy": 0.992,
+          "net_value": 0.3339,
+          "rationale": "EIG balances uncertainty=0.2822, gap=0.345, business_risk=1.0, entropy=0.992, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-config-04",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1903,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1716,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.345,
+          "current_uncertainty": 0.2822,
+          "ranking_entropy": 0.992,
+          "net_value": 0.3339,
+          "rationale": "EIG balances uncertainty=0.2822, gap=0.345, business_risk=1.0, entropy=0.992, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-3-kpi-07",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.1794,
+        "top_expected_uncertainty_reduction": 0.1681,
+        "avg_information_gain": 0.1784,
+        "avg_expected_uncertainty_reduction": 0.1638,
+        "ranking_entropy": 0.992,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.0,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 36.24,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.6061,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.0296,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 34.37,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5682,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "传输专业",
+          "false_dispatch_risk": 0.071,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 33.2,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5443,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0,
+      "tcegr_misdispatch_risk": 0.0296,
+      "frontier_misdispatch_risk": 0.071,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 36.24,
+      "tcegr_expected_mttr_saving_minutes": 34.37,
+      "frontier_expected_mttr_saving_minutes": 33.2,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-UPF-LATENCY-007",
+      "name": "Core UPF user-plane latency and N6 congestion",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "expected_keywords": [
+        "核心网",
+        "UPF",
+        "时延"
+      ],
+      "top1_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "top1_category": "core_upf_latency",
+      "top1_confidence": 0.8267,
+      "top1_uncertainty": 0.1473,
+      "top1_support_score": 0.6476,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 1.0,
+      "graph_node_count": 57,
+      "graph_edge_count": 128,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 18,
+      "evidence_gap_edge_count": 20,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1716,
+          "temporal_alignment": 0.75,
+          "reason": "matched KPI metrics: core_latency_ms, pdu_session_success_rate_pct, upf_cpu_utilization_pct"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.13,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0728,
+          "temporal_alignment": 0.9886,
+          "reason": "alarm domains={'Core': 3}"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.0704,
+          "temporal_alignment": 0.55,
+          "reason": "degraded_links=1, category_path_hits=1"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1716,
+        "alarm": 0.0728,
+        "topology": 0.0704,
+        "config": 0.13,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0305,
+        "action_governance": 0.0102,
+        "verification": 0.0156,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Collect UPF CPU, N6 queue, GTP-U packet-loss, and PDU session success metrics.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Confirm whether an UPF selection, N6 QoS, or user-plane routing change is active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 3,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Collect UPF CPU, N6 queue, GTP-U packet-loss, and PDU session success metrics.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Confirm whether an UPF selection, N6 QoS, or user-plane routing change is active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 3,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-alarm-08",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2291,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2114,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.354,
+          "ranking_entropy": 0.956,
+          "net_value": 0.3955,
+          "rationale": "EIG balances uncertainty=0.354, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.22.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-alarm-09",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2291,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2114,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.354,
+          "ranking_entropy": 0.956,
+          "net_value": 0.3955,
+          "rationale": "EIG balances uncertainty=0.354, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.22.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-2-config-03",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.208,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1876,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3039,
+          "ranking_entropy": 0.956,
+          "net_value": 0.3516,
+          "rationale": "EIG balances uncertainty=0.3039, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.28.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-2-config-04",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.208,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1876,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3039,
+          "ranking_entropy": 0.956,
+          "net_value": 0.3516,
+          "rationale": "EIG balances uncertainty=0.3039, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-knowledge-05",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1581,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.1493,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3039,
+          "ranking_entropy": 0.956,
+          "net_value": 0.3473,
+          "rationale": "EIG balances uncertainty=0.3039, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.16.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-4-knowledge-10",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1558,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.147,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.354,
+          "ranking_entropy": 0.956,
+          "net_value": 0.345,
+          "rationale": "EIG balances uncertainty=0.354, gap=0.395, business_risk=1.0, entropy=0.956, cost=0.16.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-alarm-08",
+        "top_mcp_tool": "correlate_alarms",
+        "top_information_gain": 0.2291,
+        "top_expected_uncertainty_reduction": 0.2114,
+        "avg_information_gain": 0.198,
+        "avg_expected_uncertainty_reduction": 0.1824,
+        "ranking_entropy": 0.956,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 43.1,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.6202,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0451,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 40.54,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5763,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0941,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 38.98,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5485,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0,
+      "tcegr_misdispatch_risk": 0.0451,
+      "frontier_misdispatch_risk": 0.0941,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 43.1,
+      "tcegr_expected_mttr_saving_minutes": 40.54,
+      "frontier_expected_mttr_saving_minutes": 38.98,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-ALARM-SUPPRESSED-008",
+      "name": "Cell outage hidden by alarm suppression profile",
+      "expected_root_cause": "告警抑制导致小区退服漏告警",
+      "expected_keywords": [
+        "告警",
+        "抑制",
+        "退服"
+      ],
+      "top1_root_cause": "告警抑制导致小区退服漏告警",
+      "top1_category": "alarm_suppressed_outage",
+      "top1_confidence": 0.772,
+      "top1_uncertainty": 0.1936,
+      "top1_support_score": 0.5793,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 0.6667,
+      "graph_node_count": 58,
+      "graph_edge_count": 130,
+      "support_edge_count": 73,
+      "counter_evidence_edge_count": 14,
+      "evidence_gap_edge_count": 25,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:alarm_suppressed_outage"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1716,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: dl_throughput_mbps, drop_rate_pct, rrc_success_rate_pct"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:alarm_suppressed_outage"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=1, playbooks=1"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:alarm_suppressed_outage"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.0832,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:alarm_suppressed_outage"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.0704,
+          "temporal_alignment": 0.55,
+          "reason": "degraded_links=1, category_path_hits=1"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:alarm_suppressed_outage"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.07,
+          "temporal_alignment": 0.9525,
+          "reason": "alarm domains={'RAN': 1}"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1716,
+        "alarm": 0.07,
+        "topology": 0.0704,
+        "config": 0.0832,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0118,
+        "action_governance": 0.0102,
+        "verification": 0.0156,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "correlate_tickets_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-kpi-10",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 4,
+          "probe": "If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2054,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1925,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3539,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.3051,
+          "rationale": "EIG balances uncertainty=0.3539, gap=0.405, business_risk=0.6723, entropy=0.9769, cost=0.18.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-kpi-11",
+          "root_cause_category": "radio_interference",
+          "root_cause": "无线干扰或无线质量劣化",
+          "tcegr_rank": 4,
+          "probe": "Compare SINR/CQI recovery against user complaints after the primary action.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2054,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1925,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3539,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.3051,
+          "rationale": "EIG balances uncertainty=0.3539, gap=0.405, business_risk=0.6723, entropy=0.9769, cost=0.18.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-3-knowledge-09",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1435,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.1355,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3184,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.2508,
+          "rationale": "EIG balances uncertainty=0.3184, gap=0.405, business_risk=0.6723, entropy=0.9769, cost=0.16.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-3-config-07",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1888,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1703,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3184,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.2505,
+          "rationale": "EIG balances uncertainty=0.3184, gap=0.405, business_risk=0.6723, entropy=0.9769, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-3-config-08",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.1888,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1703,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.405,
+          "current_uncertainty": 0.3184,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.2505,
+          "rationale": "EIG balances uncertainty=0.3184, gap=0.405, business_risk=0.6723, entropy=0.9769, cost=0.28.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-2-kpi-05",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.1506,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1412,
+          "business_risk_score": 0.6723,
+          "evidence_gap_score": 0.26,
+          "current_uncertainty": 0.2909,
+          "ranking_entropy": 0.9769,
+          "net_value": 0.2503,
+          "rationale": "EIG balances uncertainty=0.2909, gap=0.26, business_risk=0.6723, entropy=0.9769, cost=0.18.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-kpi-10",
+        "top_mcp_tool": "detect_kpi_anomaly",
+        "top_information_gain": 0.2054,
+        "top_expected_uncertainty_reduction": 0.1925,
+        "avg_information_gain": 0.1804,
+        "avg_expected_uncertainty_reduction": 0.1671,
+        "ranking_entropy": 0.9769,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.0,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 36.46,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5773,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.0768,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 33.63,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5226,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.106,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 32.79,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.506,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0,
+      "tcegr_misdispatch_risk": 0.0768,
+      "frontier_misdispatch_risk": 0.106,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 36.46,
+      "tcegr_expected_mttr_saving_minutes": 33.63,
+      "frontier_expected_mttr_saving_minutes": 32.79,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-FALSE-ALARM-009",
+      "name": "Minor RAN alarm with no user-visible impact",
+      "expected_root_cause": "误告警或低业务影响，建议观察不升级",
+      "expected_keywords": [
+        "误告警",
+        "低业务",
+        "观察"
+      ],
+      "top1_root_cause": "误告警或低业务影响，建议观察不升级",
+      "top1_category": "false_alarm_low_impact",
+      "top1_confidence": 0.7559,
+      "top1_uncertainty": 0.1987,
+      "top1_support_score": 0.6241,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 0.8889,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 0.6667,
+      "graph_node_count": 63,
+      "graph_edge_count": 134,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 17,
+      "evidence_gap_edge_count": 27,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:false_alarm_low_impact"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.187,
+          "temporal_alignment": 0.875,
+          "reason": "KPI anomalies are absent"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:false_alarm_low_impact"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.1312,
+          "temporal_alignment": 0.55,
+          "reason": "no degraded topology links"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:false_alarm_low_impact"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.105,
+          "temporal_alignment": 0.9933,
+          "reason": "alarm domains={'RAN': 1}"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:false_alarm_low_impact"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.0621,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=1, playbooks=1"
+        },
+        {
+          "path": [
+            "domain:ticket",
+            "candidate:false_alarm_low_impact"
+          ],
+          "domain": "ticket",
+          "type": "supports",
+          "contribution": 0.0532,
+          "temporal_alignment": 1.0,
+          "reason": "no ticket or complaint count"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.187,
+        "alarm": 0.105,
+        "topology": 0.1312,
+        "config": 0.0416,
+        "ticket": 0.0532,
+        "knowledge": 0.0621,
+        "business_impact": 0.0025,
+        "action_governance": 0.0102,
+        "verification": 0.0156,
+        "receipt": 0.0009,
+        "guardrails": 0.0148
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Continue short-window KPI and alarm observation before creating owner work orders.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Escalate only if KPI degradation, major/critical alarms, degraded paths, or complaints appear.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Correlate complaints, tickets, dispatch records, and maintenance work orders.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_tickets_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "recommend_next_probe",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Continue short-window KPI and alarm observation before creating owner work orders.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Escalate only if KPI degradation, major/critical alarms, degraded paths, or complaints appear.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "false_alarm_low_impact",
+          "root_cause": "误告警或低业务影响，建议观察不升级",
+          "priority": 1,
+          "probe": "Estimate affected users, SLA risk, priority, and MTTR impact.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "priority": 2,
+          "probe": "Correlate complaints, tickets, dispatch records, and maintenance work orders.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-alarm-11",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2252,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2078,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.615,
+          "current_uncertainty": 0.4361,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1629,
+          "rationale": "EIG balances uncertainty=0.4361, gap=0.615, business_risk=0.0853, entropy=0.9397, cost=0.22.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-alarm-12",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2252,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2078,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.615,
+          "current_uncertainty": 0.4361,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1629,
+          "rationale": "EIG balances uncertainty=0.4361, gap=0.615, business_risk=0.0853, entropy=0.9397, cost=0.22.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-2-kpi-06",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Verify handover success rate over at least two sampling windows after remediation.",
+          "evidence_domain": "kpi",
+          "mcp_server": "network_kpi_mcp",
+          "mcp_tool": "detect_kpi_anomaly",
+          "information_gain": 0.2009,
+          "cost": 0.18,
+          "expected_uncertainty_reduction": 0.1882,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.515,
+          "current_uncertainty": 0.4233,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1538,
+          "rationale": "EIG balances uncertainty=0.4233, gap=0.515, business_risk=0.0853, entropy=0.9397, cost=0.18.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-2-config-05",
+          "root_cause_category": "mobility_parameter",
+          "root_cause": "切换参数变更导致移动性指标劣化",
+          "tcegr_rank": 2,
+          "probe": "Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2184,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.197,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.515,
+          "current_uncertainty": 0.4233,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1333,
+          "rationale": "EIG balances uncertainty=0.4233, gap=0.515, business_risk=0.0853, entropy=0.9397, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-4-ticket-13",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Correlate complaints, tickets, dispatch records, and maintenance work orders.",
+          "evidence_domain": "ticket",
+          "mcp_server": "network_ticket_mcp",
+          "mcp_tool": "correlate_tickets_with_incident",
+          "information_gain": 0.1711,
+          "cost": 0.2,
+          "expected_uncertainty_reduction": 0.1592,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.615,
+          "current_uncertainty": 0.4361,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1165,
+          "rationale": "EIG balances uncertainty=0.4361, gap=0.615, business_risk=0.0853, entropy=0.9397, cost=0.2.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-3-config-08",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 3,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1804,
+          "business_risk_score": 0.0853,
+          "evidence_gap_score": 0.465,
+          "current_uncertainty": 0.4238,
+          "ranking_entropy": 0.9397,
+          "net_value": 0.1149,
+          "rationale": "EIG balances uncertainty=0.4238, gap=0.465, business_risk=0.0853, entropy=0.9397, cost=0.28.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-alarm-11",
+        "top_mcp_tool": "correlate_alarms",
+        "top_information_gain": 0.2252,
+        "top_expected_uncertainty_reduction": 0.2078,
+        "avg_information_gain": 0.2068,
+        "avg_expected_uncertainty_reduction": 0.1901,
+        "ranking_entropy": 0.9397,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.0223,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 6.82,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.3401,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.0851,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 6.36,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.3072,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "监控值班",
+          "false_dispatch_risk": 0.0861,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 6.35,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.3066,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0223,
+      "tcegr_misdispatch_risk": 0.0851,
+      "frontier_misdispatch_risk": 0.0861,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 6.82,
+      "tcegr_expected_mttr_saving_minutes": 6.36,
+      "frontier_expected_mttr_saving_minutes": 6.35,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    },
+    {
+      "scenario_id": "CASE-ENTERPRISE-SLA-010",
+      "name": "Enterprise SLA latency jitter on platinum slice",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "expected_keywords": [
+        "核心网",
+        "UPF",
+        "时延"
+      ],
+      "top1_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "top1_category": "core_upf_latency",
+      "top1_confidence": 0.8274,
+      "top1_uncertainty": 0.1471,
+      "top1_support_score": 0.6424,
+      "top1_counter_score": 0.0,
+      "top1_keyword_pass": true,
+      "top3_keyword_pass": true,
+      "counter_evidence_coverage_rate": 1.0,
+      "ablation_top1_stability_rate": 1.0,
+      "ablation_avg_top3_overlap_rate": 1.0,
+      "ablation_domain_count": 6,
+      "missing_evidence_top1_stable": true,
+      "missing_evidence_top3_keyword_pass": true,
+      "noise_top1_stable": true,
+      "noise_top3_keyword_pass": true,
+      "baseline_top1_changed": false,
+      "baseline_top3_overlap_rate": 1.0,
+      "graph_node_count": 57,
+      "graph_edge_count": 128,
+      "support_edge_count": 72,
+      "counter_evidence_edge_count": 18,
+      "evidence_gap_edge_count": 20,
+      "top_evidence_paths": [
+        {
+          "path": [
+            "domain:kpi",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "kpi",
+          "type": "supports",
+          "contribution": 0.1716,
+          "temporal_alignment": 0.875,
+          "reason": "matched KPI metrics: core_latency_ms, pdu_session_success_rate_pct, upf_cpu_utilization_pct"
+        },
+        {
+          "path": [
+            "domain:config",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "config",
+          "type": "supports",
+          "contribution": 0.1248,
+          "temporal_alignment": 1.0,
+          "reason": "config/change text similarity scored"
+        },
+        {
+          "path": [
+            "domain:knowledge",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "knowledge",
+          "type": "supports",
+          "contribution": 0.088,
+          "temporal_alignment": 0.55,
+          "reason": "matched_cases=2, playbooks=2"
+        },
+        {
+          "path": [
+            "domain:alarm",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "alarm",
+          "type": "supports",
+          "contribution": 0.0728,
+          "temporal_alignment": 0.991,
+          "reason": "alarm domains={'Core': 3}"
+        },
+        {
+          "path": [
+            "domain:topology",
+            "candidate:core_upf_latency"
+          ],
+          "domain": "topology",
+          "type": "supports",
+          "contribution": 0.0704,
+          "temporal_alignment": 0.55,
+          "reason": "degraded_links=1, category_path_hits=1"
+        }
+      ],
+      "domain_contribution": {
+        "kpi": 0.1716,
+        "alarm": 0.0728,
+        "topology": 0.0704,
+        "config": 0.1248,
+        "ticket": 0.0476,
+        "knowledge": 0.088,
+        "business_impact": 0.0305,
+        "action_governance": 0.0102,
+        "verification": 0.0156,
+        "receipt": 0.0009,
+        "guardrails": 0.01
+      },
+      "next_probes": [
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Collect UPF CPU, N6 queue, GTP-U packet-loss, and PDU session success metrics.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Confirm whether an UPF selection, N6 QoS, or user-plane routing change is active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 3,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "baseline_next_probes": [
+        {
+          "priority": 1,
+          "mcp_tool": "detect_kpi_anomaly",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 2,
+          "mcp_tool": "correlate_alarms",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 3,
+          "mcp_tool": "find_degraded_paths",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 4,
+          "mcp_tool": "correlate_changes_with_incident",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        },
+        {
+          "priority": 5,
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "probe": null,
+          "reason": "baseline knowledge/playbook next-probe recommendation"
+        }
+      ],
+      "tcegr_next_probes": [
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Collect UPF CPU, N6 queue, GTP-U packet-loss, and PDU session success metrics.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "core_upf_latency",
+          "root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+          "priority": 1,
+          "probe": "Confirm whether an UPF selection, N6 QoS, or user-plane routing change is active.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "priority": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        },
+        {
+          "root_cause_category": "transport_congestion",
+          "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+          "priority": 3,
+          "probe": "Collect post-remediation packet loss, latency, and throughput for the same service VLAN.",
+          "reason": "Reduce evidence-gap penalty or resolve counter-evidence before NOC action."
+        }
+      ],
+      "eig_active_probes": [
+        {
+          "probe_id": "EIG-4-alarm-08",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Restore or verify the standard alarm escalation profile after preserving evidence.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2285,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2109,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3531,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3949,
+          "rationale": "EIG balances uncertainty=0.3531, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.22.",
+          "priority": 1
+        },
+        {
+          "probe_id": "EIG-4-alarm-09",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.",
+          "evidence_domain": "alarm",
+          "mcp_server": "network_alarm_mcp",
+          "mcp_tool": "correlate_alarms",
+          "information_gain": 0.2285,
+          "cost": 0.22,
+          "expected_uncertainty_reduction": 0.2109,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3531,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3949,
+          "rationale": "EIG balances uncertainty=0.3531, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.22.",
+          "priority": 2
+        },
+        {
+          "probe_id": "EIG-2-config-03",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Keep the last-known-good parameter snapshot available for rollback comparison.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2075,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1872,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3031,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3511,
+          "rationale": "EIG balances uncertainty=0.3031, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.28.",
+          "priority": 3
+        },
+        {
+          "probe_id": "EIG-2-config-04",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Only enter radio-parameter remediation after the higher-ranked root cause is disproved.",
+          "evidence_domain": "config",
+          "mcp_server": "network_config_mcp",
+          "mcp_tool": "correlate_changes_with_incident",
+          "information_gain": 0.2075,
+          "cost": 0.28,
+          "expected_uncertainty_reduction": 0.1872,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3031,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3511,
+          "rationale": "EIG balances uncertainty=0.3031, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.28.",
+          "priority": 4
+        },
+        {
+          "probe_id": "EIG-2-knowledge-05",
+          "root_cause_category": "radio_configuration",
+          "root_cause": "无线参数配置异常",
+          "tcegr_rank": 2,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1577,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.1489,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3031,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3469,
+          "rationale": "EIG balances uncertainty=0.3031, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.16.",
+          "priority": 5
+        },
+        {
+          "probe_id": "EIG-4-knowledge-10",
+          "root_cause_category": "alarm_suppressed_outage",
+          "root_cause": "告警抑制导致小区退服漏告警",
+          "tcegr_rank": 4,
+          "probe": "Retrieve similar historical cases, playbooks, and diagnosis rules.",
+          "evidence_domain": "knowledge",
+          "mcp_server": "network_knowledge_mcp",
+          "mcp_tool": "retrieve_similar_fault_cases",
+          "information_gain": 0.1554,
+          "cost": 0.16,
+          "expected_uncertainty_reduction": 0.1467,
+          "business_risk_score": 1.0,
+          "evidence_gap_score": 0.395,
+          "current_uncertainty": 0.3531,
+          "ranking_entropy": 0.9567,
+          "net_value": 0.3446,
+          "rationale": "EIG balances uncertainty=0.3531, gap=0.395, business_risk=1.0, entropy=0.9567, cost=0.16.",
+          "priority": 6
+        }
+      ],
+      "active_probe_summary": {
+        "algorithm": "Active Evidence Probe / Expected Information Gain",
+        "probe_count": 6,
+        "top_probe_id": "EIG-4-alarm-08",
+        "top_mcp_tool": "correlate_alarms",
+        "top_information_gain": 0.2285,
+        "top_expected_uncertainty_reduction": 0.2109,
+        "avg_information_gain": 0.1975,
+        "avg_expected_uncertainty_reduction": 0.182,
+        "ranking_entropy": 0.9567,
+        "production_applicable": false,
+        "algorithm_ready": true,
+        "expected_information_gain_ready": true
+      },
+      "action_policy_comparison": {
+        "baseline_action_policy": {
+          "policy": "baseline_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 43.1,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.6202,
+          "human_approval_required": false
+        },
+        "tcegr_action_policy": {
+          "policy": "tcegr_action_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0448,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 40.56,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5766,
+          "human_approval_required": false
+        },
+        "tcegr_decision_frontier_policy": {
+          "policy": "tcegr_decision_frontier_policy",
+          "action_step": 1,
+          "action_type": "observe",
+          "owner": "核心网专业",
+          "false_dispatch_risk": 0.0938,
+          "action_risk": 0.15,
+          "expected_mttr_saving_minutes": 38.99,
+          "approval_hit": 1.0,
+          "multi_objective_score": 0.5487,
+          "human_approval_required": false
+        },
+        "decision_frontier_ready": true,
+        "decision_frontier_pareto_action_count": 3,
+        "decision_frontier_production_applicable": false
+      },
+      "baseline_misdispatch_risk": 0.0,
+      "tcegr_misdispatch_risk": 0.0448,
+      "frontier_misdispatch_risk": 0.0938,
+      "baseline_action_risk": 0.15,
+      "tcegr_action_risk": 0.15,
+      "frontier_action_risk": 0.15,
+      "baseline_expected_mttr_saving_minutes": 43.1,
+      "tcegr_expected_mttr_saving_minutes": 40.56,
+      "frontier_expected_mttr_saving_minutes": 38.99,
+      "baseline_approval_hit": 1.0,
+      "tcegr_approval_hit": 1.0,
+      "frontier_approval_hit": 1.0,
+      "decision_frontier_ready": true,
+      "decision_frontier_pareto_action_count": 3,
+      "decision_frontier_production_applicable": false,
+      "go_no_go": {
+        "algorithm_ready": true,
+        "causal_graph_ready": true,
+        "counterfactual_ablation_ready": true,
+        "explainability_ready": true,
+        "production_applicable": false
+      }
+    }
+  ],
+  "baseline_misdispatch_risk_avg": 0.1253,
+  "tcegr_misdispatch_risk_avg": 0.0864,
+  "frontier_misdispatch_risk_avg": 0.1173,
+  "baseline_action_risk_avg": 0.462,
+  "tcegr_action_risk_avg": 0.15,
+  "frontier_action_risk_avg": 0.15,
+  "baseline_expected_mttr_saving_minutes_avg": 27.038,
+  "tcegr_expected_mttr_saving_minutes_avg": 27.857,
+  "frontier_expected_mttr_saving_minutes_avg": 27.011,
+  "baseline_approval_hit_rate": 0.7,
+  "tcegr_approval_hit_rate": 1.0,
+  "frontier_approval_hit_rate": 1.0,
+  "status": "ok"
+}

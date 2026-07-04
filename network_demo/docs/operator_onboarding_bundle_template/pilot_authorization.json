@@ -1,0 +1,31 @@
+{
+  "schema_version": "noc_pilot_authorization.v1",
+  "approval_id": "REPLACE_WITH_APPROVED_CHANGE_OR_PILOT_ID",
+  "approver": "REPLACE_WITH_OPERATOR_APPROVER_OR_APPROVAL_GROUP",
+  "window_start": "REPLACE_WITH_TIMEZONE_AWARE_ISO8601_START",
+  "window_end": "REPLACE_WITH_TIMEZONE_AWARE_ISO8601_END",
+  "scope": {
+    "environment": "staging_or_controlled_pilot",
+    "allowed_data_mode": "real_api",
+    "allowed_handoff_mode": "real_api",
+    "allowed_receipt_mode": "real_api",
+    "allowed_scenarios": [
+      "REPLACE_WITH_APPROVED_SCENARIO_ID_OR_ALL"
+    ],
+    "allowed_external_targets": [
+      "operator_ticket_system",
+      "operator_receipt_system"
+    ],
+    "allowed_action_modes": [
+      "manual_only_high_risk",
+      "automation_dry_run_only"
+    ]
+  },
+  "safety_controls": {
+    "operator_approved": false,
+    "redaction_checked": true,
+    "rollback_owner": "REPLACE_WITH_ROLLBACK_OWNER",
+    "emergency_stop_contact": "REPLACE_WITH_NOC_CONTACT_OR_BRIDGE"
+  },
+  "notes": "Replace every REPLACE_WITH_* value before running a production-like demo. The evidence pack still requires the explicit --allow-external-submission flag."
+}

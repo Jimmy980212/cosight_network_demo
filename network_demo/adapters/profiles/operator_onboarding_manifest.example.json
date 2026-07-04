@@ -1,0 +1,41 @@
+{
+  "bundle_name": "operator_sanitized_noc_bundle",
+  "schema_version": "1.0",
+  "owner_team": "noc-integration-team",
+  "environment": "staging_or_sanitized_replay",
+  "data_classification": "sanitized",
+  "sanitized": true,
+  "generated_at": "2026-06-20T00:00:00Z",
+  "source_systems": [
+    "OSS/NMS performance",
+    "alarm management",
+    "topology/CMDB",
+    "ticket and approval system",
+    "receipt/verification system"
+  ],
+  "sample_policy": {
+    "contains_pii": false,
+    "contains_secret": false,
+    "contains_customer_identifiers": false,
+    "redaction_method": "hashed identifiers, redacted hosts, and sanitized payload samples",
+    "retention_days": 30
+  },
+  "health_check_policy": {
+    "non_mutating": true,
+    "allowed_methods": [
+      "GET",
+      "HEAD"
+    ],
+    "requires_auth": true
+  },
+  "production_gate": {
+    "requires_endpoint_reachability": true,
+    "requires_external_receipts": true,
+    "requires_sample_mapping": true,
+    "requires_no_synthetic_fallback": true
+  },
+  "approvals": {
+    "data_owner": "redacted-data-owner",
+    "security_reviewer": "redacted-security-reviewer"
+  }
+}

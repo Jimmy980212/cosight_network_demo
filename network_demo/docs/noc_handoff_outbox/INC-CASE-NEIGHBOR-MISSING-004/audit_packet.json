@@ -1,0 +1,47 @@
+{
+  "audit_packet_id": "AUD-CASE-NEIGHBOR-MISSING-004",
+  "status": "ready",
+  "incident_id": "INC-CASE-NEIGHBOR-MISSING-004",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "切换成功率相对基线显著下降",
+    "掉线率在同一窗口显著升高",
+    "告警命中切换成功率低或无线链路失败",
+    "故障前存在切换参数或 time-to-trigger 调整",
+    "历史案例 HIST-20260603-006 与当前症状相似，根因为 Handover margin change caused delayed handover and radio link failure at cell edge.，相似度 0.96",
+    "历史案例 HIST-20260608-014 与当前症状相似，根因为 A required border neighbor was removed and time-to-trigger was increased during cleanup.，相似度 0.9",
+    "知识库存在 mobility_parameter 的标准处置剧本和回退方案",
+    "知识库存在 mobility_parameter 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

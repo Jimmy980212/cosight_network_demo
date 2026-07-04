@@ -1,0 +1,530 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "case_count": 7,
+  "failed_cases": [],
+  "cases": [
+    {
+      "case_name": "approval_rejected",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\approval_rejected.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "approval_rejected",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 0,
+      "approval_rejected_count": 1,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "approval_rejected",
+          "approval_decision": "rejected",
+          "execution_state": "not_executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "approval_rejected",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "approval_resolution_or_replan"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "approval_rejected"
+      }
+    },
+    {
+      "case_name": "needs_evidence",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\needs_evidence.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "needs_evidence",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 0,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 1,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "needs_evidence",
+          "approval_decision": "needs_evidence",
+          "execution_state": "not_executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "needs_evidence",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "supplemental_evidence"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "needs_evidence"
+      }
+    },
+    {
+      "case_name": "verification_failed",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_failed.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 6,
+      "closeout_state": "verification_failed",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 1,
+      "verification_pending_count": 8,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "verification_pending",
+          "approval_decision": "approved",
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "verification_failed",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "failed_verification_followup"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "verification_failed"
+      }
+    },
+    {
+      "case_name": "work_order_timeout",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\work_order_timeout.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_timeout_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 3,
+      "closeout_state": "external_work_order_timeout",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 1,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "external_work_order_timeout",
+          "approval_decision": "approved",
+          "execution_state": "timeout"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "external_work_order_timeout",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "external_work_order_timeout_followup"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "external_work_order_timeout"
+      }
+    },
+    {
+      "case_name": "partial_execution",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\partial_execution.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_partial_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 3,
+      "closeout_state": "execution_partial",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 1,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "execution_partial",
+          "approval_decision": "approved",
+          "execution_state": "partial"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "execution_partial",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "partial_execution_followup"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "execution_partial"
+      }
+    },
+    {
+      "case_name": "execution_missing_after_approval",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\execution_missing_after_approval.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_execution_missing_after_approval_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 2,
+      "closeout_state": "execution_missing",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 0,
+      "verification_fail_count": 0,
+      "verification_pending_count": 9,
+      "ticket_close_ready_count": 0,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 1,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "execution_receipt_missing",
+          "approval_decision": "approved",
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "pending_external_receipt",
+          "approval_decision": null,
+          "execution_state": "missing"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "execution_missing",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "missing_execution_receipt"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "execution_missing"
+      }
+    },
+    {
+      "case_name": "verification_delayed",
+      "receipt_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\noc_receipt_cases\\verification_delayed.json",
+      "status": "ok",
+      "checks": {
+        "receipt_status_applied": true,
+        "expected_closeout_state": true,
+        "not_ready_for_ticket_closure": true,
+        "expected_approval_rejected_count": true,
+        "expected_approval_needs_evidence_count": true,
+        "expected_verification_fail_count": true,
+        "expected_verification_pending_count": true
+      },
+      "receipt_status": "applied",
+      "applied_count": 13,
+      "closeout_state": "verification_pending",
+      "ready_for_ticket_closure": false,
+      "approval_approved_count": 1,
+      "approval_rejected_count": 0,
+      "approval_needs_evidence_count": 0,
+      "verification_pass_count": 8,
+      "verification_fail_count": 0,
+      "verification_pending_count": 1,
+      "ticket_close_ready_count": 3,
+      "execution_timeout_count": 0,
+      "execution_failed_count": 0,
+      "execution_partial_count": 0,
+      "execution_pending_count": 0,
+      "execution_missing_after_approval_count": 0,
+      "ticket_statuses": [
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "status": "close_ready",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "status": "close_ready",
+          "approval_decision": "approved",
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "status": "close_ready",
+          "approval_decision": null,
+          "execution_state": "executed"
+        },
+        {
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "status": "verification_pending",
+          "approval_decision": null,
+          "execution_state": "executed"
+        }
+      ],
+      "audit_packet_update": {
+        "audit_packet_id": "AUD-CASE-5G-SPEED-DROP-001",
+        "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+        "status": "verification_pending",
+        "records_added": [
+          "external_noc_receipts",
+          "handoff_submission_result",
+          "ticket_closeout_actions",
+          "verification_closeout_tasks"
+        ],
+        "pending_records": [
+          "delayed_verification_evidence"
+        ],
+        "submission_status": "ok",
+        "submission_mode": "local_json",
+        "receipt_mode": "replay_json",
+        "receipt_status": "applied",
+        "closeout_state": "verification_pending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight-copilot.local/schemas/kpi_samples.schema.json",
+  "title": "NetSight-CoPilot KPI samples",
+  "type": "object",
+  "required": ["metadata", "records", "baselines"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataset", "version", "timezone"],
+      "properties": {
+        "dataset": { "type": "string" },
+        "version": { "type": "string" },
+        "scenario_id": { "type": "string" },
+        "description": { "type": "string" },
+        "timezone": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "timestamp",
+          "city",
+          "district",
+          "site_id",
+          "cell_id",
+          "dl_throughput_mbps",
+          "prb_utilization_pct",
+          "handover_success_rate_pct",
+          "backhaul_latency_ms",
+          "packet_loss_pct"
+        ],
+        "properties": {
+          "timestamp": { "type": "string" },
+          "city": { "type": "string" },
+          "district": { "type": "string" },
+          "site_id": { "type": "string" },
+          "cell_id": { "type": "string" },
+          "cell_name": { "type": "string" },
+          "dl_throughput_mbps": { "type": "number" },
+          "ul_throughput_mbps": { "type": "number" },
+          "prb_utilization_pct": { "type": "number" },
+          "rrc_success_rate_pct": { "type": "number" },
+          "handover_success_rate_pct": { "type": "number" },
+          "drop_rate_pct": { "type": "number" },
+          "cqi_avg": { "type": "number" },
+          "sinr_avg_db": { "type": "number" },
+          "rsrp_avg_dbm": { "type": "number" },
+          "active_users": { "type": "number" },
+          "backhaul_latency_ms": { "type": "number" },
+          "packet_loss_pct": { "type": "number" },
+          "source_system": { "type": "string" },
+          "source_mode": { "type": "string" },
+          "source_dataset": { "type": "string" },
+          "source_collection": { "type": "string" },
+          "source_record_id": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cell_id", "window"],
+        "properties": {
+          "cell_id": { "type": "string" },
+          "window": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "_adapter_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-01",
+    "source_action_step": 1,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-JY-010-5G-01 核心网专业 observe 处置交接",
+    "description": "核查 UPF-NJ-MEC-03 的 UPF CPU、N6/GTP-U 队列、PDU 会话成功率和用户面路径时延。",
+    "owner": "核心网专业",
+    "target": "UPF-NJ-MEC-03",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+      "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+      "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `core_upf_latency` 使用 owner `核心网专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JY-CORE-PLATINUM"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ENTERPRISE-SLA-010",
+      "cell:NJ-JY-010-5G-01",
+      "root_cause:核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-02",
+    "source_action_step": 2,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-JY-010-5G-01 核心网专业 approval_required 处置交接",
+    "description": "优先核查 UPF-NJ-MEC-03 的用户面 CPU、N6/GTP-U 队列、PDU 会话成功率和 UPF 到数据网路径，必要时执行容量泄载或策略回退审批。",
+    "owner": "核心网专业",
+    "target": "UPF-NJ-MEC-03",
+    "priority": "P1",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+      "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+      "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+    ],
+    "verification_kpis": [
+      "core_latency_ms < 15",
+      "upf_cpu_utilization_pct < 75",
+      "pdu_session_success_rate_pct > 98.5",
+      "dl_throughput_mbps > 220"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `core_upf_latency` 使用 owner `核心网专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JY-CORE-PLATINUM",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ENTERPRISE-SLA-010",
+      "cell:NJ-JY-010-5G-01",
+      "root_cause:核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-JY-010-5G-01 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-JY-010-5G-01",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+      "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+      "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `core_upf_latency` 使用 owner `核心网专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JY-CORE-PLATINUM"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ENTERPRISE-SLA-010",
+      "cell:NJ-JY-010-5G-01",
+      "root_cause:核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-ENTERPRISE-SLA-010-04",
+    "source_action_step": 4,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-JY-010-5G-01 传输专业 observe 处置交接",
+    "description": "若 UPF/N6 侧恢复后 KPI 仍异常，复核接入回传链路、传输汇聚和无线侧负荷。",
+    "owner": "传输专业",
+    "target": "UPF-NJ-MEC-03",
+    "priority": "P1",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+      "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+      "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+    ],
+    "verification_kpis": [
+      "backhaul_latency_ms < 10",
+      "packet_loss_pct < 0.1",
+      "PRB/CQI/SINR 指标恢复"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `core_upf_latency` 使用 owner `核心网专业` 的策略。",
+      "命中维护/故障窗口：MW-20260617-JY-CORE-PLATINUM"
+    ],
+    "audit_tags": [
+      "scenario:CASE-ENTERPRISE-SLA-010",
+      "cell:NJ-JY-010-5G-01",
+      "root_cause:核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞"
+    ]
+  }
+]

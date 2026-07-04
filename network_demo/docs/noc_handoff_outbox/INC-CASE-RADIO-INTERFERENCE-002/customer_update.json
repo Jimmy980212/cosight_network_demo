@@ -1,0 +1,12 @@
+{
+  "status": "ready",
+  "audience": "customer_care",
+  "priority": "P2",
+  "customer_statement": "南京鼓楼区NJ-GL-002-5G-01 周边在 2026-06-17 11:00:00 出现业务质量波动，当前已按 P2 事件由 NOC 协同相关专业处理。初步方向为 radio_interference，正在执行证据复核、处置和恢复验证。",
+  "internal_bridge_note": "根因：无线干扰或无线质量劣化；优先级：P2；影响用户估算：267。",
+  "do_not_disclose": [
+    "内部网元编号",
+    "变更单细节",
+    "未审批处置动作"
+  ]
+}

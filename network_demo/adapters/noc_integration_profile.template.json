@@ -1,0 +1,71 @@
+{
+  "profile_name": "production_noc_profile",
+  "data_sources": {
+    "mode": "real_api",
+    "source_system": "oss_nms_cmdb",
+    "base_url": "https://oss-nms.example.internal",
+    "endpoints": {
+      "kpi_samples": "/api/kpi/query",
+      "alarm_events": "/api/alarms/search",
+      "topology": "/api/topology/service-chain",
+      "config_snapshots": "/api/config/snapshots",
+      "tickets": "/api/tickets/search",
+      "fault_cases": "/api/knowledge/fault-cases",
+      "business_impact": "/api/business/impact",
+      "action_policy": "/api/policy/actions"
+    },
+    "auth": {
+      "api_key_env": "NOC_DATA_API_KEY",
+      "api_key_header": "X-API-Key",
+      "headers": {
+        "X-NOC-Tenant": "production"
+      }
+    },
+    "timeout_seconds": 5,
+    "max_pages": 20,
+    "allow_synthetic_fallback": false,
+    "field_mapping_path": "network_demo/adapters/vendor_field_mappings.json",
+    "field_mapping_profile": "mock_vendor_envelope"
+  },
+  "handoff": {
+    "mode": "real_api",
+    "base_url": "https://ticket.example.internal",
+    "endpoints": {
+      "work_orders": "/api/work-orders",
+      "approval_requests": "/api/approval-requests",
+      "manual_dispatches": "/api/manual-dispatches",
+      "automation_dry_run": "/api/automation-dry-run",
+      "customer_update": "/api/customer-updates",
+      "verification_plan": "/api/verification-plans",
+      "audit_packet": "/api/audit-packets"
+    },
+    "auth": {
+      "api_key_env": "NOC_HANDOFF_API_KEY",
+      "api_key_header": "X-NOC-Handoff-Key",
+      "headers": {
+        "X-NOC-Tenant": "production"
+      }
+    },
+    "timeout_seconds": 5
+  },
+  "receipt": {
+    "mode": "real_api",
+    "base_url": "https://ticket.example.internal",
+    "url": "/api/incident-receipts/{incident_id}",
+    "auth": {
+      "api_key_env": "NOC_RECEIPT_API_KEY",
+      "api_key_header": "X-NOC-Receipt-Key",
+      "headers": {
+        "X-NOC-Tenant": "production"
+      }
+    },
+    "timeout_seconds": 5
+  },
+  "operational_controls": {
+    "no_inline_secrets": true,
+    "allow_synthetic_fallback": false,
+    "high_risk_action_policy": "manual_only_or_approval_required",
+    "audit_required": true,
+    "ticket_closure_requires_external_receipts": true
+  }
+}

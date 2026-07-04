@@ -1,0 +1,217 @@
+{
+  "vendor_meta": {
+    "profile": "mock_vendor_envelope",
+    "dataset": "tickets"
+  },
+  "result": {
+    "tables": {
+      "workOrders": [
+        {
+          "workOrderId": "TT-20260617-1357",
+          "createTime": "2026-06-17 10:06:21",
+          "cellObjectId": "NJ-GL-001-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "5G eMBB",
+          "description": "用户反馈鼓楼中心附近短视频加载慢、测速下行不足100Mbps。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-0441",
+          "createTime": "2026-06-17 09:30:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "transport",
+          "description": "鼓楼汇聚环光缆维护，临时迁移相邻接入环流量。",
+          "related_ne_id": "PTN-NJ-GL-AGG-01",
+          "status": "in_progress"
+        },
+        {
+          "workOrderId": "TT-20260617-1462",
+          "createTime": "2026-06-17 11:08:13",
+          "cellObjectId": "NJ-GL-002-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "5G eMBB",
+          "description": "用户反馈鼓楼东路附近视频会议卡顿，测速下行波动且上行语音偶发断续。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-0520",
+          "createTime": "2026-06-17 11:12:00",
+          "cellObjectId": "NJ-GL-002-5G-01",
+          "type": "field_check",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "radio",
+          "description": "NOC 派发无线现场排查：疑似外部干扰源导致 SINR/CQI 同步下降。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-0888",
+          "createTime": "2026-06-17 13:42:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "玄武区",
+          "service": "radio",
+          "description": "玄武门边界区域切换参数优化，调整 handover_margin_db 与 time_to_trigger_ms。",
+          "related_ne_id": "gNB-NJ-XW-003",
+          "status": "implemented"
+        },
+        {
+          "workOrderId": "TT-20260617-1840",
+          "createTime": "2026-06-17 14:09:38",
+          "cellObjectId": "NJ-XW-003-5G-02",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "玄武区",
+          "service": "5G mobility",
+          "description": "用户反馈玄武门附近移动过程中视频通话中断，步行跨小区时掉线。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-1044",
+          "createTime": "2026-06-17 14:46:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "秦淮区",
+          "service": "radio",
+          "description": "秦淮夫子庙边界区域邻区关系清理，移除 NJ-GL-001-5G-01 并调整 handover time-to-trigger。",
+          "related_ne_id": "gNB-NJ-QH-004",
+          "status": "implemented"
+        },
+        {
+          "workOrderId": "TT-20260617-2114",
+          "createTime": "2026-06-17 15:06:30",
+          "cellObjectId": "NJ-QH-004-5G-03",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "秦淮区",
+          "service": "5G mobility",
+          "description": "用户反馈秦淮景区步行到鼓楼方向时视频通话掉线，重新驻留后恢复。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "TT-20260617-2390",
+          "createTime": "2026-06-17 16:05:44",
+          "cellObjectId": "NJ-JN-005-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "江宁区",
+          "service": "5G event assurance",
+          "description": "会展中心入口区域用户反馈直播上行卡顿、短视频加载慢，测速下行波动明显。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-1217",
+          "createTime": "2026-06-17 16:10:00",
+          "cellObjectId": "NJ-JN-005-5G-01",
+          "type": "field_check",
+          "city": "南京",
+          "district": "江宁区",
+          "service": "radio",
+          "description": "大型活动保障现场排查：疑似人群密集导致无线质量劣化和 PRB 高负荷。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-1388",
+          "createTime": "2026-06-17 16:44:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "transport",
+          "description": "鼓楼汇聚 PTN-02 为活动保障执行 traffic migration，临时迁移相邻接入环流量至 VLAN 5206。",
+          "related_ne_id": "PTN-NJ-GL-AGG-02",
+          "status": "in_progress"
+        },
+        {
+          "workOrderId": "TT-20260617-2606",
+          "createTime": "2026-06-17 17:07:18",
+          "cellObjectId": "NJ-GL-006-5G-02",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "鼓楼区",
+          "service": "5G eMBB",
+          "description": "用户反馈鼓楼商圈多小区同时出现视频卡顿和下载速率突降。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-1707",
+          "createTime": "2026-06-17 18:12:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "建邺区",
+          "service": "core",
+          "description": "UPF-NJ-MEC-02 核心网侧 N6 QoS profile 变更, 涉及 VLAN 5707 企业切片流量.",
+          "related_ne_id": "UPF-NJ-MEC-02",
+          "status": "in_progress"
+        },
+        {
+          "workOrderId": "TT-20260617-3007",
+          "createTime": "2026-06-17 18:36:40",
+          "cellObjectId": "NJ-JY-007-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "建邺区",
+          "service": "5G enterprise slice",
+          "description": "建邺园区企业用户反馈视频会议卡顿, 企业 VPN 时延升高, 业务访问响应变慢.",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-1908",
+          "createTime": "2026-06-17 19:20:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "浦口区",
+          "service": "radio",
+          "description": "浦口桥北站点发电维护期间临时启用 suppressed_maintenance 告警抑制策略，需在维护结束后恢复告警升级。",
+          "related_ne_id": "gNB-NJ-PK-008",
+          "status": "implemented"
+        },
+        {
+          "workOrderId": "TT-20260617-3108",
+          "createTime": "2026-06-17 19:36:22",
+          "cellObjectId": "NJ-PK-008-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "浦口区",
+          "service": "5G residential broadband",
+          "description": "浦口桥北小区周边多名用户反馈手机有信号但无法上网，重启终端无改善。",
+          "status": "open"
+        },
+        {
+          "workOrderId": "WO-20260617-2010",
+          "createTime": "2026-06-17 20:48:00",
+          "type": "maintenance",
+          "city": "南京",
+          "district": "建邺区",
+          "service": "core",
+          "description": "UPF-NJ-MEC-03 政企专网 platinum SLA 队列策略调整，涉及 VLAN 5710 金融城企业切片。",
+          "related_ne_id": "UPF-NJ-MEC-03",
+          "status": "in_progress"
+        },
+        {
+          "workOrderId": "TT-20260617-3410",
+          "createTime": "2026-06-17 21:04:18",
+          "cellObjectId": "NJ-JY-010-5G-01",
+          "type": "customer_complaint",
+          "city": "南京",
+          "district": "建邺区",
+          "service": "5G enterprise private network",
+          "description": "金融城政企客户反馈专网视频会议抖动、交易查询接口超时，SLA 监控显示用户面时延波动。",
+          "status": "open"
+        }
+      ]
+    },
+    "objects": {},
+    "metadata": {
+      "dataset": "network_tickets",
+      "version": "1.0",
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "description": "Synthetic customer complaints and operation tickets."
+    }
+  }
+}

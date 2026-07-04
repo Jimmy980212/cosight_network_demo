@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "default_template_authorization_blocked": true,
+    "default_scope_diagnostics_exposes_missing_authorization": true,
+    "approved_authorization_ready": true,
+    "approved_scope_diagnostics_go_no_go_ready": true,
+    "external_submission_confirmation_required": true,
+    "bom_unapproved_authorization_blocks_controls": true,
+    "scenario_scope_mismatch_blocks_authorization": true,
+    "missing_action_modes_blocks_authorization": true,
+    "missing_action_modes_visible_in_scope_diagnostics": true
+  },
+  "default_template_reason": "pilot_authorization_missing",
+  "approved_reason": "operator_approved_pilot_window",
+  "bom_unapproved_reason": "pilot_authorization_controls_not_approved",
+  "scenario_mismatch_reason": "pilot_authorization_controls_not_approved",
+  "missing_action_modes_reason": "pilot_authorization_controls_not_approved"
+}

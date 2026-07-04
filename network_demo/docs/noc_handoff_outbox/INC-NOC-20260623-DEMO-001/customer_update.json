@@ -1,0 +1,12 @@
+{
+  "status": "ready",
+  "audience": "customer_care",
+  "priority": "P1",
+  "customer_statement": "南京建邺区NJ-JY-010-5G-01 周边在 2026-06-17 21:00:00 出现业务质量波动，当前已按 P1 事件由 NOC 协同相关专业处理。初步方向为 core_upf_latency，正在执行证据复核、处置和恢复验证。",
+  "internal_bridge_note": "根因：核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞；优先级：P1；影响用户估算：1214。",
+  "do_not_disclose": [
+    "内部网元编号",
+    "变更单细节",
+    "未审批处置动作"
+  ]
+}

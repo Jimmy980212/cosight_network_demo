@@ -1,0 +1,880 @@
+{
+  "schema_version": "operator_evidence_request_packet.v1",
+  "status": "ready_for_operator_evidence_request",
+  "audit_source": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_intake_audit.json",
+  "ready": false,
+  "production_applicable": false,
+  "external_submission_allowed": false,
+  "next_best_action": "Complete operator_onboarding_manifest.json with owner, security review, redaction, retention, and health-check policy.",
+  "summary": {
+    "action_count": 9,
+    "owner_count": 9,
+    "dataset_request_count": 8,
+    "blocking_item_count": 9
+  },
+  "inputs": {
+    "bundle_dir": "D:\\secure\\operator_onboarding_bundle",
+    "profile": "D:\\secure\\profiles\\operator_noc_profile.json",
+    "sample_dir": "D:\\secure\\samples\\operator_payloads",
+    "receipt_sample_path": "D:\\secure\\samples\\noc_receipts.json",
+    "expert_feedback_path": "D:\\secure\\samples\\noc_expert_feedback.json",
+    "manifest_path": null,
+    "pilot_authorization_path": "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json",
+    "check_env": false,
+    "require_endpoint_reachability": true,
+    "mapping_profile": "mock_vendor_envelope",
+    "sample_mapping_path": null
+  },
+  "owner_requests": [
+    {
+      "owner": "operator pilot owner and security reviewer",
+      "owner_hint": "operator pilot owner and security reviewer",
+      "top_priority": 1,
+      "categories": [
+        "manifest"
+      ],
+      "deliverables": [
+        "operator_onboarding_manifest.json with owners, redaction policy, retention, and health-check policy"
+      ],
+      "required_files": [
+        "D:\\secure\\operator_onboarding_bundle\\operator_onboarding_manifest.json"
+      ],
+      "open_items": [
+        "manifest_missing"
+      ],
+      "validation_commands": [
+        "run_operator_evidence_intake_audit.py --check-env --fail-on-gaps"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 1,
+          "category": "manifest",
+          "owner": "operator pilot owner and security reviewer",
+          "owner_hint": "operator pilot owner and security reviewer",
+          "state": "missing",
+          "evidence": "D:\\secure\\operator_onboarding_bundle\\operator_onboarding_manifest.json",
+          "deliverable": "operator_onboarding_manifest.json with owners, redaction policy, retention, and health-check policy",
+          "open_items": [
+            "manifest_missing"
+          ],
+          "recommended_validation": "run_operator_evidence_intake_audit.py --check-env --fail-on-gaps",
+          "remediation": "Complete operator_onboarding_manifest.json with owner, security review, redaction, retention, and health-check policy."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "operator OSS/NMS integration owner",
+      "owner_hint": "operator OSS/NMS integration owner",
+      "top_priority": 2,
+      "categories": [
+        "profile"
+      ],
+      "deliverables": [
+        "operator_noc_profile.json or operator_noc_profile.env.json with production-style endpoints and env-referenced secrets"
+      ],
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json"
+      ],
+      "open_items": [
+        "profile_missing"
+      ],
+      "validation_commands": [
+        "run_integration_profile_check.py --production --check-env --fail-on-warnings"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 2,
+          "category": "profile",
+          "owner": "operator OSS/NMS integration owner",
+          "owner_hint": "operator OSS/NMS integration owner",
+          "state": "missing",
+          "evidence": "D:\\secure\\profiles\\operator_noc_profile.json",
+          "deliverable": "operator_noc_profile.json or operator_noc_profile.env.json with production-style endpoints and env-referenced secrets",
+          "open_items": [
+            "profile_missing"
+          ],
+          "recommended_validation": "run_integration_profile_check.py --production --check-env --fail-on-warnings",
+          "remediation": "Provide a real production-style profile with no placeholder/local URLs and no inline secrets."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "operator API gateway or integration owner",
+      "owner_hint": "operator API gateway or integration owner",
+      "top_priority": 3,
+      "categories": [
+        "endpoint_reachability"
+      ],
+      "deliverables": [
+        "reachable non-mutating health endpoints for data, handoff, and receipt systems"
+      ],
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json"
+      ],
+      "open_items": [
+        "reachability_profile_missing"
+      ],
+      "validation_commands": [
+        "run_integration_reachability_check.py --profile <operator-profile>"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 3,
+          "category": "endpoint_reachability",
+          "owner": "operator API gateway or integration owner",
+          "owner_hint": "operator API gateway or integration owner",
+          "state": "missing",
+          "evidence": "D:\\secure\\profiles\\operator_noc_profile.json",
+          "deliverable": "reachable non-mutating health endpoints for data, handoff, and receipt systems",
+          "open_items": [
+            "reachability_profile_missing"
+          ],
+          "recommended_validation": "run_integration_reachability_check.py --profile <operator-profile>",
+          "remediation": "Make configured health endpoints reachable using non-mutating GET/HEAD/OPTIONS checks."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "source-system data owner",
+      "owner_hint": "source-system data owner",
+      "top_priority": 4,
+      "categories": [
+        "sample_payloads"
+      ],
+      "deliverables": [
+        "sanitized OSS/NMS/CMDB/ticket JSON payloads for every required dataset"
+      ],
+      "required_files": [
+        "kpi_samples.json",
+        "alarm_events.json",
+        "topology.json",
+        "config_snapshots.json",
+        "tickets.json",
+        "fault_cases.json",
+        "business_impact.json",
+        "action_policy.json"
+      ],
+      "open_items": [
+        "contract_missing_file",
+        "sample_dir_missing"
+      ],
+      "validation_commands": [
+        "create_operator_mapping_profile_template.py --sample-dir D:\\secure\\samples\\operator_payloads --base-profile operator_variant_aliases --draft-profile-name operator_mapping_profile_draft --output-profile D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json",
+        "run_operator_data_contract_check.py --sample-dir D:\\secure\\samples\\operator_payloads --mapping-profile operator_mapping_profile_draft --mapping-path D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json --require-redaction"
+      ],
+      "dataset_requests": [
+        {
+          "file": "kpi_samples.json",
+          "source_hint": "OSS/NMS performance KPI platform",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\kpi_samples.json",
+            "D:\\secure\\samples\\operator_payloads\\kpi_samples_response.json",
+            "D:\\secure\\samples\\operator_payloads\\kpi_samples.sample.json"
+          ]
+        },
+        {
+          "file": "alarm_events.json",
+          "source_hint": "alarm or event management platform",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\alarm_events.json",
+            "D:\\secure\\samples\\operator_payloads\\alarm_events_response.json",
+            "D:\\secure\\samples\\operator_payloads\\alarm_events.sample.json"
+          ]
+        },
+        {
+          "file": "topology.json",
+          "source_hint": "CMDB, topology inventory, or network inventory",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\topology.json",
+            "D:\\secure\\samples\\operator_payloads\\topology_response.json",
+            "D:\\secure\\samples\\operator_payloads\\topology.sample.json"
+          ]
+        },
+        {
+          "file": "config_snapshots.json",
+          "source_hint": "configuration, change, or parameter management platform",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\config_snapshots.json",
+            "D:\\secure\\samples\\operator_payloads\\config_snapshots_response.json",
+            "D:\\secure\\samples\\operator_payloads\\config_snapshots.sample.json"
+          ]
+        },
+        {
+          "file": "tickets.json",
+          "source_hint": "ticket, complaint, or customer-care platform",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\tickets.json",
+            "D:\\secure\\samples\\operator_payloads\\tickets_response.json",
+            "D:\\secure\\samples\\operator_payloads\\tickets.sample.json"
+          ]
+        },
+        {
+          "file": "fault_cases.json",
+          "source_hint": "fault knowledge base or historical incident repository",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\fault_cases.json",
+            "D:\\secure\\samples\\operator_payloads\\fault_cases_response.json",
+            "D:\\secure\\samples\\operator_payloads\\fault_cases.sample.json"
+          ]
+        },
+        {
+          "file": "business_impact.json",
+          "source_hint": "CRM, SLA, VIP customer, or business-impact platform",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\business_impact.json",
+            "D:\\secure\\samples\\operator_payloads\\business_impact_response.json",
+            "D:\\secure\\samples\\operator_payloads\\business_impact.sample.json"
+          ]
+        },
+        {
+          "file": "action_policy.json",
+          "source_hint": "change policy, risk policy, or automation governance source",
+          "open_items": [
+            "sample_file_missing"
+          ],
+          "expected_candidates": [
+            "D:\\secure\\samples\\operator_payloads\\action_policy.json",
+            "D:\\secure\\samples\\operator_payloads\\action_policy_response.json",
+            "D:\\secure\\samples\\operator_payloads\\action_policy.sample.json"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": 4,
+          "category": "sample_payloads",
+          "owner": "source-system data owner",
+          "owner_hint": "source-system data owner",
+          "state": "missing",
+          "evidence": "D:\\secure\\samples\\operator_payloads",
+          "deliverable": "sanitized OSS/NMS/CMDB/ticket JSON payloads for every required dataset",
+          "open_items": [
+            "contract_missing_file",
+            "sample_dir_missing"
+          ],
+          "recommended_validation": "run_operator_data_contract_check.py --sample-dir <operator-samples> --require-redaction",
+          "remediation": "Provide one sanitized JSON payload for every required OSS/NMS/CMDB/ticket dataset and validate field mapping.",
+          "dataset_files": [
+            "kpi_samples.json",
+            "alarm_events.json",
+            "topology.json",
+            "config_snapshots.json",
+            "tickets.json",
+            "fault_cases.json",
+            "business_impact.json",
+            "action_policy.json"
+          ],
+          "dataset_source_hints": [
+            {
+              "file": "kpi_samples.json",
+              "source_hint": "OSS/NMS performance KPI platform",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\kpi_samples.json",
+                "D:\\secure\\samples\\operator_payloads\\kpi_samples_response.json",
+                "D:\\secure\\samples\\operator_payloads\\kpi_samples.sample.json"
+              ]
+            },
+            {
+              "file": "alarm_events.json",
+              "source_hint": "alarm or event management platform",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\alarm_events.json",
+                "D:\\secure\\samples\\operator_payloads\\alarm_events_response.json",
+                "D:\\secure\\samples\\operator_payloads\\alarm_events.sample.json"
+              ]
+            },
+            {
+              "file": "topology.json",
+              "source_hint": "CMDB, topology inventory, or network inventory",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\topology.json",
+                "D:\\secure\\samples\\operator_payloads\\topology_response.json",
+                "D:\\secure\\samples\\operator_payloads\\topology.sample.json"
+              ]
+            },
+            {
+              "file": "config_snapshots.json",
+              "source_hint": "configuration, change, or parameter management platform",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\config_snapshots.json",
+                "D:\\secure\\samples\\operator_payloads\\config_snapshots_response.json",
+                "D:\\secure\\samples\\operator_payloads\\config_snapshots.sample.json"
+              ]
+            },
+            {
+              "file": "tickets.json",
+              "source_hint": "ticket, complaint, or customer-care platform",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\tickets.json",
+                "D:\\secure\\samples\\operator_payloads\\tickets_response.json",
+                "D:\\secure\\samples\\operator_payloads\\tickets.sample.json"
+              ]
+            },
+            {
+              "file": "fault_cases.json",
+              "source_hint": "fault knowledge base or historical incident repository",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\fault_cases.json",
+                "D:\\secure\\samples\\operator_payloads\\fault_cases_response.json",
+                "D:\\secure\\samples\\operator_payloads\\fault_cases.sample.json"
+              ]
+            },
+            {
+              "file": "business_impact.json",
+              "source_hint": "CRM, SLA, VIP customer, or business-impact platform",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\business_impact.json",
+                "D:\\secure\\samples\\operator_payloads\\business_impact_response.json",
+                "D:\\secure\\samples\\operator_payloads\\business_impact.sample.json"
+              ]
+            },
+            {
+              "file": "action_policy.json",
+              "source_hint": "change policy, risk policy, or automation governance source",
+              "open_items": [
+                "sample_file_missing"
+              ],
+              "expected_candidates": [
+                "D:\\secure\\samples\\operator_payloads\\action_policy.json",
+                "D:\\secure\\samples\\operator_payloads\\action_policy_response.json",
+                "D:\\secure\\samples\\operator_payloads\\action_policy.sample.json"
+              ]
+            }
+          ],
+          "quality_open_items": []
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "security reviewer or data desensitization owner",
+      "owner_hint": "security reviewer or data desensitization owner",
+      "top_priority": 5,
+      "categories": [
+        "sample_redaction"
+      ],
+      "deliverables": [
+        "security-reviewed sample directory with no raw secrets, URLs, IPs, subscriber IDs, or location-like values"
+      ],
+      "required_files": [
+        "D:\\secure\\samples\\operator_payloads\\kpi_samples.json",
+        "D:\\secure\\samples\\operator_payloads\\alarm_events.json",
+        "D:\\secure\\samples\\operator_payloads\\topology.json",
+        "D:\\secure\\samples\\operator_payloads\\config_snapshots.json",
+        "D:\\secure\\samples\\operator_payloads\\tickets.json",
+        "D:\\secure\\samples\\operator_payloads\\fault_cases.json",
+        "D:\\secure\\samples\\operator_payloads\\business_impact.json",
+        "D:\\secure\\samples\\operator_payloads\\action_policy.json"
+      ],
+      "open_items": [
+        "sample_dir_missing"
+      ],
+      "validation_commands": [
+        "run_operator_onboarding_bundle_check.py --bundle-dir <operator-bundle> --check-env"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 5,
+          "category": "sample_redaction",
+          "owner": "security reviewer or data desensitization owner",
+          "owner_hint": "security reviewer or data desensitization owner",
+          "state": "missing",
+          "evidence": "D:\\secure\\samples\\operator_payloads",
+          "deliverable": "security-reviewed sample directory with no raw secrets, URLs, IPs, subscriber IDs, or location-like values",
+          "open_items": [
+            "sample_dir_missing"
+          ],
+          "recommended_validation": "run_operator_onboarding_bundle_check.py --bundle-dir <operator-bundle> --check-env",
+          "remediation": "Remove raw secrets, URLs, IPs, subscriber identifiers, and raw location-like values from operator samples."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "NOC ticket/approval/verification system owner",
+      "owner_hint": "NOC ticket/approval/verification system owner",
+      "top_priority": 6,
+      "categories": [
+        "noc_receipts"
+      ],
+      "deliverables": [
+        "external NOC approval, execution, verification, and closeout receipt samples"
+      ],
+      "required_files": [
+        "D:\\secure\\samples\\noc_receipts.json"
+      ],
+      "open_items": [
+        "receipt_sample_missing"
+      ],
+      "validation_commands": [
+        "run_noc_receipt_contract_check.py --sample-path <noc-receipts> --require-redaction --require-closeout-ready"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 6,
+          "category": "noc_receipts",
+          "owner": "NOC ticket/approval/verification system owner",
+          "owner_hint": "NOC ticket/approval/verification system owner",
+          "state": "missing",
+          "evidence": "D:\\secure\\samples\\noc_receipts.json",
+          "deliverable": "external NOC approval, execution, verification, and closeout receipt samples",
+          "open_items": [
+            "receipt_sample_missing"
+          ],
+          "recommended_validation": "run_noc_receipt_contract_check.py --sample-path <noc-receipts> --require-redaction --require-closeout-ready",
+          "remediation": "Provide external receipt samples for work-order execution, approval, verification, and closeout readiness."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "NOC RCA lead or pilot expert reviewer",
+      "owner_hint": "NOC RCA lead or pilot expert reviewer",
+      "top_priority": 7,
+      "categories": [
+        "noc_expert_feedback"
+      ],
+      "deliverables": [
+        "operator-approved NOC expert feedback covering RCA, Top3, action governance, closure decision, and false-dispatch risk"
+      ],
+      "required_files": [
+        "D:\\secure\\samples\\noc_expert_feedback.json"
+      ],
+      "open_items": [
+        "expert_feedback_missing",
+        "expert_feedback_not_production_evidence",
+        "expert_feedback_feedback_file_present"
+      ],
+      "validation_commands": [
+        "run_noc_expert_feedback_audit.py --feedback-path <noc-expert-feedback> --require-production-feedback"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 7,
+          "category": "noc_expert_feedback",
+          "owner": "NOC RCA lead or pilot expert reviewer",
+          "owner_hint": "NOC RCA lead or pilot expert reviewer",
+          "state": "missing",
+          "evidence": "D:\\secure\\samples\\noc_expert_feedback.json",
+          "deliverable": "operator-approved NOC expert feedback covering RCA, Top3, action governance, closure decision, and false-dispatch risk",
+          "open_items": [
+            "expert_feedback_missing",
+            "expert_feedback_not_production_evidence",
+            "expert_feedback_feedback_file_present"
+          ],
+          "recommended_validation": "run_noc_expert_feedback_audit.py --feedback-path <noc-expert-feedback> --require-production-feedback",
+          "remediation": "Provide operator-approved NOC expert feedback that confirms RCA, Top3, action governance, closure, and false-dispatch risk."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "NOC change manager or pilot approver",
+      "owner_hint": "NOC change manager or pilot approver",
+      "top_priority": 8,
+      "categories": [
+        "pilot_authorization"
+      ],
+      "deliverables": [
+        "approved pilot_authorization.json with active window, scope, rollback owner, and emergency contact"
+      ],
+      "required_files": [
+        "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json"
+      ],
+      "open_items": [
+        "pilot_authorization_file_missing",
+        "pilot_approval_id",
+        "pilot_window_start",
+        "pilot_window_end",
+        "pilot_approver"
+      ],
+      "validation_commands": [
+        "run_pilot_authorization_check.py --authorization-path <pilot-authorization> --allow-external-submission"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 8,
+          "category": "pilot_authorization",
+          "owner": "NOC change manager or pilot approver",
+          "owner_hint": "NOC change manager or pilot approver",
+          "state": "missing",
+          "evidence": "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json",
+          "deliverable": "approved pilot_authorization.json with active window, scope, rollback owner, and emergency contact",
+          "open_items": [
+            "pilot_authorization_file_missing",
+            "pilot_approval_id",
+            "pilot_window_start",
+            "pilot_window_end",
+            "pilot_approver"
+          ],
+          "recommended_validation": "run_pilot_authorization_check.py --authorization-path <pilot-authorization> --allow-external-submission",
+          "remediation": "Provide an approved pilot authorization with active time window and explicit external-submission scope."
+        }
+      ],
+      "action_count": 1
+    },
+    {
+      "owner": "joint operator and Co-Sight pilot owner",
+      "owner_hint": "joint operator and Co-Sight pilot owner",
+      "top_priority": 9,
+      "categories": [
+        "production_readiness_gate"
+      ],
+      "deliverables": [
+        "strict production readiness run with real profile, samples, receipts, and endpoint checks"
+      ],
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json",
+        "D:\\secure\\samples\\operator_payloads",
+        "D:\\secure\\samples\\noc_receipts.json",
+        "D:\\secure\\samples\\noc_expert_feedback.json",
+        "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json"
+      ],
+      "open_items": [
+        "real_operator_profile",
+        "operator_sample_mapping",
+        "noc_receipt_contract_check",
+        "noc_expert_feedback_production"
+      ],
+      "validation_commands": [
+        "run_production_readiness_gate.py --production-profile <operator-profile> --require-production-profile --check-env --require-endpoint-reachability --sample-dir <operator-samples> --require-sample-dir --receipt-sample-path <noc-receipts> --require-receipt-sample --expert-feedback-path <noc-expert-feedback> --require-expert-feedback"
+      ],
+      "dataset_requests": [],
+      "actions": [
+        {
+          "priority": 9,
+          "category": "production_readiness_gate",
+          "owner": "joint operator and Co-Sight pilot owner",
+          "owner_hint": "joint operator and Co-Sight pilot owner",
+          "state": "missing",
+          "evidence": null,
+          "deliverable": "strict production readiness run with real profile, samples, receipts, and endpoint checks",
+          "open_items": [
+            "real_operator_profile",
+            "operator_sample_mapping",
+            "noc_receipt_contract_check",
+            "noc_expert_feedback_production"
+          ],
+          "recommended_validation": "run_production_readiness_gate.py --production-profile <operator-profile> --require-production-profile --check-env --require-endpoint-reachability --sample-dir <operator-samples> --require-sample-dir --receipt-sample-path <noc-receipts> --require-receipt-sample --expert-feedback-path <noc-expert-feedback> --require-expert-feedback",
+          "remediation": "Resolve all strict production-readiness checks before claiming operator applicability."
+        }
+      ],
+      "action_count": 1
+    }
+  ],
+  "request_artifacts": [
+    {
+      "priority": 1,
+      "category": "manifest",
+      "owner": "operator pilot owner and security reviewer",
+      "owner_hint": "operator pilot owner and security reviewer",
+      "state": "missing",
+      "deliverable": "operator_onboarding_manifest.json with owners, redaction policy, retention, and health-check policy",
+      "evidence": "D:\\secure\\operator_onboarding_bundle\\operator_onboarding_manifest.json",
+      "required_files": [
+        "D:\\secure\\operator_onboarding_bundle\\operator_onboarding_manifest.json"
+      ],
+      "open_items": [
+        "manifest_missing"
+      ],
+      "validation": [
+        "run_operator_evidence_intake_audit.py --check-env --fail-on-gaps"
+      ],
+      "remediation": "Complete operator_onboarding_manifest.json with owner, security review, redaction, retention, and health-check policy."
+    },
+    {
+      "priority": 2,
+      "category": "profile",
+      "owner": "operator OSS/NMS integration owner",
+      "owner_hint": "operator OSS/NMS integration owner",
+      "state": "missing",
+      "deliverable": "operator_noc_profile.json or operator_noc_profile.env.json with production-style endpoints and env-referenced secrets",
+      "evidence": "D:\\secure\\profiles\\operator_noc_profile.json",
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json"
+      ],
+      "open_items": [
+        "profile_missing"
+      ],
+      "validation": [
+        "run_integration_profile_check.py --production --check-env --fail-on-warnings"
+      ],
+      "remediation": "Provide a real production-style profile with no placeholder/local URLs and no inline secrets."
+    },
+    {
+      "priority": 3,
+      "category": "endpoint_reachability",
+      "owner": "operator API gateway or integration owner",
+      "owner_hint": "operator API gateway or integration owner",
+      "state": "missing",
+      "deliverable": "reachable non-mutating health endpoints for data, handoff, and receipt systems",
+      "evidence": "D:\\secure\\profiles\\operator_noc_profile.json",
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json"
+      ],
+      "open_items": [
+        "reachability_profile_missing"
+      ],
+      "validation": [
+        "run_integration_reachability_check.py --profile <operator-profile>"
+      ],
+      "remediation": "Make configured health endpoints reachable using non-mutating GET/HEAD/OPTIONS checks."
+    },
+    {
+      "priority": 4,
+      "category": "sample_payloads",
+      "owner": "source-system data owner",
+      "owner_hint": "source-system data owner",
+      "state": "missing",
+      "deliverable": "sanitized OSS/NMS/CMDB/ticket JSON payloads for every required dataset",
+      "evidence": "D:\\secure\\samples\\operator_payloads",
+      "required_files": [
+        "kpi_samples.json",
+        "alarm_events.json",
+        "topology.json",
+        "config_snapshots.json",
+        "tickets.json",
+        "fault_cases.json",
+        "business_impact.json",
+        "action_policy.json"
+      ],
+      "open_items": [
+        "contract_missing_file",
+        "sample_dir_missing"
+      ],
+      "validation": [
+        "create_operator_mapping_profile_template.py --sample-dir D:\\secure\\samples\\operator_payloads --base-profile operator_variant_aliases --draft-profile-name operator_mapping_profile_draft --output-profile D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json",
+        "run_operator_data_contract_check.py --sample-dir D:\\secure\\samples\\operator_payloads --mapping-profile operator_mapping_profile_draft --mapping-path D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json --require-redaction"
+      ],
+      "remediation": "Provide one sanitized JSON payload for every required OSS/NMS/CMDB/ticket dataset and validate field mapping."
+    },
+    {
+      "priority": 5,
+      "category": "sample_redaction",
+      "owner": "security reviewer or data desensitization owner",
+      "owner_hint": "security reviewer or data desensitization owner",
+      "state": "missing",
+      "deliverable": "security-reviewed sample directory with no raw secrets, URLs, IPs, subscriber IDs, or location-like values",
+      "evidence": "D:\\secure\\samples\\operator_payloads",
+      "required_files": [
+        "D:\\secure\\samples\\operator_payloads\\kpi_samples.json",
+        "D:\\secure\\samples\\operator_payloads\\alarm_events.json",
+        "D:\\secure\\samples\\operator_payloads\\topology.json",
+        "D:\\secure\\samples\\operator_payloads\\config_snapshots.json",
+        "D:\\secure\\samples\\operator_payloads\\tickets.json",
+        "D:\\secure\\samples\\operator_payloads\\fault_cases.json",
+        "D:\\secure\\samples\\operator_payloads\\business_impact.json",
+        "D:\\secure\\samples\\operator_payloads\\action_policy.json"
+      ],
+      "open_items": [
+        "sample_dir_missing"
+      ],
+      "validation": [
+        "run_operator_onboarding_bundle_check.py --bundle-dir <operator-bundle> --check-env"
+      ],
+      "remediation": "Remove raw secrets, URLs, IPs, subscriber identifiers, and raw location-like values from operator samples."
+    },
+    {
+      "priority": 6,
+      "category": "noc_receipts",
+      "owner": "NOC ticket/approval/verification system owner",
+      "owner_hint": "NOC ticket/approval/verification system owner",
+      "state": "missing",
+      "deliverable": "external NOC approval, execution, verification, and closeout receipt samples",
+      "evidence": "D:\\secure\\samples\\noc_receipts.json",
+      "required_files": [
+        "D:\\secure\\samples\\noc_receipts.json"
+      ],
+      "open_items": [
+        "receipt_sample_missing"
+      ],
+      "validation": [
+        "run_noc_receipt_contract_check.py --sample-path <noc-receipts> --require-redaction --require-closeout-ready"
+      ],
+      "remediation": "Provide external receipt samples for work-order execution, approval, verification, and closeout readiness."
+    },
+    {
+      "priority": 7,
+      "category": "noc_expert_feedback",
+      "owner": "NOC RCA lead or pilot expert reviewer",
+      "owner_hint": "NOC RCA lead or pilot expert reviewer",
+      "state": "missing",
+      "deliverable": "operator-approved NOC expert feedback covering RCA, Top3, action governance, closure decision, and false-dispatch risk",
+      "evidence": "D:\\secure\\samples\\noc_expert_feedback.json",
+      "required_files": [
+        "D:\\secure\\samples\\noc_expert_feedback.json"
+      ],
+      "open_items": [
+        "expert_feedback_missing",
+        "expert_feedback_not_production_evidence",
+        "expert_feedback_feedback_file_present"
+      ],
+      "validation": [
+        "run_noc_expert_feedback_audit.py --feedback-path <noc-expert-feedback> --require-production-feedback"
+      ],
+      "remediation": "Provide operator-approved NOC expert feedback that confirms RCA, Top3, action governance, closure, and false-dispatch risk."
+    },
+    {
+      "priority": 8,
+      "category": "pilot_authorization",
+      "owner": "NOC change manager or pilot approver",
+      "owner_hint": "NOC change manager or pilot approver",
+      "state": "missing",
+      "deliverable": "approved pilot_authorization.json with active window, scope, rollback owner, and emergency contact",
+      "evidence": "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json",
+      "required_files": [
+        "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json"
+      ],
+      "open_items": [
+        "pilot_authorization_file_missing",
+        "pilot_approval_id",
+        "pilot_window_start",
+        "pilot_window_end",
+        "pilot_approver"
+      ],
+      "validation": [
+        "run_pilot_authorization_check.py --authorization-path <pilot-authorization> --allow-external-submission"
+      ],
+      "remediation": "Provide an approved pilot authorization with active time window and explicit external-submission scope."
+    },
+    {
+      "priority": 9,
+      "category": "production_readiness_gate",
+      "owner": "joint operator and Co-Sight pilot owner",
+      "owner_hint": "joint operator and Co-Sight pilot owner",
+      "state": "missing",
+      "deliverable": "strict production readiness run with real profile, samples, receipts, and endpoint checks",
+      "evidence": null,
+      "required_files": [
+        "D:\\secure\\profiles\\operator_noc_profile.json",
+        "D:\\secure\\samples\\operator_payloads",
+        "D:\\secure\\samples\\noc_receipts.json",
+        "D:\\secure\\samples\\noc_expert_feedback.json",
+        "D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json"
+      ],
+      "open_items": [
+        "real_operator_profile",
+        "operator_sample_mapping",
+        "noc_receipt_contract_check",
+        "noc_expert_feedback_production"
+      ],
+      "validation": [
+        "run_production_readiness_gate.py --production-profile <operator-profile> --require-production-profile --check-env --require-endpoint-reachability --sample-dir <operator-samples> --require-sample-dir --receipt-sample-path <noc-receipts> --require-receipt-sample --expert-feedback-path <noc-expert-feedback> --require-expert-feedback"
+      ],
+      "remediation": "Resolve all strict production-readiness checks before claiming operator applicability."
+    }
+  ],
+  "validation_commands": [
+    {
+      "name": "operator_evidence_intake_audit",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_evidence_intake_audit.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --check-env"
+    },
+    {
+      "name": "operator_onboarding_bundle_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_onboarding_bundle_check.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --check-env"
+    },
+    {
+      "name": "noc_expert_feedback_audit",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_expert_feedback_audit.py --feedback-path D:\\secure\\samples\\noc_expert_feedback.json --require-production-feedback"
+    },
+    {
+      "name": "controlled_pilot_acceptance",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_controlled_pilot_acceptance.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --check-env --run-demo --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --allow-external-submission"
+    }
+  ],
+  "safety_boundary": {
+    "no_raw_sensitive_data": true,
+    "external_submission_blocked_until_production_gate": true,
+    "high_risk_actions_require_manual_or_dry_run": true
+  },
+  "owner_request_files": [
+    {
+      "owner_hint": "operator pilot owner and security reviewer",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\01_operator_pilot_owner_and_security_reviewer.md"
+    },
+    {
+      "owner_hint": "operator OSS/NMS integration owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\02_operator_oss_nms_integration_owner.md"
+    },
+    {
+      "owner_hint": "operator API gateway or integration owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\03_operator_api_gateway_or_integration_owner.md"
+    },
+    {
+      "owner_hint": "source-system data owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\04_source_system_data_owner.md"
+    },
+    {
+      "owner_hint": "security reviewer or data desensitization owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\05_security_reviewer_or_data_desensitization_owner.md"
+    },
+    {
+      "owner_hint": "NOC ticket/approval/verification system owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\06_noc_ticket_approval_verification_system_owner.md"
+    },
+    {
+      "owner_hint": "NOC RCA lead or pilot expert reviewer",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\07_noc_rca_lead_or_pilot_expert_reviewer.md"
+    },
+    {
+      "owner_hint": "NOC change manager or pilot approver",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\08_noc_change_manager_or_pilot_approver.md"
+    },
+    {
+      "owner_hint": "joint operator and Co-Sight pilot owner",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\09_joint_operator_and_co_sight_pilot_owner.md"
+    }
+  ]
+}

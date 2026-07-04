@@ -1,0 +1,36 @@
+{
+  "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+  "source_system": "mock_noc_ticket_bridge",
+  "captured_at": "2026-06-17 11:10:00",
+  "work_order_receipts": [
+    {
+      "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-01-TIMEOUT",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+      "external_ticket_id": "NOC-WO-20260617-0001",
+      "status": "observed",
+      "execution_status": "observed",
+      "owner_acknowledgement": true,
+      "owner_acknowledged_at": "2026-06-17 10:42:00"
+    },
+    {
+      "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-02-TIMEOUT",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+      "external_ticket_id": "NOC-WO-20260617-0002",
+      "status": "timeout",
+      "execution_status": "timed_out",
+      "owner_acknowledgement": false
+    }
+  ],
+  "approval_receipts": [
+    {
+      "receipt_id": "R-APR-CASE-5G-SPEED-DROP-001-02-TIMEOUT",
+      "approval_id": "APR-CASE-5G-SPEED-DROP-001-02",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+      "decision": "approved",
+      "approved_by": "NOC bridge duty lead",
+      "approved_at": "2026-06-17 10:45:00",
+      "approval_note": "允许人工执行，但外部执行系统未在 SLA 窗口内返回结果。"
+    }
+  ],
+  "verification_receipts": []
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-01",
+    "source_action_step": 1,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-QH-004-5G-03 无线优化 approval_required 处置交接",
+    "description": "核查 gNB-NJ-QH-004 最近的切换参数、邻区关系和变更单执行记录。",
+    "owner": "无线优化",
+    "target": "NJ-QH-004-5G-03",
+    "priority": "P2",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-QH-RAN",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-NEIGHBOR-MISSING-004",
+      "cell:NJ-QH-004-5G-03",
+      "root_cause:切换参数变更导致移动性指标劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-02",
+    "source_action_step": 2,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-QH-004-5G-03 无线优化 approval_required 处置交接",
+    "description": "核查并回滚最近的切换参数调整，重点复核 handover_margin、time-to-trigger、A3 offset 与邻区关系。",
+    "owner": "无线优化",
+    "target": "NJ-QH-004-5G-03",
+    "priority": "P2",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ],
+    "verification_kpis": [
+      "handover_success_rate_pct > 97.5",
+      "drop_rate_pct < 0.4",
+      "rrc_success_rate_pct > 98.5"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-QH-RAN",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-NEIGHBOR-MISSING-004",
+      "cell:NJ-QH-004-5G-03",
+      "root_cause:切换参数变更导致移动性指标劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-QH-004-5G-03 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-QH-004-5G-03",
+    "priority": "P2",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-QH-RAN"
+    ],
+    "audit_tags": [
+      "scenario:CASE-NEIGHBOR-MISSING-004",
+      "cell:NJ-QH-004-5G-03",
+      "root_cause:切换参数变更导致移动性指标劣化"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-NEIGHBOR-MISSING-004-04",
+    "source_action_step": 4,
+    "work_order_type": "approval_request",
+    "status": "pending_noc_bridge_approval",
+    "title": "NJ-QH-004-5G-03 监控值班 approval_required 处置交接",
+    "description": "若参数回滚后投诉仍增长，扩展排查邻区覆盖、干扰和终端分布。",
+    "owner": "监控值班",
+    "target": "NJ-QH-004-5G-03",
+    "priority": "P2",
+    "risk_level": "high",
+    "action_type": "approval_required",
+    "approval_required": true,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "定位最近一次切换参数或邻区变更单。",
+      "确认变更前参数快照可用。",
+      "准备回退后的移动性 KPI 观察阈值。"
+    ],
+    "verification_kpis": [
+      "投诉量不再增加",
+      "无线链路失败告警清除"
+    ],
+    "policy_reasons": [
+      "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.",
+      "根因类别 `mobility_parameter` 使用 owner `无线优化` 的策略。",
+      "命中维护/故障窗口：MW-20260617-QH-RAN",
+      "该动作不得由智能体自动执行，需要 owner 确认或 NOC bridge 审批。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-NEIGHBOR-MISSING-004",
+      "cell:NJ-QH-004-5G-03",
+      "root_cause:切换参数变更导致移动性指标劣化"
+    ]
+  }
+]

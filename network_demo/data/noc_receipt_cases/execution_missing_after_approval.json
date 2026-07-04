@@ -1,0 +1,28 @@
+{
+  "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+  "source_system": "mock_noc_ticket_bridge",
+  "captured_at": "2026-06-17 11:10:00",
+  "work_order_receipts": [
+    {
+      "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-01-MISSING",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+      "external_ticket_id": "NOC-WO-20260617-0001",
+      "status": "observed",
+      "execution_status": "observed",
+      "owner_acknowledgement": true,
+      "owner_acknowledged_at": "2026-06-17 10:42:00"
+    }
+  ],
+  "approval_receipts": [
+    {
+      "receipt_id": "R-APR-CASE-5G-SPEED-DROP-001-02-MISSING",
+      "approval_id": "APR-CASE-5G-SPEED-DROP-001-02",
+      "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+      "decision": "approved",
+      "approved_by": "NOC bridge duty lead",
+      "approved_at": "2026-06-17 10:45:00",
+      "approval_note": "审批已通过，但执行系统尚未返回对应工单执行回执。"
+    }
+  ],
+  "verification_receipts": []
+}

@@ -1,0 +1,75 @@
+{
+  "profile_name": "operator_noc_profile_example",
+  "description": "Sanitized near-production profile for OSS/NMS/CMDB data, NOC handoff, and receipt closeout integration.",
+  "profile_owner": "noc-integration-team",
+  "environment": "staging_or_sanitized_replay",
+  "data_sources": {
+    "mode": "real_api",
+    "source_system": "operator_oss_nms_cmdb",
+    "base_url": "https://oss-nms.operator.example.internal",
+    "endpoints": {
+      "kpi_samples": "/api/v1/performance/kpi/query",
+      "alarm_events": "/api/v1/alarms/search",
+      "topology": "/api/v1/topology/service-chain",
+      "config_snapshots": "/api/v1/config/snapshots",
+      "tickets": "/api/v1/tickets/search",
+      "fault_cases": "/api/v1/knowledge/fault-cases",
+      "business_impact": "/api/v1/business/impact",
+      "action_policy": "/api/v1/policy/actions"
+    },
+    "auth": {
+      "api_key_env": "NOC_DATA_API_KEY",
+      "api_key_header": "X-API-Key",
+      "headers": {
+        "X-NOC-Tenant": "operator-staging",
+        "X-Data-Domain": "radio-transport-core"
+      }
+    },
+    "timeout_seconds": 5,
+    "max_pages": 20,
+    "allow_synthetic_fallback": false,
+    "field_mapping_path": "network_demo/adapters/vendor_field_mappings.json",
+    "field_mapping_profile": "mock_vendor_envelope"
+  },
+  "handoff": {
+    "mode": "real_api",
+    "base_url": "https://ticket.operator.example.internal",
+    "endpoints": {
+      "work_orders": "/api/v1/work-orders",
+      "approval_requests": "/api/v1/approval-requests",
+      "manual_dispatches": "/api/v1/manual-dispatches",
+      "automation_dry_run": "/api/v1/automation/dry-run",
+      "customer_update": "/api/v1/customer-updates",
+      "verification_plan": "/api/v1/verification-plans",
+      "audit_packet": "/api/v1/audit-packets"
+    },
+    "auth": {
+      "api_key_env": "NOC_HANDOFF_API_KEY",
+      "api_key_header": "X-NOC-Handoff-Key",
+      "headers": {
+        "X-NOC-Tenant": "operator-staging"
+      }
+    },
+    "timeout_seconds": 5
+  },
+  "receipt": {
+    "mode": "real_api",
+    "base_url": "https://ticket.operator.example.internal",
+    "url": "/api/v1/incident-receipts/{incident_id}",
+    "auth": {
+      "api_key_env": "NOC_RECEIPT_API_KEY",
+      "api_key_header": "X-NOC-Receipt-Key",
+      "headers": {
+        "X-NOC-Tenant": "operator-staging"
+      }
+    },
+    "timeout_seconds": 5
+  },
+  "operational_controls": {
+    "no_inline_secrets": true,
+    "allow_synthetic_fallback": false,
+    "high_risk_action_policy": "manual_only_or_approval_required",
+    "audit_required": true,
+    "ticket_closure_requires_external_receipts": true
+  }
+}

@@ -1,0 +1,35 @@
+# 运营商 证据 请求: NOC 变更经理或试点审批人
+
+- packet_status：`ready_for_operator_evidence_request`
+- production_applicable：`False`
+- external_submission_allowed：`False`
+- top_priority: `8`
+- 类别：`['pilot_authorization']`
+
+## 请求的交付成果
+
+- 批准的 pilot_authorization.json 包含活动窗口、范围、回滚所有者和紧急联系人
+
+## 必需 文件 Or 证据
+
+- `D:\secure\operator_onboarding_bundle\pilot_authorization.json`
+
+## 未闭环事项
+
+-`pilot_authorization_file_missing`
+-`pilot_approval_id`
+-`pilot_window_start`
+-`pilot_window_end`
+- `pilot_approver`
+
+## 校验 Commands
+
+```powershell
+run_pilot_authorization_check.py --authorization-path <pilot-authorization> --allow-external-submission
+```
+
+## 安全 边界
+
+- 请勿包含原始凭据、令牌、订户标识符、员工联系人、公共 URL、IP 地址、确切坐标或客户标识符。
+- 外部提交保持blocked，直到严格的生产准备、受控焦点验收和试点授权全部通过。
+- 除非单独批准，否则高风险操作必须保持仅手动或仅自动试运行。

@@ -1,0 +1,99 @@
+{
+  "status": "ok",
+  "rehearsal_only": true,
+  "production_applicable": false,
+  "output_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "sample_count": 8,
+  "required_sample_files": [
+    "kpi_samples.json",
+    "alarm_events.json",
+    "topology.json",
+    "config_snapshots.json",
+    "tickets.json",
+    "fault_cases.json",
+    "business_impact.json",
+    "action_policy.json"
+  ],
+  "files_written": [
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\operator_onboarding_manifest.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\operator_noc_profile.env.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\receipts\\noc_receipts.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\pilot_authorization.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\README.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\kpi_samples.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\alarm_events.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\topology.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\config_snapshots.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\tickets.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\fault_cases.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\business_impact.json",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples\\action_policy.json"
+  ],
+  "files_skipped": [],
+  "rehearsal_checks": {
+    "pilot_authorization": {
+      "status": "ok",
+      "ready": true,
+      "reason": "operator_approved_pilot_window"
+    },
+    "operator_data_contract": {
+      "status": "ok",
+      "ready": true,
+      "summary": {
+        "dataset_count": 8,
+        "passed": 8,
+        "failed": 0,
+        "top_level_errors": 0,
+        "warnings": 0
+      }
+    },
+    "noc_receipt_contract": {
+      "status": "ok",
+      "ready": true,
+      "summary": {
+        "incident_count": 1,
+        "failed_incidents": 0,
+        "closeout_ready_incidents": 1,
+        "closeout_blocked_incidents": 0,
+        "top_level_errors": 0
+      }
+    },
+    "bundle_structure": {
+      "status": "failed",
+      "ready": true,
+      "production_applicable": false,
+      "blocking_items": [
+        "profile_not_production_ready",
+        "production_readiness_gate_not_applicable"
+      ]
+    }
+  },
+  "bundle_check": {
+    "status": "failed",
+    "production_applicable": false,
+    "blocking_items": [
+      "profile_not_production_ready",
+      "production_readiness_gate_not_applicable"
+    ]
+  },
+  "blocking_notes": [
+    "This bundle is generated from sanitized demo fixtures and example profile material.",
+    "Production readiness still requires real operator endpoints, operator-owned sample payloads, and external receipts.",
+    "The rehearsal pilot authorization proves governance wiring only; it is not real operator authorization."
+  ],
+  "validation_commands": [
+    {
+      "name": "pilot_authorization_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_pilot_authorization_check.py --authorization-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\pilot_authorization.json --allow-external-submission"
+    },
+    {
+      "name": "operator_data_contract_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_data_contract_check.py --sample-dir D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\samples --mapping-profile mock_vendor_envelope --require-redaction"
+    },
+    {
+      "name": "noc_receipt_contract_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_receipt_contract_check.py --sample-path D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_pilot_rehearsal_bundle\\receipts\\noc_receipts.json --require-redaction --require-closeout-ready"
+    }
+  ]
+}

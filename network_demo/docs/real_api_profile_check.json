@@ -1,0 +1,689 @@
+{
+  "status": "ok",
+  "production_sample_ready": false,
+  "profile": "mock_vendor_envelope",
+  "mapping_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\vendor_field_mappings.json",
+  "sample_mode": "generated_mock_vendor",
+  "sample_dir": null,
+  "sample_coverage": {
+    "sample_dir": null,
+    "external_samples_required": false,
+    "expected_files": [
+      "kpi_samples.json",
+      "alarm_events.json",
+      "topology.json",
+      "config_snapshots.json",
+      "tickets.json",
+      "fault_cases.json",
+      "business_impact.json",
+      "action_policy.json"
+    ],
+    "found_files": [],
+    "missing_files": []
+  },
+  "dataset_count": 8,
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "warnings": 0,
+    "precheck_errors": 0
+  },
+  "quality_summary": {
+    "page_conflicts": 0,
+    "duplicate_records": 0,
+    "out_of_order_timestamps": 0,
+    "invalid_timestamps": 0,
+    "non_object_records": 0,
+    "mapping_profile_unmatched": []
+  },
+  "datasets": [
+    {
+      "dataset": "kpi_samples",
+      "filename": "kpi_samples.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "records": 37,
+        "baselines": 10
+      },
+      "actual_collection_counts": {
+        "records": 37,
+        "baselines": 10
+      },
+      "collection_checks": {
+        "records": {
+          "present": true,
+          "count": 37,
+          "required_keys": [
+            "timestamp",
+            "cell_id",
+            "dl_throughput_mbps",
+            "backhaul_latency_ms",
+            "packet_loss_pct"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 37,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "timestamp",
+              "group_fields": [
+                "cell_id"
+              ],
+              "checked_records": 37,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        },
+        "baselines": {
+          "present": true,
+          "count": 10,
+          "required_keys": [
+            "cell_id",
+            "dl_throughput_mbps",
+            "backhaul_latency_ms"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 10,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "alarm_events",
+      "filename": "alarm_events.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "records": 25,
+        "correlation_rules": 6
+      },
+      "actual_collection_counts": {
+        "records": 25,
+        "correlation_rules": 6
+      },
+      "collection_checks": {
+        "records": {
+          "present": true,
+          "count": 25,
+          "required_keys": [
+            "alarm_id",
+            "timestamp",
+            "severity",
+            "ne_id",
+            "site_id",
+            "alarm_name",
+            "status"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 25,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "timestamp",
+              "group_fields": [
+                "ne_id"
+              ],
+              "checked_records": 25,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        },
+        "correlation_rules": {
+          "present": true,
+          "count": 6,
+          "required_keys": [
+            "rule_id",
+            "primary_alarm_names",
+            "secondary_alarm_names"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 6,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "topology",
+      "filename": "topology.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "nodes": 47,
+        "links": 49,
+        "service_chains": 11
+      },
+      "actual_collection_counts": {
+        "nodes": 47,
+        "links": 49,
+        "service_chains": 11
+      },
+      "collection_checks": {
+        "nodes": {
+          "present": true,
+          "count": 47,
+          "required_keys": [
+            "id",
+            "type",
+            "name"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 47,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        },
+        "links": {
+          "present": true,
+          "count": 49,
+          "required_keys": [
+            "source",
+            "target",
+            "type",
+            "status"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 49,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        },
+        "service_chains": {
+          "present": true,
+          "count": 11,
+          "required_keys": [
+            "cell_id",
+            "service",
+            "path"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 11,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "config_snapshots",
+      "filename": "config_snapshots.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "snapshots": 19,
+        "change_records": 7
+      },
+      "actual_collection_counts": {
+        "snapshots": 19,
+        "change_records": 7
+      },
+      "collection_checks": {
+        "snapshots": {
+          "present": true,
+          "count": 19,
+          "required_keys": [
+            "snapshot_id",
+            "timestamp",
+            "ne_id",
+            "cell_id",
+            "parameters"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 19,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "timestamp",
+              "group_fields": [
+                "ne_id"
+              ],
+              "checked_records": 19,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        },
+        "change_records": {
+          "present": true,
+          "count": 7,
+          "required_keys": [
+            "change_id",
+            "timestamp",
+            "domain",
+            "ne_id",
+            "status"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 7,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "timestamp",
+              "group_fields": [
+                "ne_id"
+              ],
+              "checked_records": 7,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "tickets",
+      "filename": "tickets.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "records": 18
+      },
+      "actual_collection_counts": {
+        "records": 18
+      },
+      "collection_checks": {
+        "records": {
+          "present": true,
+          "count": 18,
+          "required_keys": [
+            "ticket_id",
+            "created_at",
+            "type",
+            "related_cell_id",
+            "status"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 18,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "created_at",
+              "group_fields": [
+                "related_cell_id"
+              ],
+              "checked_records": 18,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "fault_cases",
+      "filename": "fault_cases.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "records": 10
+      },
+      "actual_collection_counts": {
+        "records": 10
+      },
+      "collection_checks": {
+        "records": {
+          "present": true,
+          "count": 10,
+          "required_keys": [
+            "case_id",
+            "root_cause_category",
+            "symptoms",
+            "resolution"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 10,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        }
+      },
+      "object_checks": {},
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "business_impact",
+      "filename": "business_impact.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "cell_profiles": 10,
+        "priority_policy": 3
+      },
+      "actual_collection_counts": {
+        "cell_profiles": 10,
+        "priority_policy": 3
+      },
+      "collection_checks": {
+        "cell_profiles": {
+          "present": true,
+          "count": 10,
+          "required_keys": [
+            "cell_id",
+            "baseline_active_users",
+            "vip_user_ratio",
+            "sla_profile"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 10,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        },
+        "priority_policy": {
+          "present": true,
+          "count": 3,
+          "required_keys": [
+            "priority",
+            "min_affected_users",
+            "min_sla_risk"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 3,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        }
+      },
+      "object_checks": {
+        "root_cause_profiles": {
+          "present": true,
+          "required_keys": [
+            "transport_congestion",
+            "radio_interference",
+            "mobility_parameter"
+          ],
+          "missing_keys": []
+        }
+      },
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "dataset": "action_policy",
+      "filename": "action_policy.json",
+      "source": "generated_mock_vendor",
+      "status": "ok",
+      "normalization": {
+        "profile": "mock_vendor_envelope",
+        "source_payload": "vendor_envelope"
+      },
+      "mapping_profile_unmatched": false,
+      "page_conflicts": [],
+      "quality_summary": {
+        "page_conflict_count": 0,
+        "duplicate_record_count": 0,
+        "duplicate_collections": [],
+        "out_of_order_timestamp_count": 0,
+        "out_of_order_collections": [],
+        "invalid_timestamp_count": 0,
+        "invalid_timestamp_collections": [],
+        "non_object_record_count": 0
+      },
+      "expected_collection_counts": {
+        "action_type_definitions": 4,
+        "maintenance_windows": 8,
+        "audit_requirements": 8
+      },
+      "actual_collection_counts": {
+        "action_type_definitions": 4,
+        "maintenance_windows": 8,
+        "audit_requirements": 8
+      },
+      "collection_checks": {
+        "action_type_definitions": {
+          "present": true,
+          "count": 4,
+          "required_keys": [
+            "action_type",
+            "automation_allowed",
+            "approval_required"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 4,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": false
+            }
+          }
+        },
+        "maintenance_windows": {
+          "present": true,
+          "count": 8,
+          "required_keys": [
+            "window_id",
+            "start_time",
+            "end_time",
+            "allowed_action_types"
+          ],
+          "missing_keys": [],
+          "quality": {
+            "record_count": 8,
+            "non_object_records": 0,
+            "duplicate_key": null,
+            "duplicate_records": [],
+            "timestamp_order": {
+              "checked": true,
+              "timestamp_field": "start_time",
+              "group_fields": [],
+              "checked_records": 8,
+              "invalid_timestamps": 0,
+              "out_of_order_count": 0,
+              "examples": []
+            }
+          }
+        }
+      },
+      "object_checks": {
+        "root_cause_policies": {
+          "present": true,
+          "required_keys": [
+            "transport_congestion",
+            "radio_interference",
+            "mobility_parameter"
+          ],
+          "missing_keys": []
+        }
+      },
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "precheck_errors": []
+}

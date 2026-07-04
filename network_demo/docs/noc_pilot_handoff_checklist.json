@@ -1,0 +1,302 @@
+{
+  "status": "ready_for_operator_handoff",
+  "production_applicable": false,
+  "rehearsal_ready": true,
+  "next_best_action": "Populate the private bundle with real reachable endpoints and sanitized operator samples.",
+  "source_gate": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\production_readiness_gate.json",
+  "source_template": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template.json",
+  "gate_summary": {
+    "total_checks": 46,
+    "passed": 42,
+    "failed_errors": 0,
+    "failed_warnings": 4
+  },
+  "open_items": [
+    {
+      "name": "real_operator_profile",
+      "severity": "warning",
+      "evidence": "not provided",
+      "message": "Pass --production-profile to verify a real operator integration profile."
+    },
+    {
+      "name": "operator_sample_mapping",
+      "severity": "warning",
+      "evidence": "not provided",
+      "message": "Pass --sample-dir with sanitized OSS/NMS/CMDB/ticket payload samples to prove the real_api field mapping can ingest operator data."
+    },
+    {
+      "name": "noc_receipt_contract_check",
+      "severity": "warning",
+      "evidence": "not provided",
+      "message": "Pass --receipt-sample-path with sanitized external NOC receipts to prove ticket closeout is driven by operator approval, execution, and verification evidence."
+    },
+    {
+      "name": "noc_expert_feedback_production",
+      "severity": "warning",
+      "evidence": "not provided",
+      "message": "Pass --expert-feedback-path with operator-approved NOC expert feedback and --require-expert-feedback to prove RCA, Top3 ranking, action governance, closeout decision, and false-dispatch risk were reviewed against real or pilot incidents."
+    }
+  ],
+  "operator_required_inputs": [
+    {
+      "name": "production_integration_profile",
+      "required": true,
+      "description": "Private operator profile with no placeholder or local URLs, no inline secrets, allow_synthetic_fallback=false, and env references for sensitive values."
+    },
+    {
+      "name": "reachable_health_endpoints",
+      "required": true,
+      "description": "Non-mutating health checks for data, handoff, and receipt systems."
+    },
+    {
+      "name": "sanitized_sample_payloads",
+      "required": true,
+      "description": "One redacted JSON sample for each required dataset in samples/, plus a reviewed operator_mapping_profile.draft.json generated from those samples."
+    },
+    {
+      "name": "operator_onboarding_manifest",
+      "required": true,
+      "description": "Data owner, security reviewer, redaction declaration, retention, and health-check policy."
+    },
+    {
+      "name": "external_receipt_contract",
+      "required": true,
+      "description": "Ticket, approval, execution, and verification receipt sample that passes the NOC receipt contract and closeout-ready gate."
+    },
+    {
+      "name": "operator_approved_noc_expert_feedback",
+      "required": true,
+      "description": "NOC expert review confirming RCA, Top3 ranking, action governance, closure decision, and false-dispatch risk for pilot incidents."
+    },
+    {
+      "name": "pilot_authorization",
+      "required": true,
+      "description": "Operator-approved pilot authorization record with approval id, approver, active ISO-8601 pilot window, and external-submission scope."
+    }
+  ],
+  "required_sample_files": [
+    "kpi_samples.json",
+    "alarm_events.json",
+    "topology.json",
+    "config_snapshots.json",
+    "tickets.json",
+    "fault_cases.json",
+    "business_impact.json",
+    "action_policy.json"
+  ],
+  "dataset_requirements": [
+    {
+      "file": "kpi_samples.json",
+      "required": true,
+      "source_hint": "OSS/NMS performance KPI platform",
+      "redaction_required": true
+    },
+    {
+      "file": "alarm_events.json",
+      "required": true,
+      "source_hint": "alarm or event management platform",
+      "redaction_required": true
+    },
+    {
+      "file": "topology.json",
+      "required": true,
+      "source_hint": "CMDB, topology inventory, or network inventory",
+      "redaction_required": true
+    },
+    {
+      "file": "config_snapshots.json",
+      "required": true,
+      "source_hint": "configuration, change, or parameter management platform",
+      "redaction_required": true
+    },
+    {
+      "file": "tickets.json",
+      "required": true,
+      "source_hint": "ticket, complaint, or customer-care platform",
+      "redaction_required": true
+    },
+    {
+      "file": "fault_cases.json",
+      "required": true,
+      "source_hint": "fault knowledge base or historical incident repository",
+      "redaction_required": true
+    },
+    {
+      "file": "business_impact.json",
+      "required": true,
+      "source_hint": "CRM, SLA, VIP customer, or business-impact platform",
+      "redaction_required": true
+    },
+    {
+      "file": "action_policy.json",
+      "required": true,
+      "source_hint": "change policy, risk policy, or automation governance source",
+      "redaction_required": true
+    }
+  ],
+  "template_artifacts": {
+    "status": "ok",
+    "output_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template",
+    "files_present": {
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_onboarding_manifest.json": true,
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json": true,
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\pilot_authorization.json": true,
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\README.md": true,
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples\\README.md": true,
+      "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\README.md": true
+    },
+    "required_sample_files": [
+      "kpi_samples.json",
+      "alarm_events.json",
+      "topology.json",
+      "config_snapshots.json",
+      "tickets.json",
+      "fault_cases.json",
+      "business_impact.json",
+      "action_policy.json"
+    ],
+    "required_receipt_sample_files": [
+      "noc_receipts.json"
+    ],
+    "required_pilot_authorization_files": [
+      "pilot_authorization.json"
+    ]
+  },
+  "operator_evidence_audit_artifact": {
+    "json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_intake_audit.json",
+    "markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_intake_audit.md",
+    "json_exists": true,
+    "markdown_exists": true
+  },
+  "data_contract_artifact": {
+    "json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_data_contract.json",
+    "markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_data_contract.md",
+    "check_json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_data_contract_check.json",
+    "check_markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_data_contract_check.md",
+    "json_exists": true,
+    "markdown_exists": true,
+    "check_json_exists": true,
+    "check_markdown_exists": true
+  },
+  "receipt_contract_artifact": {
+    "json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_contract.json",
+    "markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_contract.md",
+    "check_json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_contract_check.json",
+    "check_markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_receipt_contract_check.md",
+    "json_exists": true,
+    "markdown_exists": true,
+    "check_json_exists": true,
+    "check_markdown_exists": true
+  },
+  "receipt_gate_edge_smoke_artifact": {
+    "json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\production_readiness_receipt_edge_case_smoke.json",
+    "markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\production_readiness_receipt_edge_case_smoke.md",
+    "json_exists": true,
+    "markdown_exists": true
+  },
+  "expert_feedback_audit_artifact": {
+    "json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_expert_feedback_audit.json",
+    "markdown": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_expert_feedback_audit.md",
+    "json_exists": true,
+    "markdown_exists": true
+  },
+  "validation_commands": [
+    {
+      "name": "create_bundle_template",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\create_operator_onboarding_bundle_template.py --output-dir D:\\secure\\operator_onboarding_bundle"
+    },
+    {
+      "name": "create_noc_pilot_rehearsal_bundle",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\create_noc_pilot_rehearsal_bundle.py --output-dir D:\\secure\\operator_onboarding_bundle --force"
+    },
+    {
+      "name": "validate_bundle",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_onboarding_bundle_check.py --bundle-dir D:\\secure\\operator_onboarding_bundle --check-env"
+    },
+    {
+      "name": "operator_evidence_intake_audit",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_evidence_intake_audit.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --check-env"
+    },
+    {
+      "name": "operator_evidence_intake_audit_strict",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_evidence_intake_audit.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --check-env --fail-on-gaps"
+    },
+    {
+      "name": "noc_expert_feedback_audit",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_expert_feedback_audit.py --feedback-path D:\\secure\\samples\\noc_expert_feedback.json --require-production-feedback"
+    },
+    {
+      "name": "operator_data_contract",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\create_operator_data_contract.py"
+    },
+    {
+      "name": "operator_mapping_profile_template",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\create_operator_mapping_profile_template.py --sample-dir D:\\secure\\samples\\operator_payloads --base-profile operator_variant_aliases --draft-profile-name operator_mapping_profile_draft --output-profile D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json"
+    },
+    {
+      "name": "operator_data_contract_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_data_contract_check.py --sample-dir D:\\secure\\samples\\operator_payloads --mapping-profile operator_mapping_profile_draft --mapping-path D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json --require-redaction"
+    },
+    {
+      "name": "noc_receipt_contract",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\create_noc_receipt_contract.py"
+    },
+    {
+      "name": "noc_receipt_contract_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_receipt_contract_check.py --sample-path D:\\secure\\samples\\noc_receipts.json --require-redaction --require-closeout-ready"
+    },
+    {
+      "name": "production_readiness_receipt_edge_case_smoke",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_production_readiness_receipt_edge_case_smoke.py"
+    },
+    {
+      "name": "production_readiness_gate",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_production_readiness_gate.py --production-profile D:\\secure\\profiles\\operator_noc_profile.json --require-production-profile --check-env --require-endpoint-reachability --sample-dir D:\\secure\\samples\\operator_payloads --require-sample-dir --sample-profile operator_mapping_profile_draft --sample-mapping-path D:\\secure\\operator_onboarding_bundle\\operator_mapping_profile.draft.json --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --require-receipt-sample --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --require-expert-feedback"
+    },
+    {
+      "name": "pilot_authorization_check",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_pilot_authorization_check.py --authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --allow-external-submission"
+    },
+    {
+      "name": "noc_pilot_evidence_pack",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_noc_pilot_evidence_pack.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --check-env --run-demo --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --allow-external-submission"
+    },
+    {
+      "name": "controlled_pilot_acceptance",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_controlled_pilot_acceptance.py --bundle-dir D:\\secure\\operator_onboarding_bundle --profile D:\\secure\\profiles\\operator_noc_profile.json --sample-dir D:\\secure\\samples\\operator_payloads --receipt-sample-path D:\\secure\\samples\\noc_receipts.json --check-env --run-demo --expert-feedback-path D:\\secure\\samples\\noc_expert_feedback.json --pilot-authorization-path D:\\secure\\operator_onboarding_bundle\\pilot_authorization.json --allow-external-submission"
+    },
+    {
+      "name": "production_like_demo",
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\run_competition_demo.py --data-mode real_api --handoff-mode real_api --receipt-mode real_api --integration-profile D:\\secure\\profiles\\operator_noc_profile.json"
+    }
+  ],
+  "acceptance_criteria": [
+    "production_readiness_gate.status=ok",
+    "production_readiness_gate.production_applicability_blockers_cleared=true",
+    "operator_evidence_intake_audit.ready=true",
+    "operator_evidence_intake_audit_strict exits 0 before pilot execution",
+    "operator_evidence_intake_audit lists missing/invalid profile, samples, receipts, expert feedback, and authorization before pilot",
+    "noc_expert_feedback_audit.production_feedback_evidence=true",
+    "real_operator_profile.ok=true",
+    "endpoint_reachability.ok=true",
+    "operator_mapping_profile_template.status in {ready_for_contract_check, needs_mapping_review}",
+    "operator_sample_mapping.ok=true",
+    "operator_sample_redaction.ok=true",
+    "noc_receipt_contract_check.status=ok",
+    "noc_receipt_contract_check.closeout_ready=true",
+    "production_readiness_receipt_edge_case_smoke.status=ok",
+    "bad receipt, redaction leak, and grey-state receipt samples block production readiness",
+    "source_fallback_used=false in production-like demo",
+    "pilot_authorization_check.status=ok",
+    "production-like demo requires --allow-external-submission plus pilot_authorization.json or equivalent pilot approval metadata",
+    "controlled_pilot_acceptance.status=controlled_pilot_ready before claiming an operator-facing pilot",
+    "controlled_pilot_acceptance blocks rehearsal-only bundles and authorization-only inputs",
+    "ready_for_ticket_closure only after external receipts and verification evidence"
+  ],
+  "competition_alignment": {
+    "innovation_30": "Turns NOC multi-hop diagnosis into an auditable Co-Sight DAG with closed-loop governance.",
+    "technical_depth_10": "Exercises MCP tools, field mapping, readiness gates, receipts, and structured traces.",
+    "completeness_practicality_20": "Provides a runnable pilot bundle path rather than a synthetic-only demo.",
+    "business_social_value_40": "Shows what an operator must provide to quantify SLA risk, users affected, and MTTR savings."
+  }
+}

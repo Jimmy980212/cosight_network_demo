@@ -1,0 +1,1459 @@
+{
+  "schema_version": "dataset_realism_audit.v1",
+  "status": "ok",
+  "production_applicable": false,
+  "evidence_boundary": "synthetic_test_data_modeled_on_operator_noc_fields_and_workflows",
+  "scenario_count": 10,
+  "network_domains": [
+    "alarm_suppression",
+    "core_upf",
+    "false_alarm_low_impact",
+    "mobility_config",
+    "ran_radio",
+    "transport"
+  ],
+  "fault_types": [
+    "alarm_suppression_outage",
+    "false_alarm_low_impact",
+    "mobility_parameter_change",
+    "radio_quality_interference",
+    "transport_congestion"
+  ],
+  "boundary_conditions": [
+    "high_business_impact_sla_edge",
+    "low_business_impact_false_positive",
+    "missing_evidence",
+    "missing_evidence_benchmark_pass",
+    "noisy_evidence",
+    "noisy_evidence_benchmark_pass",
+    "wrong_alarm",
+    "wrong_or_suppressed_alarm"
+  ],
+  "average_field_coverage_rate": 1.0,
+  "production_blockers": [
+    "real_operator_profile",
+    "operator_sample_mapping",
+    "noc_receipt_contract_check",
+    "noc_expert_feedback_production"
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "name": "5G downlink throughput degradation",
+      "network_domain": "transport",
+      "fault_type": "transport_congestion",
+      "affected_object": "NJ-GL-001-5G-01",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 7,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 4,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence",
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-RADIO-INTERFERENCE-002",
+      "name": "Radio interference and quality degradation",
+      "network_domain": "ran_radio",
+      "fault_type": "radio_quality_interference",
+      "affected_object": "NJ-GL-002-5G-01",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 4,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 0,
+          "schema_fallback_used": true
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-MOBILITY-PARAM-003",
+      "name": "Mobility KPI degradation after parameter change",
+      "network_domain": "mobility_config",
+      "fault_type": "mobility_parameter_change",
+      "affected_object": "NJ-XW-003-5G-02",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 4,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-NEIGHBOR-MISSING-004",
+      "name": "Neighbor relation change caused border mobility degradation",
+      "network_domain": "mobility_config",
+      "fault_type": "mobility_parameter_change",
+      "affected_object": "NJ-QH-004-5G-03",
+      "expected_root_cause": "切换参数变更导致移动性指标劣化",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-RADIO-CAPACITY-005",
+      "name": "Event-hour radio quality and capacity degradation",
+      "network_domain": "ran_radio",
+      "fault_type": "radio_quality_interference",
+      "affected_object": "NJ-JN-005-5G-01",
+      "expected_root_cause": "无线干扰或无线质量劣化",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 0,
+          "schema_fallback_used": true
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-TRANSPORT-MULTICELL-006",
+      "name": "Multi-cell transport aggregation congestion",
+      "network_domain": "transport",
+      "fault_type": "transport_congestion",
+      "affected_object": "NJ-GL-006-5G-02",
+      "expected_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-UPF-LATENCY-007",
+      "name": "Core UPF user-plane latency and N6 congestion",
+      "network_domain": "core_upf",
+      "fault_type": "transport_congestion",
+      "affected_object": "NJ-JY-007-5G-01",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 4,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-ALARM-SUPPRESSED-008",
+      "name": "Cell outage hidden by alarm suppression profile",
+      "network_domain": "alarm_suppression",
+      "fault_type": "alarm_suppression_outage",
+      "affected_object": "NJ-PK-008-5G-01",
+      "expected_root_cause": "告警抑制导致小区退服漏告警",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "missing_evidence",
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass",
+        "wrong_or_suppressed_alarm"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-FALSE-ALARM-009",
+      "name": "Minor RAN alarm with no user-visible impact",
+      "network_domain": "false_alarm_low_impact",
+      "fault_type": "false_alarm_low_impact",
+      "affected_object": "NJ-YH-009-5G-01",
+      "expected_root_cause": "误告警或低业务影响，建议观察不升级",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 0,
+          "schema_fallback_used": true
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 0,
+          "schema_fallback_used": true
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "low_business_impact_false_positive",
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass",
+        "wrong_alarm"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    },
+    {
+      "scenario_id": "CASE-ENTERPRISE-SLA-010",
+      "name": "Enterprise SLA latency jitter on platinum slice",
+      "network_domain": "core_upf",
+      "fault_type": "transport_congestion",
+      "affected_object": "NJ-JY-010-5G-01",
+      "expected_root_cause": "核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞",
+      "field_coverage": {
+        "scenario": {
+          "present": [
+            "affected_object",
+            "city",
+            "diagnosis_pattern",
+            "district",
+            "end_time",
+            "expected_root_cause",
+            "expected_root_cause_keywords",
+            "incident_time",
+            "name",
+            "ne_id",
+            "scenario_id",
+            "service",
+            "site_id",
+            "start_time"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        },
+        "kpi": {
+          "present": [
+            "backhaul_latency_ms",
+            "cell_id",
+            "city",
+            "district",
+            "dl_throughput_mbps",
+            "packet_loss_pct",
+            "prb_utilization_pct",
+            "site_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "alarm": {
+          "present": [
+            "alarm_id",
+            "alarm_name",
+            "domain",
+            "ne_id",
+            "probable_cause",
+            "severity",
+            "site_id",
+            "status",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 3,
+          "schema_fallback_used": false
+        },
+        "topology": {
+          "present": [
+            "cell_id",
+            "path",
+            "service",
+            "service_vlan"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "ticket": {
+          "present": [
+            "city",
+            "created_at",
+            "description",
+            "district",
+            "service",
+            "status",
+            "ticket_id",
+            "type"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_snapshot": {
+          "present": [
+            "cell_id",
+            "ne_id",
+            "parameters",
+            "snapshot_id",
+            "timestamp"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 2,
+          "schema_fallback_used": false
+        },
+        "config_change": {
+          "present": [
+            "change_id",
+            "description",
+            "domain",
+            "expected_impact",
+            "ne_id",
+            "risk_level",
+            "status",
+            "timestamp",
+            "title"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0,
+          "matching_record_count": 1,
+          "schema_fallback_used": false
+        },
+        "receipt": {
+          "present": [
+            "applied_count",
+            "receipt_mode",
+            "scenario_id",
+            "status",
+            "verification_pass_count"
+          ],
+          "missing": [],
+          "coverage_rate": 1.0
+        }
+      },
+      "average_field_coverage_rate": 1.0,
+      "boundary_conditions": [
+        "high_business_impact_sla_edge",
+        "missing_evidence_benchmark_pass",
+        "noisy_evidence_benchmark_pass"
+      ],
+      "tcegr_top1_pass": true,
+      "tcegr_top3_pass": true,
+      "receipt_reconciliation_ready": true
+    }
+  ]
+}

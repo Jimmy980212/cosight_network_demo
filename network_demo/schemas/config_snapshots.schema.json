@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight-copilot.local/schemas/config_snapshots.schema.json",
+  "title": "NetSight-CoPilot configuration snapshots",
+  "type": "object",
+  "required": ["metadata", "snapshots", "change_records"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataset", "version"],
+      "additionalProperties": true
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["snapshot_id", "timestamp", "ne_id", "parameters"],
+        "properties": {
+          "snapshot_id": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "ne_id": { "type": "string" },
+          "cell_id": { "type": ["string", "null"] },
+          "parameters": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "source_system": { "type": "string" },
+          "source_mode": { "type": "string" },
+          "source_dataset": { "type": "string" },
+          "source_record_id": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["change_id", "timestamp", "ne_id", "domain", "status"],
+        "properties": {
+          "change_id": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "ne_id": { "type": "string" },
+          "domain": { "type": "string" },
+          "risk_level": { "type": "string" },
+          "status": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "_adapter_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

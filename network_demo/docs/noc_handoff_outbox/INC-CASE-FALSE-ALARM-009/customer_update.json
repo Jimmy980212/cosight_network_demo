@@ -1,0 +1,12 @@
+{
+  "status": "ready",
+  "audience": "customer_care",
+  "priority": "P3",
+  "customer_statement": "南京雨花台区NJ-YH-009-5G-01 周边在 2026-06-17 20:15:00 出现业务质量波动，当前已按 P3 事件由 NOC 协同相关专业处理。初步方向为 false_alarm_low_impact，正在执行证据复核、处置和恢复验证。",
+  "internal_bridge_note": "根因：误告警或低业务影响，建议观察不升级；优先级：P3；影响用户估算：12。",
+  "do_not_disclose": [
+    "内部网元编号",
+    "变更单细节",
+    "未审批处置动作"
+  ]
+}

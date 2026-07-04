@@ -1,0 +1,51 @@
+{
+  "audit_packet_id": "AUD-CASE-ENTERPRISE-SLA-010",
+  "status": "ready",
+  "incident_id": "INC-CASE-ENTERPRISE-SLA-010",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "核心网用户面时延或 UPF CPU 指标在同一窗口显著升高",
+    "PDU 会话成功率低于基线，指向用户面或会话处理压力",
+    "同窗口命中 Core/UPF/N6/GTP-U 相关告警",
+    "拓扑服务链存在 N6/GTP-U 或 UPF 用户面 degraded/congested 链路",
+    "配置/变更记录显示 UPF、N6 或 GTP-U 策略调整与故障窗口相关",
+    "受影响业务链经过 UPF-NJ-MEC-03，具备跨小区用户面影响风险",
+    "工单或投诉时间窗与核心网用户面异常一致",
+    "传输回传时延和丢包未显著劣化，核心网用户面证据更集中",
+    "历史案例 HIST-20260612-027 与当前症状相似，根因为 N6 QoS policy and GTP-U queue pressure increased UPF user-plane latency.，相似度 1.0",
+    "历史案例 HIST-20260614-031 与当前症状相似，根因为 Strict UPF N6 QoS policy caused platinum enterprise-slice user-plane latency and jitter.，相似度 0.9",
+    "知识库存在 core_upf_latency 的标准处置剧本和回退方案",
+    "知识库存在 core_upf_latency 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

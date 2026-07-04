@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight-copilot.local/schemas/tickets.schema.json",
+  "title": "NetSight-CoPilot tickets",
+  "type": "object",
+  "required": ["metadata", "records"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataset", "version"],
+      "additionalProperties": true
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ticket_id", "created_at", "type", "city", "district", "service", "description", "status"],
+        "properties": {
+          "ticket_id": { "type": "string" },
+          "created_at": { "type": "string" },
+          "type": { "type": "string" },
+          "city": { "type": "string" },
+          "district": { "type": "string" },
+          "service": { "type": "string" },
+          "description": { "type": "string" },
+          "related_cell_id": { "type": ["string", "null"] },
+          "related_ne_id": { "type": ["string", "null"] },
+          "status": { "type": "string" },
+          "source_system": { "type": "string" },
+          "source_mode": { "type": "string" },
+          "source_dataset": { "type": "string" },
+          "source_record_id": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "_adapter_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,47 @@
+{
+  "audit_packet_id": "AUD-CASE-ALARM-SUPPRESSED-008",
+  "status": "ready",
+  "incident_id": "INC-CASE-ALARM-SUPPRESSED-008",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "下行吞吐、RRC 接入或掉线指标出现硬劣化，符合小区退服/准退服症状",
+    "配置或告警事件显示告警抑制/维护抑制策略在故障窗口内生效",
+    "仅看到低等级或抑制事件，缺少与硬劣化匹配的 major/critical 服务告警",
+    "拓扑服务链显示 RAN 小区状态异常或退服链路",
+    "故障窗口内存在告警抑制或心跳告警关闭相关变更",
+    "客户投诉证明该事件已有用户感知影响，不能按低影响告警处理",
+    "历史案例 HIST-20260616-022 与当前症状相似，根因为 Maintenance alarm suppression masked a service-impacting cell outage and delayed NOC escalation.，相似度 1.0",
+    "知识库存在 alarm_suppressed_outage 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

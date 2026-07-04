@@ -1,0 +1,103 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "default_generates_gap_report": true,
+    "default_tracks_core_evidence_categories": true,
+    "default_tracks_required_dataset_files": true,
+    "default_reports_exact_sample_candidates": true,
+    "default_profile_category_reports_missing_item": true,
+    "default_endpoint_category_reports_missing_profile": true,
+    "default_sample_payloads_category_reports_missing_dir": true,
+    "default_includes_contract_check_summary": true,
+    "default_sample_payloads_reports_contract_missing_file": true,
+    "default_points_to_first_operator_action": true,
+    "default_owner_action_queue_prioritizes_manifest": true,
+    "default_owner_action_queue_has_machine_owner": true,
+    "default_owner_action_queue_routes_sample_payloads": true,
+    "default_owner_action_queue_routes_noc_receipts": true,
+    "default_owner_action_queue_routes_noc_expert_feedback": true,
+    "default_owner_action_queue_routes_production_gate": true,
+    "default_noc_expert_feedback_missing_visible": true,
+    "rehearsal_expert_feedback_not_production_evidence": true,
+    "production_expert_feedback_category_ready": true,
+    "bad_samples_not_operator_ready": true,
+    "bad_samples_contract_failure_visible": true,
+    "bad_samples_contract_failed_dataset_visible": true,
+    "bad_samples_sample_payloads_reports_contract_failure": true,
+    "duplicate_quality_sample_profile_exposes_summary": true,
+    "duplicate_quality_sample_payloads_reports_open_item": true,
+    "duplicate_quality_contract_preserves_sample_summary": true,
+    "rehearsal_bundle_not_production_evidence": true,
+    "rehearsal_authorization_is_visible_but_not_sufficient": true,
+    "approved_authorization_alone_not_enough": true,
+    "audit_does_not_run_controlled_demo": true
+  },
+  "default_status": "needs_operator_evidence",
+  "rehearsal_status": "needs_operator_evidence",
+  "authorization_only_status": "needs_operator_evidence",
+  "bad_sample_status": "needs_operator_evidence",
+  "rehearsal_feedback_status": "needs_operator_evidence",
+  "production_feedback_status": "needs_operator_evidence",
+  "default_contract": {
+    "status": "missing",
+    "failure_category_counts": {
+      "missing_file": 8
+    },
+    "missing_files": [
+      "kpi_samples.json",
+      "alarm_events.json",
+      "topology.json",
+      "config_snapshots.json",
+      "tickets.json",
+      "fault_cases.json",
+      "business_impact.json",
+      "action_policy.json"
+    ]
+  },
+  "default_owner_action_queue": [
+    "manifest",
+    "profile",
+    "endpoint_reachability",
+    "sample_payloads",
+    "sample_redaction",
+    "noc_receipts",
+    "noc_expert_feedback",
+    "pilot_authorization",
+    "production_readiness_gate"
+  ],
+  "bad_sample_contract": {
+    "status": "failed",
+    "failure_category_counts": {
+      "missing_required_field": 1
+    },
+    "failed_datasets": [
+      {
+        "file": "kpi_samples.json",
+        "status": "failed",
+        "failure_categories": [
+          "missing_required_field"
+        ],
+        "warning_categories": [],
+        "errors": [
+          "dataset_contract_mismatch"
+        ]
+      }
+    ]
+  },
+  "duplicate_quality_profile": {
+    "status": "failed",
+    "quality_summary": {
+      "page_conflicts": 0,
+      "duplicate_records": 1,
+      "out_of_order_timestamps": 1,
+      "invalid_timestamps": 0,
+      "non_object_records": 0,
+      "mapping_profile_unmatched": []
+    },
+    "quality_open_items": [
+      "sample_quality_duplicate_records",
+      "sample_quality_out_of_order_timestamps"
+    ]
+  }
+}

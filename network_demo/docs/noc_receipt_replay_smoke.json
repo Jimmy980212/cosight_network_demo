@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "primary_root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+  "receipt_mode": "replay_json",
+  "receipt_status": "applied",
+  "applied_count": 14,
+  "post_receipt_closeout_state": "close_ready",
+  "ready_for_ticket_closure": true,
+  "verification_pass_count": 9,
+  "verification_fail_count": 0,
+  "verification_pending_count": 0,
+  "ticket_close_ready_count": 4,
+  "ticket_closeout_action_count": 4,
+  "checks": {
+    "receipt_replay_applied": true,
+    "receipt_status_applied": true,
+    "ready_for_ticket_closure": true,
+    "all_verifications_passed": true,
+    "no_verification_failures": true,
+    "all_tickets_close_ready": true
+  },
+  "acceptance_metrics": {
+    "has_noc_receipt_replay": true,
+    "noc_receipt_replay_status": "applied",
+    "post_receipt_ready_for_ticket_closure": true,
+    "post_receipt_verification_pass_count": 9,
+    "post_receipt_verification_fail_count": 0,
+    "post_receipt_ticket_close_ready_count": 4
+  }
+}

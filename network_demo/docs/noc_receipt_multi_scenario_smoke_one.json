@@ -1,0 +1,88 @@
+{
+  "status": "ok",
+  "schema_version": "noc_receipt_multi_scenario_smoke.v1",
+  "evidence_boundary": "local_replay_only_not_production_evidence",
+  "production_applicable": false,
+  "scenario_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "failed_scenarios": [],
+  "checks": {
+    "all_scenarios_passed": true,
+    "receipt_reconciliation_ready_all_scenarios": true,
+    "ticket_closure_ready_all_scenarios": true,
+    "all_verification_results_passed": true,
+    "all_ticket_closeout_actions_ready": true,
+    "production_boundary_preserved": true
+  },
+  "failed_checks": [],
+  "receipt_payload_path": "network_demo\\docs\\noc_receipt_multi_scenario_receipts_one.json",
+  "metrics": {
+    "receipt_reconciliation_ready_count": 1,
+    "receipt_reconciliation_ready_rate": 1.0,
+    "ticket_closure_ready_count": 1,
+    "ticket_closure_ready_rate": 1.0,
+    "total_applied_receipts": 23,
+    "total_verification_results": 9,
+    "total_verification_passed": 9,
+    "total_ticket_closeout_actions": 4,
+    "total_ticket_close_ready": 4
+  },
+  "results": [
+    {
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "name": "5G downlink throughput degradation",
+      "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+      "status": "ok",
+      "failed_checks": [],
+      "checks": {
+        "receipt_replay_applied": true,
+        "receipt_status_applied": true,
+        "receipt_closeout_state_ready": true,
+        "ticket_closure_ready": true,
+        "all_verifications_passed": true,
+        "no_verification_failures": true,
+        "all_tickets_close_ready": true,
+        "incident_graph_receipt_reconciled": true,
+        "guardrail_ticket_closure_allowed_after_receipt": true,
+        "production_boundary_preserved": true
+      },
+      "receipt_mode": "replay_json",
+      "receipt_status": "applied",
+      "applied_count": 23,
+      "post_receipt_closeout_state": "close_ready",
+      "ready_for_ticket_closure": true,
+      "verification_result_count": 9,
+      "verification_pass_count": 9,
+      "verification_fail_count": 0,
+      "ticket_closeout_action_count": 4,
+      "ticket_close_ready_count": 4,
+      "work_order_count": 4,
+      "approval_request_count": 1,
+      "receipt_summary": {
+        "verification_pending_count": 0,
+        "approval_approved_count": 1,
+        "execution_state_counts": {
+          "executed": 4,
+          "timeout": 0,
+          "failed": 0,
+          "partial": 0,
+          "pending": 0,
+          "missing": 0,
+          "other": 0
+        }
+      },
+      "incident_evidence_graph": {
+        "node_count": 77,
+        "edge_count": 152,
+        "receipt_reconciliation_ready": true,
+        "operator_evidence_required_for_production": true
+      },
+      "guardrails": {
+        "ticket_closure_allowed": true,
+        "external_submission_allowed": false,
+        "auto_execution_allowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "llm_platform_trace_smoke.v1",
+  "status": "ok",
+  "real_api": true,
+  "real_api_attempted": true,
+  "fallback": false,
+  "stages": [
+    {
+      "stage": "intent",
+      "model": "deepseek-v4-flash",
+      "config_source": "act",
+      "real_api": true,
+      "fallback": false,
+      "elapsed_ms": 3318.85,
+      "usage": {
+        "prompt_tokens": 381,
+        "completion_tokens": 106,
+        "total_tokens": 487
+      },
+      "content_preview": "network_diagnosis"
+    },
+    {
+      "stage": "plan",
+      "model": "deepseek-v4-flash",
+      "config_source": "plan",
+      "real_api": true,
+      "fallback": false,
+      "elapsed_ms": 7867.33,
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 600,
+        "total_tokens": 743
+      },
+      "content_preview": "```json"
+    },
+    {
+      "stage": "summary",
+      "model": "deepseek-v4-flash",
+      "config_source": "plan",
+      "real_api": true,
+      "fallback": false,
+      "elapsed_ms": 10999.49,
+      "usage": {
+        "prompt_tokens": 80,
+        "completion_tokens": 458,
+        "total_tokens": 538
+      },
+      "content_preview": "{\n  \"summary\": \"NetSight-CoPilot\",\n  \"intent_result\": \"NetSight-CoPilot demonstrates intent-to-outcome alignment across network observability and automation scenarios with verified success in controlled environments.\",\n  \"planner_DAG_intent\": \"The planner DAG encodes fault detection, root cause analysis, and remediation as directed acyclic graph steps, achieving deterministic intent propagation for target topologies.\",\n  \"actor_routing\": \"Actors (observability agents, automation executors, LLM orchestrators) are routed via intent metadata, with role-based permissions and dynamic graph traversal.\",\n  \"MCP_evidence\": {\n    \"MCP_protocol_version\": \"0.3.0\",\n    \"evidence_trace\": \"Modular Chain Protocol handshake recorded; all tool calls validated against defined capabilities; conversation history shows consistent context retention.\",\n    \"verification\": \"Passed all MCP conformance checks for"
+    }
+  ],
+  "actor_selection": {
+    "llm_raw_actor": "network_diagnosis",
+    "parsed_actor": "network_diagnosis",
+    "final_actor": "network_diagnosis",
+    "registered_actor_count": 2,
+    "selection_mode": "llm_trace_with_network_actor_guardrail"
+  },
+  "token_timing_summary": {
+    "elapsed_ms_total": 22185.67,
+    "prompt_tokens_total": 604,
+    "completion_tokens_total": 1164,
+    "total_tokens": 1768
+  },
+  "competition_ready": true,
+  "controlled_pilot_ready": true,
+  "production_applicable": false,
+  "boundary": "Optional platform LLM trace only; not real operator production evidence.",
+  "secret_leak_check": true
+}

@@ -1,0 +1,184 @@
+{
+  "status": "ok",
+  "production_ready": false,
+  "profile_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\noc_integration_profile.template.json",
+  "profile_name": "production_noc_profile",
+  "options": {
+    "production": false,
+    "check_env": false,
+    "fail_on_warnings": false
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "unresolved_env_refs": [
+    "NOC_DATA_API_KEY",
+    "NOC_HANDOFF_API_KEY",
+    "NOC_RECEIPT_API_KEY"
+  ],
+  "checks": {
+    "data_sources": {
+      "ok": true,
+      "mode": "real_api",
+      "auth": {
+        "configured": true,
+        "env_refs": [
+          "NOC_DATA_API_KEY"
+        ]
+      },
+      "endpoints": {
+        "base_url_configured": true,
+        "configured_endpoint_count": 8,
+        "missing_explicit_endpoints": []
+      },
+      "field_mapping": {
+        "field_mapping_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\vendor_field_mappings.json",
+        "field_mapping_profile": "mock_vendor_envelope",
+        "field_mapping_path_exists": true,
+        "field_mapping_profile_exists": true
+      }
+    },
+    "handoff": {
+      "ok": true,
+      "mode": "real_api",
+      "auth": {
+        "configured": true,
+        "env_refs": [
+          "NOC_HANDOFF_API_KEY"
+        ]
+      },
+      "endpoints": {
+        "base_url_configured": true,
+        "configured_endpoint_count": 7,
+        "missing_explicit_endpoints": []
+      }
+    },
+    "receipt": {
+      "ok": true,
+      "mode": "real_api",
+      "auth": {
+        "configured": true,
+        "env_refs": [
+          "NOC_RECEIPT_API_KEY"
+        ]
+      },
+      "endpoints": {
+        "base_url_configured": true,
+        "url_configured": true,
+        "incident_receipts_endpoint_configured": false,
+        "incident_id_placeholder_present": true
+      }
+    },
+    "operational_controls": {
+      "ok": true,
+      "configured": true,
+      "required_controls": {
+        "no_inline_secrets": {
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        "allow_synthetic_fallback": {
+          "expected": false,
+          "actual": false,
+          "ok": true
+        },
+        "audit_required": {
+          "expected": true,
+          "actual": true,
+          "ok": true
+        },
+        "ticket_closure_requires_external_receipts": {
+          "expected": true,
+          "actual": true,
+          "ok": true
+        }
+      },
+      "high_risk_action_policy": "manual_only_or_approval_required",
+      "high_risk_action_policy_ok": true
+    },
+    "environment": {
+      "env_refs": [
+        {
+          "name": "NOC_DATA_API_KEY",
+          "path": "profile.data_sources.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        },
+        {
+          "name": "NOC_HANDOFF_API_KEY",
+          "path": "profile.handoff.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        },
+        {
+          "name": "NOC_RECEIPT_API_KEY",
+          "path": "profile.receipt.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        }
+      ],
+      "env_ref_names": [
+        "NOC_DATA_API_KEY",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_RECEIPT_API_KEY"
+      ],
+      "required_env_ref_names": [
+        "NOC_DATA_API_KEY",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_RECEIPT_API_KEY"
+      ],
+      "optional_env_ref_names": [],
+      "resolved_env_ref_count": 0,
+      "unresolved_env_refs": [
+        {
+          "name": "NOC_DATA_API_KEY",
+          "path": "profile.data_sources.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        },
+        {
+          "name": "NOC_HANDOFF_API_KEY",
+          "path": "profile.handoff.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        },
+        {
+          "name": "NOC_RECEIPT_API_KEY",
+          "path": "profile.receipt.auth.api_key_env",
+          "set": false,
+          "has_default": false,
+          "required": true
+        }
+      ],
+      "unresolved_env_ref_names": [
+        "NOC_DATA_API_KEY",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_RECEIPT_API_KEY"
+      ]
+    },
+    "production_demo_command": {
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\run_competition_demo.py --data-mode real_api --handoff-mode real_api --receipt-mode real_api --integration-profile D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\noc_integration_profile.template.json",
+      "requires_reachable_endpoints": true,
+      "requires_env_refs": [
+        "NOC_DATA_API_KEY",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_RECEIPT_API_KEY"
+      ],
+      "optional_env_refs": [],
+      "unresolved_env_refs": [
+        "NOC_DATA_API_KEY",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_RECEIPT_API_KEY"
+      ]
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

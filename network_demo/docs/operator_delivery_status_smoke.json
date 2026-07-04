@@ -1,0 +1,31 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "status_generated": true,
+    "keeps_production_false_without_operator_evidence": true,
+    "tracks_go_no_go_boundary": true,
+    "surfaces_expected_gate_warnings": true,
+    "surfaces_noc_expert_feedback_blocker": true,
+    "owner_progress_present": true,
+    "owner_progress_has_machine_owner": true,
+    "dataset_checklist_complete": true,
+    "blockers_include_operator_evidence": true,
+    "separates_runnable_from_blocked_work": true,
+    "blocked_commands_require_expert_feedback": true,
+    "artifact_inventory_complete": true,
+    "validation_commands_include_status": true,
+    "presentation_artifacts_smoke_indexed": true,
+    "validation_commands_separate_profile_check_from_strict_gate": true,
+    "validation_commands_include_mapping_profile_template": true,
+    "sample_quality_matrix_visible": true,
+    "platform_actor_runtime_marked_rehearsal_only": true,
+    "evidence_boundary_is_explicit": true
+  },
+  "delivery_status": "waiting_for_operator_evidence",
+  "production_applicable": false,
+  "external_submission_allowed": false,
+  "owner_count": 9,
+  "dataset_count": 8,
+  "blocker_count": 32
+}

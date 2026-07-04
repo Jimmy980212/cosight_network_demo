@@ -1,0 +1,19 @@
+[
+  {
+    "approval_id": "APR-CASE-UPF-LATENCY-007-02",
+    "work_order_id": "WO-CASE-UPF-LATENCY-007-02",
+    "status": "pending_noc_bridge_approval",
+    "approval_route": [
+      "NOC bridge",
+      "核心网专业",
+      "值班长"
+    ],
+    "risk_level": "high",
+    "reason": "动作类型 `approval_required`：Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation.; 根因类别 `core_upf_latency` 使用 owner `核心网专业` 的策略。; 命中维护/故障窗口：MW-20260617-JY-CORE",
+    "rollback_prerequisites": [
+      "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+      "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+      "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+    ]
+  }
+]

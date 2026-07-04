@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "default_waits_for_operator_evidence": true,
+    "default_tracks_required_operator_inputs": true,
+    "default_includes_operator_evidence_gap_report": true,
+    "default_gap_report_has_category_owner_remediation": true,
+    "default_gap_report_lists_sample_candidates": true,
+    "default_gap_report_preserves_owner_action_queue": true,
+    "default_exposes_top_level_owner_action_queue": true,
+    "default_top_level_gap_summary_counts_missing_inputs": true,
+    "default_gap_report_requires_noc_expert_feedback": true,
+    "default_keeps_production_false": true,
+    "baseline_gate_still_rehearsal_ready": true,
+    "rehearsal_bundle_not_accepted_as_production": true,
+    "approved_authorization_alone_not_enough": true,
+    "run_demo_requires_external_submission_confirmation": true,
+    "acceptance_report_has_go_no_go_checks": true,
+    "acceptance_report_exposes_authorization_scope": true
+  },
+  "default_status": "waiting_for_operator_evidence",
+  "rehearsal_status": "waiting_for_operator_evidence",
+  "approved_authorization_status": "waiting_for_operator_evidence",
+  "blocked_demo_status": "waiting_for_operator_evidence",
+  "default_owner_action_queue": [
+    "manifest",
+    "profile",
+    "endpoint_reachability",
+    "sample_payloads",
+    "sample_redaction",
+    "noc_receipts",
+    "noc_expert_feedback",
+    "pilot_authorization",
+    "production_readiness_gate"
+  ]
+}

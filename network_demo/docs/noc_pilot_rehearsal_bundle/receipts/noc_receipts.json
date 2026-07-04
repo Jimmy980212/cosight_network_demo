@@ -1,0 +1,141 @@
+{
+  "receipts": [
+    {
+      "incident_id": "INC-CASE-5G-SPEED-DROP-001",
+      "source_system": "mock_noc_ticket_bridge",
+      "captured_at": "2026-06-17 11:05:00",
+      "work_order_receipts": [
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-01",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+          "external_ticket_id": "NOC-WO-20260617-0001",
+          "status": "observed",
+          "execution_status": "observed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:42:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-02",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "external_ticket_id": "NOC-WO-20260617-0002",
+          "status": "executed",
+          "execution_status": "executed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:50:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-03",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+          "external_ticket_id": "NOC-WO-20260617-0003",
+          "status": "observed",
+          "execution_status": "observed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:54:00"
+        },
+        {
+          "receipt_id": "R-WO-CASE-5G-SPEED-DROP-001-04",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+          "external_ticket_id": "NOC-WO-20260617-0004",
+          "status": "observed",
+          "execution_status": "observed",
+          "owner_acknowledgement": true,
+          "owner_acknowledged_at": "2026-06-17 10:58:00"
+        }
+      ],
+      "approval_receipts": [
+        {
+          "receipt_id": "R-APR-CASE-5G-SPEED-DROP-001-02",
+          "approval_id": "APR-CASE-5G-SPEED-DROP-001-02",
+          "work_order_id": "WO-CASE-5G-SPEED-DROP-001-02",
+          "decision": "approved",
+          "approved_by": "NOC bridge duty lead",
+          "approved_at": "2026-06-17 10:45:00",
+          "approval_note": "允许传输专业人工回退临时流量迁移，需保留操作记录和复测截图。"
+        }
+      ],
+      "verification_receipts": [
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-01",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-01",
+          "result_state": "pass",
+          "metric_value": "对象与时间窗匹配",
+          "collected_at": "2026-06-17 10:41:00",
+          "source_system": "mock_noc_ticket_bridge",
+          "evidence_refs": ["NOC-WO-20260617-0001"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-02",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-02",
+          "result_state": "pass",
+          "metric_value": "首要证据链成立",
+          "collected_at": "2026-06-17 10:42:00",
+          "source_system": "mock_noc_ticket_bridge",
+          "evidence_refs": ["NOC-WO-20260617-0001"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-03",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-03",
+          "result_state": "pass",
+          "metric_value": "packet_loss_pct=0.03",
+          "collected_at": "2026-06-17 10:55:00",
+          "source_system": "mock_nms_kpi",
+          "evidence_refs": ["KPI-NJ-GL-001-5G-01-202606171055"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-04",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-04",
+          "result_state": "pass",
+          "metric_value": "backhaul_latency_ms=7.8",
+          "collected_at": "2026-06-17 10:55:00",
+          "source_system": "mock_nms_kpi",
+          "evidence_refs": ["KPI-NJ-GL-001-5G-01-202606171055"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-05",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-05",
+          "result_state": "pass",
+          "metric_value": "dl_throughput_mbps=286",
+          "collected_at": "2026-06-17 10:55:00",
+          "source_system": "mock_nms_kpi",
+          "evidence_refs": ["KPI-NJ-GL-001-5G-01-202606171055"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-06",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-06",
+          "result_state": "pass",
+          "metric_value": "0 critical transport alarms",
+          "collected_at": "2026-06-17 10:58:00",
+          "source_system": "mock_alarm_console",
+          "evidence_refs": ["ALARM-SCAN-202606171058"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-07",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-07",
+          "result_state": "pass",
+          "metric_value": "complaint_delta=0",
+          "collected_at": "2026-06-17 11:00:00",
+          "source_system": "mock_ticket_system",
+          "evidence_refs": ["TICKET-DELTA-202606171100"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-08",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-08",
+          "result_state": "pass",
+          "metric_value": "PRB/CQI/SINR restored",
+          "collected_at": "2026-06-17 11:02:00",
+          "source_system": "mock_nms_kpi",
+          "evidence_refs": ["KPI-NJ-GL-001-5G-01-202606171102"]
+        },
+        {
+          "receipt_id": "R-VR-CASE-5G-SPEED-DROP-001-09",
+          "checkpoint_id": "VERIFY-CASE-5G-SPEED-DROP-001-09",
+          "result_state": "pass",
+          "metric_value": "RRC/handover success restored",
+          "collected_at": "2026-06-17 11:02:00",
+          "source_system": "mock_nms_kpi",
+          "evidence_refs": ["KPI-NJ-GL-001-5G-01-202606171102"]
+        }
+      ]
+    }
+  ]
+}

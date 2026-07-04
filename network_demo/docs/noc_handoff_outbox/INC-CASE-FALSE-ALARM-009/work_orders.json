@@ -1,0 +1,141 @@
+[
+  {
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-01",
+    "source_action_step": 1,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-YH-009-5G-01 监控值班 observe 处置交接",
+    "description": "保留 NJ-YH-009-5G-01 的告警、KPI、拓扑和工单快照，确认当前不满足故障升级条件。",
+    "owner": "监控值班",
+    "target": "NJ-YH-009-5G-01",
+    "priority": "P3",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "本场景不需要回滚前置条件。",
+      "确认告警仅为 minor/warning 且 KPI、拓扑、变更、工单和投诉均未形成实质性影响。",
+      "定义升级阈值：KPI 劣化、major/critical 告警、客户投诉或跨小区复现。"
+    ],
+    "verification_kpis": [
+      "确认故障对象与时间窗匹配",
+      "确认首要证据链成立"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `false_alarm_low_impact` 使用 owner `监控值班` 的策略。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-FALSE-ALARM-009",
+      "cell:NJ-YH-009-5G-01",
+      "root_cause:误告警或低业务影响，建议观察不升级"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-02",
+    "source_action_step": 2,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-YH-009-5G-01 监控值班 observe 处置交接",
+    "description": "暂不升级为故障工单或改网处置，保留告警、KPI、拓扑和工单快照，观察 15 分钟并等待复现或用户投诉。",
+    "owner": "监控值班",
+    "target": "NJ-YH-009-5G-01",
+    "priority": "P3",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "本场景不需要回滚前置条件。",
+      "确认告警仅为 minor/warning 且 KPI、拓扑、变更、工单和投诉均未形成实质性影响。",
+      "定义升级阈值：KPI 劣化、major/critical 告警、客户投诉或跨小区复现。"
+    ],
+    "verification_kpis": [
+      "no critical_or_major_alarm for 15 minutes",
+      "dl_throughput_mbps within 10% of baseline",
+      "packet_loss_pct < 0.1",
+      "complaint_count == 0"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `false_alarm_low_impact` 使用 owner `监控值班` 的策略。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-FALSE-ALARM-009",
+      "cell:NJ-YH-009-5G-01",
+      "root_cause:误告警或低业务影响，建议观察不升级"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-03",
+    "source_action_step": 3,
+    "work_order_type": "observation",
+    "status": "queued_observation",
+    "title": "NJ-YH-009-5G-01 监控值班 observe 处置交接",
+    "description": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "owner": "监控值班",
+    "target": "NJ-YH-009-5G-01",
+    "priority": "P3",
+    "risk_level": "low",
+    "action_type": "observe",
+    "approval_required": false,
+    "automation_allowed": true,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "本场景不需要回滚前置条件。",
+      "确认告警仅为 minor/warning 且 KPI、拓扑、变更、工单和投诉均未形成实质性影响。",
+      "定义升级阈值：KPI 劣化、major/critical 告警、客户投诉或跨小区复现。"
+    ],
+    "verification_kpis": [
+      "无新增 critical 传输告警",
+      "投诉量不再增加"
+    ],
+    "policy_reasons": [
+      "动作类型 `observe`：Non-invasive evidence collection, monitoring, and post-action observation.",
+      "根因类别 `false_alarm_low_impact` 使用 owner `监控值班` 的策略。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-FALSE-ALARM-009",
+      "cell:NJ-YH-009-5G-01",
+      "root_cause:误告警或低业务影响，建议观察不升级"
+    ]
+  },
+  {
+    "work_order_id": "WO-CASE-FALSE-ALARM-009-04",
+    "source_action_step": 4,
+    "work_order_type": "owner_review",
+    "status": "queued_owner_review",
+    "title": "NJ-YH-009-5G-01 NOC recommend 处置交接",
+    "description": "若后续出现 KPI 劣化、major/critical 告警或客户投诉，再按对应根因重新建单并升级专业 owner。",
+    "owner": "NOC",
+    "target": "NJ-YH-009-5G-01",
+    "priority": "P3",
+    "risk_level": "medium",
+    "action_type": "recommend",
+    "approval_required": false,
+    "automation_allowed": false,
+    "blocked_by_policy": false,
+    "rollback_prerequisites": [
+      "本场景不需要回滚前置条件。",
+      "确认告警仅为 minor/warning 且 KPI、拓扑、变更、工单和投诉均未形成实质性影响。",
+      "定义升级阈值：KPI 劣化、major/critical 告警、客户投诉或跨小区复现。"
+    ],
+    "verification_kpis": [
+      "无新增 major/critical 告警",
+      "KPI 保持基线附近",
+      "投诉量为 0"
+    ],
+    "policy_reasons": [
+      "动作类型 `recommend`：Human-executed operational recommendation that does not directly change network configuration.",
+      "根因类别 `false_alarm_low_impact` 使用 owner `监控值班` 的策略。"
+    ],
+    "audit_tags": [
+      "scenario:CASE-FALSE-ALARM-009",
+      "cell:NJ-YH-009-5G-01",
+      "root_cause:误告警或低业务影响，建议观察不升级"
+    ]
+  }
+]

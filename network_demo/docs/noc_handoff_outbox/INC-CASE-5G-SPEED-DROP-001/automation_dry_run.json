@@ -1,0 +1,26 @@
+[
+  {
+    "dry_run_id": "DRY-CASE-5G-SPEED-DROP-001-01",
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-01",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "核查 PTN-NJ-GL-AGG-01 上相关业务 VLAN 的临时迁移流量、链路利用率、丢包和时延。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-5G-SPEED-DROP-001-03",
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-03",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-5G-SPEED-DROP-001-04",
+    "work_order_id": "WO-CASE-5G-SPEED-DROP-001-04",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "若传输恢复后无线 KPI 仍异常，进入无线干扰、容量和参数复核流程。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  }
+]

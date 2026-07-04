@@ -1,0 +1,68 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "contract_generated": true,
+    "canonical_samples_pass": true,
+    "vendor_samples_pass_after_mapping": true,
+    "positive_has_diff_summary": true,
+    "vendor_samples_report_mapping_shape": true,
+    "vendor_unmapped_fields_warn_only": true,
+    "covers_all_datasets": true,
+    "missing_file_blocked": true,
+    "missing_file_classified": true,
+    "missing_required_field_blocked": true,
+    "missing_required_field_classified": true,
+    "bad_vendor_envelope_classified": true,
+    "pagination_shape_mismatch_classified": true
+  },
+  "positive": {
+    "status": "ok",
+    "summary": {
+      "dataset_count": 8,
+      "passed": 8,
+      "failed": 0,
+      "top_level_errors": 0,
+      "warnings": 0
+    },
+    "missing_files": []
+  },
+  "vendor_positive": {
+    "status": "ok",
+    "summary": {
+      "dataset_count": 8,
+      "passed": 8,
+      "failed": 0,
+      "top_level_errors": 0,
+      "warnings": 0
+    },
+    "sample_mode": "mapped_vendor_or_canonical",
+    "warning_category_counts": {
+      "unmapped_vendor_field": 8
+    }
+  },
+  "negative_cases": {
+    "missing_file_status": "failed",
+    "missing_file_missing_files": [
+      "tickets.json"
+    ],
+    "missing_file_failure_categories": {
+      "missing_file": 1
+    },
+    "missing_field_status": "failed",
+    "missing_field_failure_categories": {
+      "missing_required_field": 1
+    },
+    "bad_vendor_envelope_status": "failed",
+    "bad_vendor_envelope_failure_categories": {
+      "envelope_mismatch": 1,
+      "collection_missing": 1
+    },
+    "pagination_shape_mismatch_status": "failed",
+    "pagination_shape_mismatch_failure_categories": {
+      "envelope_mismatch": 1,
+      "collection_missing": 1,
+      "pagination_shape_mismatch": 1
+    }
+  }
+}

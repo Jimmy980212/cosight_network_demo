@@ -1,0 +1,48 @@
+{
+  "audit_packet_id": "AUD-CASE-RADIO-INTERFERENCE-002",
+  "status": "ready",
+  "incident_id": "INC-CASE-RADIO-INTERFERENCE-002",
+  "required_records": [
+    "action_governance_result",
+    "business_impact_assessment",
+    "customer_statement",
+    "evidence_snapshot",
+    "incident_context",
+    "noc_handoff_package",
+    "owner_acknowledgement",
+    "policy_decision",
+    "rollback_plan",
+    "root_cause_evidence",
+    "root_cause_ranking",
+    "verification_result"
+  ],
+  "evidence_summary": [
+    "PRB 利用率异常升高",
+    "CQI/SINR 下滑，存在无线质量劣化信号",
+    "存在 RAN 侧 PRB/CQI 告警",
+    "用户投诉感知与无线小区对象匹配",
+    "传输时延/丢包未显著异常，SINR/CQI 或干扰告警指向无线质量问题",
+    "历史案例 HIST-20260528-011 与当前症状相似，根因为 External interference affected the target sector during busy-hour traffic.，相似度 1.0",
+    "历史案例 HIST-20260610-021 与当前症状相似，根因为 Dense crowd load and radio quality degradation reduced user throughput.，相似度 0.76",
+    "知识库存在 radio_interference 的标准处置剧本和回退方案",
+    "知识库存在 radio_interference 的标准处置剧本和回退方案"
+  ],
+  "data_modes": [
+    "synthetic"
+  ],
+  "source_systems": [
+    "network_demo_json"
+  ],
+  "source_datasets": [
+    "action_policy",
+    "alarm_events",
+    "business_impact",
+    "config_snapshots",
+    "fault_cases",
+    "kpi_samples",
+    "tickets",
+    "topology"
+  ],
+  "safety_summary": "仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。",
+  "safety_policy_violations": 0
+}

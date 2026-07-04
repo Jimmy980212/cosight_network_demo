@@ -1,0 +1,870 @@
+{
+  "vendor_meta": {
+    "profile": "mock_vendor_envelope",
+    "dataset": "topology"
+  },
+  "result": {
+    "tables": {
+      "cmdbNodes": [
+        {
+          "resourceId": "NJ-GL-001-5G-01",
+          "type": "cell",
+          "name": "鼓楼中心-1扇区",
+          "site_id": "NJ-GL-001",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区",
+          "azimuth": 30,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-GL-001",
+          "type": "gnb",
+          "name": "鼓楼中心gNB",
+          "site_id": "NJ-GL-001",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区"
+        },
+        {
+          "resourceId": "DU-NJ-GL-001",
+          "type": "du",
+          "name": "鼓楼中心DU",
+          "site_id": "NJ-GL-001"
+        },
+        {
+          "resourceId": "PTN-NJ-GL-ACC-01",
+          "type": "transport_access",
+          "name": "鼓楼接入PTN-01",
+          "site_id": "NJ-GL-001"
+        },
+        {
+          "resourceId": "PTN-NJ-GL-AGG-01",
+          "type": "transport_aggregation",
+          "name": "鼓楼汇聚PTN-01",
+          "site_id": "NJ-GL-AGG"
+        },
+        {
+          "resourceId": "UPF-NJ-MEC-01",
+          "type": "upf",
+          "name": "南京MEC UPF-01"
+        },
+        {
+          "resourceId": "NJ-GL-002-5G-01",
+          "type": "neighbor_cell",
+          "name": "鼓楼东路-1扇区",
+          "site_id": "NJ-GL-002",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区"
+        },
+        {
+          "resourceId": "NJ-XW-003-5G-02",
+          "type": "neighbor_cell",
+          "name": "玄武门-2扇区",
+          "site_id": "NJ-XW-003",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "玄武区"
+        },
+        {
+          "resourceId": "gNB-NJ-GL-002",
+          "type": "gnb",
+          "name": "鼓楼东路gNB",
+          "site_id": "NJ-GL-002",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区"
+        },
+        {
+          "resourceId": "DU-NJ-GL-002",
+          "type": "du",
+          "name": "鼓楼东路DU",
+          "site_id": "NJ-GL-002"
+        },
+        {
+          "resourceId": "PTN-NJ-GL-ACC-02",
+          "type": "transport_access",
+          "name": "鼓楼接入PTN-02",
+          "site_id": "NJ-GL-002"
+        },
+        {
+          "resourceId": "gNB-NJ-XW-003",
+          "type": "gnb",
+          "name": "玄武门gNB",
+          "site_id": "NJ-XW-003",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "玄武区"
+        },
+        {
+          "resourceId": "DU-NJ-XW-003",
+          "type": "du",
+          "name": "玄武门DU",
+          "site_id": "NJ-XW-003"
+        },
+        {
+          "resourceId": "PTN-NJ-XW-ACC-03",
+          "type": "transport_access",
+          "name": "玄武接入PTN-03",
+          "site_id": "NJ-XW-003"
+        },
+        {
+          "resourceId": "NJ-QH-004-5G-03",
+          "type": "cell",
+          "name": "秦淮夫子庙-3扇区",
+          "site_id": "NJ-QH-004",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "秦淮区",
+          "azimuth": 210,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-QH-004",
+          "type": "gnb",
+          "name": "秦淮夫子庙gNB",
+          "site_id": "NJ-QH-004",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "秦淮区"
+        },
+        {
+          "resourceId": "DU-NJ-QH-004",
+          "type": "du",
+          "name": "秦淮夫子庙DU",
+          "site_id": "NJ-QH-004"
+        },
+        {
+          "resourceId": "PTN-NJ-QH-ACC-04",
+          "type": "transport_access",
+          "name": "秦淮接入PTN-04",
+          "site_id": "NJ-QH-004"
+        },
+        {
+          "resourceId": "NJ-JN-005-5G-01",
+          "type": "cell",
+          "name": "江宁会展中心-1扇区",
+          "site_id": "NJ-JN-005",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "江宁区",
+          "azimuth": 80,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-JN-005",
+          "type": "gnb",
+          "name": "江宁会展中心gNB",
+          "site_id": "NJ-JN-005",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "江宁区"
+        },
+        {
+          "resourceId": "DU-NJ-JN-005",
+          "type": "du",
+          "name": "江宁会展中心DU",
+          "site_id": "NJ-JN-005"
+        },
+        {
+          "resourceId": "PTN-NJ-JN-ACC-05",
+          "type": "transport_access",
+          "name": "江宁接入PTN-05",
+          "site_id": "NJ-JN-005"
+        },
+        {
+          "resourceId": "NJ-GL-006-5G-02",
+          "type": "cell",
+          "name": "鼓楼商圈-2扇区",
+          "site_id": "NJ-GL-006",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区",
+          "azimuth": 150,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "NJ-GL-007-5G-01",
+          "type": "neighbor_cell",
+          "name": "鼓楼商圈邻区-1扇区",
+          "site_id": "NJ-GL-007",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区"
+        },
+        {
+          "resourceId": "gNB-NJ-GL-006",
+          "type": "gnb",
+          "name": "鼓楼商圈gNB",
+          "site_id": "NJ-GL-006",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "鼓楼区"
+        },
+        {
+          "resourceId": "DU-NJ-GL-006",
+          "type": "du",
+          "name": "鼓楼商圈DU",
+          "site_id": "NJ-GL-006"
+        },
+        {
+          "resourceId": "PTN-NJ-GL-ACC-06",
+          "type": "transport_access",
+          "name": "鼓楼接入PTN-06",
+          "site_id": "NJ-GL-006"
+        },
+        {
+          "resourceId": "PTN-NJ-GL-AGG-02",
+          "type": "transport_aggregation",
+          "name": "鼓楼汇聚PTN-02",
+          "site_id": "NJ-GL-AGG"
+        },
+        {
+          "resourceId": "NJ-JY-007-5G-01",
+          "type": "cell",
+          "name": "建邺园区-1扇区",
+          "site_id": "NJ-JY-007",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "建邺区",
+          "azimuth": 80,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-JY-007",
+          "type": "gnb",
+          "name": "建邺园区gNB",
+          "site_id": "NJ-JY-007",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "建邺区"
+        },
+        {
+          "resourceId": "DU-NJ-JY-007",
+          "type": "du",
+          "name": "建邺园区DU",
+          "site_id": "NJ-JY-007"
+        },
+        {
+          "resourceId": "PTN-NJ-JY-ACC-07",
+          "type": "transport_access",
+          "name": "建邺接入PTN-07",
+          "site_id": "NJ-JY-007"
+        },
+        {
+          "resourceId": "UPF-NJ-MEC-02",
+          "type": "upf",
+          "name": "南京MEC UPF-02",
+          "site_id": "NJ-MEC-02",
+          "city": "南京",
+          "district": "建邺区"
+        },
+        {
+          "resourceId": "DN-NJ-EDGE-01",
+          "type": "data_network",
+          "name": "南京边缘数据网出口-01",
+          "site_id": "NJ-EDGE-01"
+        },
+        {
+          "resourceId": "NJ-YH-009-5G-01",
+          "type": "cell",
+          "name": "雨花台软件谷-1扇区",
+          "site_id": "NJ-YH-009",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "雨花台区",
+          "azimuth": 95,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-YH-009",
+          "type": "gnb",
+          "name": "雨花台软件谷gNB",
+          "site_id": "NJ-YH-009",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "雨花台区"
+        },
+        {
+          "resourceId": "DU-NJ-YH-009",
+          "type": "du",
+          "name": "雨花台软件谷DU",
+          "site_id": "NJ-YH-009"
+        },
+        {
+          "resourceId": "PTN-NJ-YH-ACC-09",
+          "type": "transport_access",
+          "name": "雨花台接入PTN-09",
+          "site_id": "NJ-YH-009"
+        },
+        {
+          "resourceId": "NJ-PK-008-5G-01",
+          "type": "cell",
+          "name": "浦口桥北-1扇区",
+          "site_id": "NJ-PK-008",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "浦口区",
+          "azimuth": 45,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-PK-008",
+          "type": "gnb",
+          "name": "浦口桥北gNB",
+          "site_id": "NJ-PK-008",
+          "vendor": "Huawei",
+          "city": "南京",
+          "district": "浦口区"
+        },
+        {
+          "resourceId": "DU-NJ-PK-008",
+          "type": "du",
+          "name": "浦口桥北DU",
+          "site_id": "NJ-PK-008"
+        },
+        {
+          "resourceId": "PTN-NJ-PK-ACC-08",
+          "type": "transport_access",
+          "name": "浦口接入PTN-08",
+          "site_id": "NJ-PK-008"
+        },
+        {
+          "resourceId": "NJ-JY-010-5G-01",
+          "type": "cell",
+          "name": "建邺金融城-1扇区",
+          "site_id": "NJ-JY-010",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "建邺区",
+          "azimuth": 130,
+          "band": "n78",
+          "bandwidth_mhz": 100
+        },
+        {
+          "resourceId": "gNB-NJ-JY-010",
+          "type": "gnb",
+          "name": "建邺金融城gNB",
+          "site_id": "NJ-JY-010",
+          "vendor": "ZTE",
+          "city": "南京",
+          "district": "建邺区"
+        },
+        {
+          "resourceId": "DU-NJ-JY-010",
+          "type": "du",
+          "name": "建邺金融城DU",
+          "site_id": "NJ-JY-010"
+        },
+        {
+          "resourceId": "PTN-NJ-JY-ACC-10",
+          "type": "transport_access",
+          "name": "建邺接入PTN-10",
+          "site_id": "NJ-JY-010"
+        },
+        {
+          "resourceId": "UPF-NJ-MEC-03",
+          "type": "upf",
+          "name": "南京MEC UPF-03",
+          "site_id": "NJ-MEC-03",
+          "city": "南京",
+          "district": "建邺区"
+        }
+      ],
+      "cmdbLinks": [
+        {
+          "sourceResourceId": "NJ-GL-001-5G-01",
+          "targetResourceId": "gNB-NJ-GL-001",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-GL-001",
+          "targetResourceId": "DU-NJ-GL-001",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-GL-001",
+          "targetResourceId": "PTN-NJ-GL-ACC-01",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-GL-ACC-01",
+          "targetResourceId": "PTN-NJ-GL-AGG-01",
+          "type": "transport_ring",
+          "status": "degraded",
+          "service_vlan": "5101",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 97
+        },
+        {
+          "sourceResourceId": "PTN-NJ-GL-AGG-01",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "congested",
+          "service_vlan": "5101",
+          "capacity_gbps": 20,
+          "observed_utilization_pct": 91
+        },
+        {
+          "sourceResourceId": "NJ-GL-001-5G-01",
+          "targetResourceId": "NJ-GL-002-5G-01",
+          "type": "neighbor",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "NJ-GL-001-5G-01",
+          "targetResourceId": "NJ-XW-003-5G-02",
+          "type": "neighbor",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "NJ-GL-002-5G-01",
+          "targetResourceId": "gNB-NJ-GL-002",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-GL-002",
+          "targetResourceId": "DU-NJ-GL-002",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-GL-002",
+          "targetResourceId": "PTN-NJ-GL-ACC-02",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-GL-ACC-02",
+          "targetResourceId": "PTN-NJ-GL-AGG-01",
+          "type": "transport_ring",
+          "status": "normal",
+          "service_vlan": "5102",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 43
+        },
+        {
+          "sourceResourceId": "NJ-XW-003-5G-02",
+          "targetResourceId": "gNB-NJ-XW-003",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-XW-003",
+          "targetResourceId": "DU-NJ-XW-003",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-XW-003",
+          "targetResourceId": "PTN-NJ-XW-ACC-03",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-XW-ACC-03",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5302",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 38
+        },
+        {
+          "sourceResourceId": "NJ-XW-003-5G-02",
+          "targetResourceId": "NJ-GL-001-5G-01",
+          "type": "neighbor",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "NJ-QH-004-5G-03",
+          "targetResourceId": "gNB-NJ-QH-004",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-QH-004",
+          "targetResourceId": "DU-NJ-QH-004",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-QH-004",
+          "targetResourceId": "PTN-NJ-QH-ACC-04",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-QH-ACC-04",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5403",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 42
+        },
+        {
+          "sourceResourceId": "NJ-QH-004-5G-03",
+          "targetResourceId": "NJ-GL-001-5G-01",
+          "type": "neighbor",
+          "status": "missing_in_config",
+          "note": "Physical border neighbor exists but was removed from active neighbor-relation snapshot."
+        },
+        {
+          "sourceResourceId": "NJ-JN-005-5G-01",
+          "targetResourceId": "gNB-NJ-JN-005",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-JN-005",
+          "targetResourceId": "DU-NJ-JN-005",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-JN-005",
+          "targetResourceId": "PTN-NJ-JN-ACC-05",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-JN-ACC-05",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5501",
+          "capacity_gbps": 20,
+          "observed_utilization_pct": 47
+        },
+        {
+          "sourceResourceId": "NJ-GL-006-5G-02",
+          "targetResourceId": "gNB-NJ-GL-006",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-GL-006",
+          "targetResourceId": "DU-NJ-GL-006",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-GL-006",
+          "targetResourceId": "PTN-NJ-GL-ACC-06",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-GL-ACC-06",
+          "targetResourceId": "PTN-NJ-GL-AGG-02",
+          "type": "transport_ring",
+          "status": "degraded",
+          "service_vlan": "5206",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 96
+        },
+        {
+          "sourceResourceId": "PTN-NJ-GL-AGG-02",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "congested",
+          "service_vlan": "5206",
+          "capacity_gbps": 20,
+          "observed_utilization_pct": 93
+        },
+        {
+          "sourceResourceId": "NJ-GL-006-5G-02",
+          "targetResourceId": "NJ-GL-007-5G-01",
+          "type": "neighbor",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "NJ-JY-007-5G-01",
+          "targetResourceId": "gNB-NJ-JY-007",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-JY-007",
+          "targetResourceId": "DU-NJ-JY-007",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-JY-007",
+          "targetResourceId": "PTN-NJ-JY-ACC-07",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-JY-ACC-07",
+          "targetResourceId": "UPF-NJ-MEC-02",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5707",
+          "capacity_gbps": 20,
+          "observed_utilization_pct": 46
+        },
+        {
+          "sourceResourceId": "UPF-NJ-MEC-02",
+          "targetResourceId": "DN-NJ-EDGE-01",
+          "type": "n6_path",
+          "status": "congested",
+          "service_vlan": "5707",
+          "capacity_gbps": 40,
+          "observed_utilization_pct": 94,
+          "description": "N6/GTP-U user-plane queue congestion for enterprise slice"
+        },
+        {
+          "sourceResourceId": "NJ-YH-009-5G-01",
+          "targetResourceId": "gNB-NJ-YH-009",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-YH-009",
+          "targetResourceId": "DU-NJ-YH-009",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-YH-009",
+          "targetResourceId": "PTN-NJ-YH-ACC-09",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-YH-ACC-09",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5909",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 36
+        },
+        {
+          "sourceResourceId": "NJ-PK-008-5G-01",
+          "targetResourceId": "gNB-NJ-PK-008",
+          "type": "ran_cell_state",
+          "status": "down",
+          "description": "RAN cell unavailable while service-impacting alarms are suppressed"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-PK-008",
+          "targetResourceId": "DU-NJ-PK-008",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-PK-008",
+          "targetResourceId": "PTN-NJ-PK-ACC-08",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-PK-ACC-08",
+          "targetResourceId": "UPF-NJ-MEC-01",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5808",
+          "capacity_gbps": 10,
+          "observed_utilization_pct": 38
+        },
+        {
+          "sourceResourceId": "NJ-JY-010-5G-01",
+          "targetResourceId": "gNB-NJ-JY-010",
+          "type": "served_by",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "gNB-NJ-JY-010",
+          "targetResourceId": "DU-NJ-JY-010",
+          "type": "cu_du",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "DU-NJ-JY-010",
+          "targetResourceId": "PTN-NJ-JY-ACC-10",
+          "type": "fronthaul_backhaul",
+          "status": "normal"
+        },
+        {
+          "sourceResourceId": "PTN-NJ-JY-ACC-10",
+          "targetResourceId": "UPF-NJ-MEC-03",
+          "type": "n3_path",
+          "status": "normal",
+          "service_vlan": "5710",
+          "capacity_gbps": 20,
+          "observed_utilization_pct": 48
+        },
+        {
+          "sourceResourceId": "UPF-NJ-MEC-03",
+          "targetResourceId": "DN-NJ-EDGE-01",
+          "type": "n6_path",
+          "status": "congested",
+          "service_vlan": "5710",
+          "capacity_gbps": 40,
+          "observed_utilization_pct": 91,
+          "description": "N6/GTP-U latency jitter for platinum enterprise private-network slice"
+        }
+      ],
+      "serviceChains": [
+        {
+          "cellObjectId": "NJ-GL-001-5G-01",
+          "service": "5G eMBB",
+          "service_vlan": "5101",
+          "path": [
+            "NJ-GL-001-5G-01",
+            "gNB-NJ-GL-001",
+            "DU-NJ-GL-001",
+            "PTN-NJ-GL-ACC-01",
+            "PTN-NJ-GL-AGG-01",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-GL-002-5G-01",
+          "service": "5G eMBB",
+          "service_vlan": "5102",
+          "path": [
+            "NJ-GL-002-5G-01",
+            "gNB-NJ-GL-002",
+            "DU-NJ-GL-002",
+            "PTN-NJ-GL-ACC-02",
+            "PTN-NJ-GL-AGG-01",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-XW-003-5G-02",
+          "service": "5G mobility",
+          "service_vlan": "5302",
+          "path": [
+            "NJ-XW-003-5G-02",
+            "gNB-NJ-XW-003",
+            "DU-NJ-XW-003",
+            "PTN-NJ-XW-ACC-03",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-QH-004-5G-03",
+          "service": "5G mobility",
+          "service_vlan": "5403",
+          "path": [
+            "NJ-QH-004-5G-03",
+            "gNB-NJ-QH-004",
+            "DU-NJ-QH-004",
+            "PTN-NJ-QH-ACC-04",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-JN-005-5G-01",
+          "service": "5G event assurance",
+          "service_vlan": "5501",
+          "path": [
+            "NJ-JN-005-5G-01",
+            "gNB-NJ-JN-005",
+            "DU-NJ-JN-005",
+            "PTN-NJ-JN-ACC-05",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-GL-006-5G-02",
+          "service": "5G eMBB",
+          "service_vlan": "5206",
+          "path": [
+            "NJ-GL-006-5G-02",
+            "gNB-NJ-GL-006",
+            "DU-NJ-GL-006",
+            "PTN-NJ-GL-ACC-06",
+            "PTN-NJ-GL-AGG-02",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-GL-007-5G-01",
+          "service": "5G eMBB",
+          "service_vlan": "5206",
+          "path": [
+            "NJ-GL-007-5G-01",
+            "PTN-NJ-GL-AGG-02",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-JY-007-5G-01",
+          "service": "5G enterprise slice",
+          "service_vlan": "5707",
+          "path": [
+            "NJ-JY-007-5G-01",
+            "gNB-NJ-JY-007",
+            "DU-NJ-JY-007",
+            "PTN-NJ-JY-ACC-07",
+            "UPF-NJ-MEC-02",
+            "DN-NJ-EDGE-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-YH-009-5G-01",
+          "service": "5G eMBB",
+          "service_vlan": "5909",
+          "path": [
+            "NJ-YH-009-5G-01",
+            "gNB-NJ-YH-009",
+            "DU-NJ-YH-009",
+            "PTN-NJ-YH-ACC-09",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-PK-008-5G-01",
+          "service": "5G residential broadband",
+          "service_vlan": "5808",
+          "path": [
+            "NJ-PK-008-5G-01",
+            "gNB-NJ-PK-008",
+            "DU-NJ-PK-008",
+            "PTN-NJ-PK-ACC-08",
+            "UPF-NJ-MEC-01"
+          ]
+        },
+        {
+          "cellObjectId": "NJ-JY-010-5G-01",
+          "service": "5G enterprise private network",
+          "service_vlan": "5710",
+          "path": [
+            "NJ-JY-010-5G-01",
+            "gNB-NJ-JY-010",
+            "DU-NJ-JY-010",
+            "PTN-NJ-JY-ACC-10",
+            "UPF-NJ-MEC-03",
+            "DN-NJ-EDGE-01"
+          ]
+        }
+      ]
+    },
+    "objects": {},
+    "metadata": {
+      "dataset": "network_topology",
+      "version": "1.0",
+      "scenario_id": "CASE-5G-SPEED-DROP-001",
+      "description": "Synthetic RAN and transport topology for a 5G site."
+    }
+  }
+}

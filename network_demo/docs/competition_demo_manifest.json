@@ -1,0 +1,267 @@
+{
+  "status": "ok",
+  "scenario_id": "CASE-5G-SPEED-DROP-001",
+  "incident": {
+    "incident_id": null,
+    "cell_id": "NJ-GL-001-5G-01",
+    "site_id": "NJ-GL-001",
+    "ne_id": "PTN-NJ-GL-AGG-01",
+    "incident_time": "2026-06-17 10:00:00",
+    "window": [
+      "2026-06-17 09:30:00",
+      "2026-06-17 10:30:00"
+    ],
+    "input_metadata": {}
+  },
+  "runtime_overrides": {
+    "NETWORK_DEMO_RECEIPT_MODE": "replay_json"
+  },
+  "artifacts": {
+    "markdown_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_report.md",
+    "json_report": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_report.json",
+    "html_dashboard": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_dashboard.html",
+    "replay_trace": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\replay_trace.json",
+    "manifest_json": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_demo_manifest.json"
+  },
+  "primary_root_cause": {
+    "root_cause": "传输汇聚链路拥塞，诱因为临时流量迁移/割接变更",
+    "confidence": 0.8653,
+    "evidence_strength": "strong"
+  },
+  "business_impact": {
+    "affected_users": 630,
+    "business_priority": "P1",
+    "sla_risk": 1.0,
+    "mttr_saved_minutes": 40
+  },
+  "noc_handoff": {
+    "work_orders": 4,
+    "approvals": 1,
+    "manual_dispatch": 1,
+    "dry_run": 3,
+    "verification_points": 9,
+    "submission_mode": "local_json",
+    "submission_status": "ok",
+    "submitted_count": 20,
+    "failed_count": 0
+  },
+  "verification_closeout": {
+    "present": true,
+    "verification_results": 9,
+    "ticket_closeout_actions": 4,
+    "audit_packet_update_ready": true,
+    "closeout_state": "pending_manual_owner_execution",
+    "ready_for_auto_closure": false
+  },
+  "noc_receipt": {
+    "status": "applied",
+    "mode": "replay_json",
+    "applied_count": 14,
+    "post_receipt_closeout_state": "close_ready",
+    "ready_for_ticket_closure": true,
+    "verification_pass_count": 9,
+    "ticket_close_ready_count": 4
+  },
+  "operational_guardrails": {
+    "status": "ready_for_noc_review",
+    "human_takeover_required": true,
+    "triggered_hard_stop_count": 2,
+    "hard_stop_count": 8,
+    "diagnosis_ready": true,
+    "operator_evidence_ready": false,
+    "external_submission_allowed": false,
+    "auto_execution_allowed": false,
+    "ticket_closure_allowed": true
+  },
+  "incident_evidence_graph": {
+    "status": "ready",
+    "schema_version": "incident_evidence_graph.v1",
+    "node_count": 77,
+    "edge_count": 152,
+    "domain_count": 15,
+    "root_cause_count": 7,
+    "action_count": 4,
+    "work_order_count": 4,
+    "verification_count": 9,
+    "counter_evidence_edge_count": 28,
+    "closed_loop_ready": true,
+    "rca_explainability_ready": true,
+    "receipt_reconciliation_ready": true,
+    "operator_evidence_required_for_production": true
+  },
+  "tool_inventory": {
+    "network_kpi_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_kpi",
+        "compare_baseline",
+        "detect_kpi_anomaly",
+        "rank_degraded_cells",
+        "summarize_kpi_window"
+      ],
+      "elapsed_ms": 2323.51
+    },
+    "network_alarm_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_active_alarms",
+        "query_alarm_history",
+        "build_alarm_timeline",
+        "correlate_alarms",
+        "get_alarm_rules"
+      ],
+      "elapsed_ms": 2007.94
+    },
+    "network_topology_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_cell_topology",
+        "query_service_chain",
+        "query_ne_dependency",
+        "find_impacted_services",
+        "find_degraded_paths"
+      ],
+      "elapsed_ms": 2030.98
+    },
+    "network_config_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_config_snapshots",
+        "diff_config_snapshots",
+        "query_change_records",
+        "identify_risky_changes",
+        "correlate_changes_with_incident"
+      ],
+      "elapsed_ms": 2056.04
+    },
+    "network_ticket_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "query_tickets",
+        "query_complaints",
+        "correlate_tickets_with_incident",
+        "generate_dispatch_actions",
+        "suggest_recovery_verification"
+      ],
+      "elapsed_ms": 2119.13
+    },
+    "network_knowledge_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "retrieve_similar_fault_cases",
+        "query_fault_playbook",
+        "explain_diagnosis_rule",
+        "recommend_next_probe",
+        "summarize_case_lessons"
+      ],
+      "elapsed_ms": 2164.19
+    },
+    "network_impact_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "estimate_affected_users",
+        "estimate_sla_risk",
+        "rank_business_priority",
+        "estimate_mttr_saving",
+        "generate_customer_statement"
+      ],
+      "elapsed_ms": 2188.69
+    },
+    "network_policy_mcp": {
+      "tool_count": 5,
+      "tools": [
+        "list_action_policies",
+        "classify_action",
+        "govern_closed_loop_actions",
+        "check_maintenance_window",
+        "build_audit_requirements"
+      ],
+      "elapsed_ms": 2891.1
+    },
+    "network_causal_mcp": {
+      "tool_count": 7,
+      "tools": [
+        "build_temporal_causal_graph",
+        "rank_root_causes_tcegr",
+        "run_counterfactual_ablation",
+        "recommend_next_probes",
+        "recommend_active_evidence_probes",
+        "compare_with_baseline_scoring",
+        "recommend_action_frontier"
+      ],
+      "elapsed_ms": 2877.36
+    }
+  },
+  "scorecard_snapshot": {
+    "status": "ok",
+    "scenario_count": 10,
+    "accuracy": {
+      "top1_pass_count": 10,
+      "top1_accuracy": 1.0,
+      "top3_pass_count": 10,
+      "top3_accuracy": 1.0
+    },
+    "incident_evidence_graph": {
+      "ready_count": 10,
+      "ready_rate": 1.0,
+      "closed_loop_ready_count": 10,
+      "closed_loop_ready_rate": 1.0,
+      "rca_explainability_ready_count": 10,
+      "rca_explainability_ready_rate": 1.0,
+      "receipt_reconciliation_ready_count": 0,
+      "receipt_reconciliation_ready_rate": 0.0,
+      "avg_node_count": 79.7,
+      "avg_edge_count": 156.3,
+      "avg_domain_count": 15.0,
+      "avg_counter_evidence_edge_count": 30.0,
+      "operator_evidence_required_for_production_count": 10
+    },
+    "closed_loop_governance": {
+      "closed_loop_complete_count": 10,
+      "closed_loop_complete_rate": 1.0,
+      "action_governance_pass_count": 10,
+      "action_governance_pass_rate": 1.0,
+      "audit_chain_pass_count": 10,
+      "audit_chain_pass_rate": 1.0,
+      "safety_policy_violations": 0,
+      "noc_handoff_pass_count": 10,
+      "noc_handoff_pass_rate": 1.0,
+      "handoff_submission_pass_count": 10,
+      "handoff_submission_pass_rate": 1.0,
+      "handoff_submitted_total": 201,
+      "handoff_failed_total": 0,
+      "verification_closeout_pass_count": 10,
+      "verification_closeout_pass_rate": 1.0,
+      "verification_result_total": 98,
+      "ticket_closeout_action_total": 40,
+      "customer_update_ready_count": 10,
+      "customer_update_ready_rate": 1.0,
+      "audit_packet_ready_count": 10,
+      "audit_packet_ready_rate": 1.0,
+      "audit_packet_update_pass_count": 10,
+      "audit_packet_update_pass_rate": 1.0,
+      "work_order_total": 40,
+      "approval_request_total": 15,
+      "manual_dispatch_total": 4,
+      "automation_dry_run_total": 24,
+      "verification_plan_total": 98,
+      "operational_guardrails_pass_count": 10,
+      "operational_guardrails_pass_rate": 1.0,
+      "guardrail_diagnosis_ready_count": 3,
+      "guardrail_human_takeover_required_count": 10,
+      "guardrail_triggered_hard_stop_total": 46,
+      "guardrail_hard_stop_total": 80,
+      "guardrail_external_submission_allowed_count": 0,
+      "guardrail_auto_execution_allowed_count": 0,
+      "guardrail_ticket_closure_allowed_count": 0
+    },
+    "business_value": {
+      "business_value_complete_count": 10,
+      "business_value_complete_rate": 1.0,
+      "p1_scenario_count": 5,
+      "affected_users_total": 4771,
+      "avg_sla_risk": 0.83,
+      "mttr_saved_minutes_total": 346
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "status": "ok",
+  "case_count": 4,
+  "checks": {
+    "ready_case_passes": true,
+    "ready_case_all_rows_ready": true,
+    "missing_dataset_blocks": true,
+    "redaction_leak_blocks": true,
+    "quality_warning_blocks": true,
+    "evidence_boundary_declared": true
+  },
+  "cases": [
+    {
+      "name": "ready_sanitized_operator_samples",
+      "matrix_status": "ready",
+      "production_sample_ready": true,
+      "go_no_go": {
+        "sample_coverage_ready": true,
+        "field_mapping_ready": true,
+        "contract_ready": true,
+        "redaction_ready": true,
+        "quality_ready": true,
+        "production_sample_ready": true
+      },
+      "summary": {
+        "dataset_count": 8,
+        "present_count": 8,
+        "missing_count": 0,
+        "ready_count": 8,
+        "blocked_count": 0,
+        "failure_categories": {},
+        "warning_categories": {
+          "unmapped_vendor_field": 8
+        },
+        "profile_warnings": 0,
+        "contract_warnings": 0,
+        "redaction_findings": 0
+      },
+      "next_best_action": "Proceed to strict production readiness gate with profile and NOC receipt evidence."
+    },
+    {
+      "name": "missing_dataset_blocks_go_no_go",
+      "matrix_status": "waiting_for_operator_samples",
+      "production_sample_ready": false,
+      "go_no_go": {
+        "sample_coverage_ready": false,
+        "field_mapping_ready": false,
+        "contract_ready": false,
+        "redaction_ready": true,
+        "quality_ready": false,
+        "production_sample_ready": false
+      },
+      "summary": {
+        "dataset_count": 8,
+        "present_count": 7,
+        "missing_count": 1,
+        "ready_count": 7,
+        "blocked_count": 1,
+        "failure_categories": {
+          "missing_file": 1,
+          "mapping_profile_unmatched": 1
+        },
+        "warning_categories": {
+          "unmapped_vendor_field": 7
+        },
+        "profile_warnings": 0,
+        "contract_warnings": 0,
+        "redaction_findings": 0
+      },
+      "missing_files": [
+        "kpi_samples.json"
+      ],
+      "blocked_rows": [
+        {
+          "dataset": "kpi_samples",
+          "file": "kpi_samples.json",
+          "sample_present": false,
+          "sample_path": null,
+          "profile_status": "failed",
+          "contract_status": "failed",
+          "redaction_status": "ok",
+          "quality_summary": {},
+          "quality_open_items": [
+            "sample_file_missing",
+            "profile_mapping_failed",
+            "contract_check_failed",
+            "contract_failure_categories",
+            "mapping_profile_unmatched"
+          ],
+          "failure_categories": [
+            "missing_file",
+            "mapping_profile_unmatched"
+          ],
+          "warning_categories": [],
+          "ready": false,
+          "next_action": "Add the sanitized operator sample file for this dataset."
+        }
+      ],
+      "next_best_action": "Collect all required sanitized operator sample files before pilot go/no-go."
+    },
+    {
+      "name": "redaction_leak_blocks_go_no_go",
+      "matrix_status": "blocked",
+      "production_sample_ready": false,
+      "go_no_go": {
+        "sample_coverage_ready": true,
+        "field_mapping_ready": true,
+        "contract_ready": false,
+        "redaction_ready": false,
+        "quality_ready": false,
+        "production_sample_ready": false
+      },
+      "summary": {
+        "dataset_count": 8,
+        "present_count": 8,
+        "missing_count": 0,
+        "ready_count": 0,
+        "blocked_count": 8,
+        "failure_categories": {
+          "redaction_leak": 8
+        },
+        "warning_categories": {
+          "unmapped_vendor_field": 8
+        },
+        "profile_warnings": 0,
+        "contract_warnings": 0,
+        "redaction_findings": 3
+      },
+      "redaction": {
+        "status": "failed",
+        "finding_count": 3
+      },
+      "next_best_action": "Fix sample redaction findings before field mapping can support production evidence."
+    },
+    {
+      "name": "quality_warning_blocks_go_no_go",
+      "matrix_status": "blocked",
+      "production_sample_ready": false,
+      "go_no_go": {
+        "sample_coverage_ready": true,
+        "field_mapping_ready": false,
+        "contract_ready": true,
+        "redaction_ready": true,
+        "quality_ready": false,
+        "production_sample_ready": false
+      },
+      "summary": {
+        "dataset_count": 8,
+        "present_count": 8,
+        "missing_count": 0,
+        "ready_count": 7,
+        "blocked_count": 1,
+        "failure_categories": {
+          "duplicate_record": 1,
+          "out_of_order_timestamp": 1
+        },
+        "warning_categories": {
+          "unmapped_vendor_field": 8,
+          "profile_quality_warning": 1
+        },
+        "profile_warnings": 2,
+        "contract_warnings": 0,
+        "redaction_findings": 0
+      },
+      "profile_quality_summary": {
+        "page_conflicts": 0,
+        "duplicate_records": 1,
+        "out_of_order_timestamps": 1,
+        "invalid_timestamps": 0,
+        "non_object_records": 0,
+        "mapping_profile_unmatched": []
+      },
+      "next_best_action": "Fix operator field mapping profile and sample quality warnings."
+    }
+  ]
+}

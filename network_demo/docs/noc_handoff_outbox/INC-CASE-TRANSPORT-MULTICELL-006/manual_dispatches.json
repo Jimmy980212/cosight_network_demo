@@ -1,0 +1,10 @@
+[
+  {
+    "dispatch_id": "DISP-CASE-TRANSPORT-MULTICELL-006-02",
+    "work_order_id": "WO-CASE-TRANSPORT-MULTICELL-006-02",
+    "owner": "传输专业",
+    "target": "PTN-NJ-GL-AGG-02",
+    "status": "blocked_for_manual_review",
+    "bridge_instruction": "仅生成派单与审批材料，智能体不得自动执行该动作。"
+  }
+]

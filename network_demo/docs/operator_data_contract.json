@@ -1,0 +1,1638 @@
+{
+  "status": "ok",
+  "schema_version": "1.0",
+  "dataset_count": 8,
+  "required_sample_files": [
+    "kpi_samples.json",
+    "alarm_events.json",
+    "topology.json",
+    "config_snapshots.json",
+    "tickets.json",
+    "fault_cases.json",
+    "business_impact.json",
+    "action_policy.json"
+  ],
+  "data_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data",
+  "field_mapping_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\adapters\\vendor_field_mappings.json",
+  "datasets": [
+    {
+      "file": "kpi_samples.json",
+      "dataset": "kpi_samples",
+      "source_hint": "OSS/NMS performance KPI platform",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\kpi_samples.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "baselines",
+          "record_count": 10,
+          "required_fields": [
+            {
+              "path": "backhaul_latency_ms",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "cqi_avg",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "dl_throughput_mbps",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "drop_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "handover_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "packet_loss_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "prb_utilization_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "rrc_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "rsrp_avg_dbm",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "sinr_avg_db",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "ul_throughput_mbps",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "window",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "core_latency_ms",
+              "types": [
+                "number"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "pdu_session_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "upf_cpu_utilization_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 2
+            }
+          ]
+        },
+        {
+          "name": "records",
+          "record_count": 37,
+          "required_fields": [
+            {
+              "path": "active_users",
+              "types": [
+                "integer"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "backhaul_latency_ms",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "cell_name",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "city",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "cqi_avg",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "district",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "dl_throughput_mbps",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "drop_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "handover_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "packet_loss_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "prb_utilization_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "rrc_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "rsrp_avg_dbm",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "sinr_avg_db",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "site_id",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "timestamp",
+              "types": [
+                "string"
+              ],
+              "presence": 37
+            },
+            {
+              "path": "ul_throughput_mbps",
+              "types": [
+                "number"
+              ],
+              "presence": 37
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "core_latency_ms",
+              "types": [
+                "number"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "pdu_session_success_rate_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "upf_cpu_utilization_pct",
+              "types": [
+                "number"
+              ],
+              "presence": 7
+            }
+          ]
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "records": {
+            "path": "result.tables.kpiRecords",
+            "copy_unmapped": true,
+            "field_map": {
+              "timestamp": "sampleTime",
+              "cell_id": "cellObjectId",
+              "site_id": "siteObjectId"
+            }
+          },
+          "baselines": {
+            "path": "result.tables.kpiBaselines",
+            "copy_unmapped": true,
+            "field_map": {
+              "cell_id": "cellObjectId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "alarm_events.json",
+      "dataset": "alarm_events",
+      "source_hint": "alarm or event management platform",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\alarm_events.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "correlation_rules",
+          "record_count": 6,
+          "required_fields": [
+            {
+              "path": "name",
+              "types": [
+                "string"
+              ],
+              "presence": 6
+            },
+            {
+              "path": "primary_alarm_names",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 6
+            },
+            {
+              "path": "reason",
+              "types": [
+                "string"
+              ],
+              "presence": 6
+            },
+            {
+              "path": "rule_id",
+              "types": [
+                "string"
+              ],
+              "presence": 6
+            },
+            {
+              "path": "secondary_alarm_names",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 6
+            }
+          ],
+          "optional_fields": []
+        },
+        {
+          "name": "records",
+          "record_count": 25,
+          "required_fields": [
+            {
+              "path": "alarm_id",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "alarm_name",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "cell_id",
+              "types": [
+                "null",
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "clear_time",
+              "types": [
+                "null",
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "domain",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "ne_id",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "probable_cause",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "severity",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "site_id",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "status",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            },
+            {
+              "path": "timestamp",
+              "types": [
+                "string"
+              ],
+              "presence": 25
+            }
+          ],
+          "optional_fields": []
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "records": {
+            "path": "result.tables.activeAlarms",
+            "copy_unmapped": true,
+            "field_map": {
+              "alarm_id": "alarmObjectId",
+              "timestamp": "eventTime",
+              "clear_time": "clearTime",
+              "ne_id": "managedElementId",
+              "site_id": "siteObjectId",
+              "cell_id": "cellObjectId"
+            }
+          },
+          "correlation_rules": {
+            "path": "result.tables.correlationRules",
+            "copy_unmapped": true,
+            "field_map": {
+              "rule_id": "correlationRuleId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "topology.json",
+      "dataset": "topology",
+      "source_hint": "CMDB, topology inventory, or network inventory",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\topology.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "links",
+          "record_count": 49,
+          "required_fields": [
+            {
+              "path": "source",
+              "types": [
+                "string"
+              ],
+              "presence": 49
+            },
+            {
+              "path": "status",
+              "types": [
+                "string"
+              ],
+              "presence": 49
+            },
+            {
+              "path": "target",
+              "types": [
+                "string"
+              ],
+              "presence": 49
+            },
+            {
+              "path": "type",
+              "types": [
+                "string"
+              ],
+              "presence": 49
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "capacity_gbps",
+              "types": [
+                "integer"
+              ],
+              "presence": 14
+            },
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 3
+            },
+            {
+              "path": "note",
+              "types": [
+                "string"
+              ],
+              "presence": 1
+            },
+            {
+              "path": "observed_utilization_pct",
+              "types": [
+                "integer"
+              ],
+              "presence": 14
+            },
+            {
+              "path": "service_vlan",
+              "types": [
+                "string"
+              ],
+              "presence": 14
+            }
+          ]
+        },
+        {
+          "name": "nodes",
+          "record_count": 47,
+          "required_fields": [
+            {
+              "path": "id",
+              "types": [
+                "string"
+              ],
+              "presence": 47
+            },
+            {
+              "path": "name",
+              "types": [
+                "string"
+              ],
+              "presence": 47
+            },
+            {
+              "path": "type",
+              "types": [
+                "string"
+              ],
+              "presence": 47
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "azimuth",
+              "types": [
+                "integer"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "band",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "bandwidth_mhz",
+              "types": [
+                "integer"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "city",
+              "types": [
+                "string"
+              ],
+              "presence": 23
+            },
+            {
+              "path": "district",
+              "types": [
+                "string"
+              ],
+              "presence": 23
+            },
+            {
+              "path": "site_id",
+              "types": [
+                "string"
+              ],
+              "presence": 46
+            },
+            {
+              "path": "vendor",
+              "types": [
+                "string"
+              ],
+              "presence": 21
+            }
+          ]
+        },
+        {
+          "name": "service_chains",
+          "record_count": 11,
+          "required_fields": [
+            {
+              "path": "cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 11
+            },
+            {
+              "path": "path",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 11
+            },
+            {
+              "path": "service",
+              "types": [
+                "string"
+              ],
+              "presence": 11
+            },
+            {
+              "path": "service_vlan",
+              "types": [
+                "string"
+              ],
+              "presence": 11
+            }
+          ],
+          "optional_fields": []
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "nodes": {
+            "path": "result.tables.cmdbNodes",
+            "copy_unmapped": true,
+            "field_map": {
+              "id": "resourceId"
+            }
+          },
+          "links": {
+            "path": "result.tables.cmdbLinks",
+            "copy_unmapped": true,
+            "field_map": {
+              "source": "sourceResourceId",
+              "target": "targetResourceId"
+            }
+          },
+          "service_chains": {
+            "path": "result.tables.serviceChains",
+            "copy_unmapped": true,
+            "field_map": {
+              "cell_id": "cellObjectId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "config_snapshots.json",
+      "dataset": "config_snapshots",
+      "source_hint": "configuration, change, or parameter management platform",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\config_snapshots.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "change_records",
+          "record_count": 7,
+          "required_fields": [
+            {
+              "path": "change_id",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "domain",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "expected_impact",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "ne_id",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "risk_level",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "status",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "timestamp",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            },
+            {
+              "path": "title",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            }
+          ],
+          "optional_fields": []
+        },
+        {
+          "name": "snapshots",
+          "record_count": 19,
+          "required_fields": [
+            {
+              "path": "cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 19
+            },
+            {
+              "path": "ne_id",
+              "types": [
+                "string"
+              ],
+              "presence": 19
+            },
+            {
+              "path": "parameters",
+              "types": [
+                "object"
+              ],
+              "presence": 19
+            },
+            {
+              "path": "snapshot_id",
+              "types": [
+                "string"
+              ],
+              "presence": 19
+            },
+            {
+              "path": "timestamp",
+              "types": [
+                "string"
+              ],
+              "presence": 19
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "parameters.a3_offset_db",
+              "types": [
+                "integer"
+              ],
+              "presence": 5
+            },
+            {
+              "path": "parameters.alarm_escalation_profile",
+              "types": [
+                "string"
+              ],
+              "presence": 3
+            },
+            {
+              "path": "parameters.cell_admin_state",
+              "types": [
+                "string"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.cell_oper_state",
+              "types": [
+                "string"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.dl_power_dbm",
+              "types": [
+                "integer"
+              ],
+              "presence": 13
+            },
+            {
+              "path": "parameters.gtp_u_queue_limit",
+              "types": [
+                "integer"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "parameters.handover_margin_db",
+              "types": [
+                "integer"
+              ],
+              "presence": 13
+            },
+            {
+              "path": "parameters.heartbeat_alarm_enabled",
+              "types": [
+                "boolean"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.load_balance_switch",
+              "types": [
+                "string"
+              ],
+              "presence": 1
+            },
+            {
+              "path": "parameters.max_active_users",
+              "types": [
+                "integer"
+              ],
+              "presence": 14
+            },
+            {
+              "path": "parameters.n6_qos_profile",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "parameters.neighbor_cells",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.nr_bandwidth_mhz",
+              "types": [
+                "integer"
+              ],
+              "presence": 12
+            },
+            {
+              "path": "parameters.qci_9_weight",
+              "types": [
+                "integer"
+              ],
+              "presence": 12
+            },
+            {
+              "path": "parameters.qos_meter",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "parameters.rrc_admission_control",
+              "types": [
+                "string"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.scheduler_mode",
+              "types": [
+                "string"
+              ],
+              "presence": 12
+            },
+            {
+              "path": "parameters.session_shard",
+              "types": [
+                "string"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.sla_jitter_guard_ms",
+              "types": [
+                "integer"
+              ],
+              "presence": 2
+            },
+            {
+              "path": "parameters.ssb_power_dbm",
+              "types": [
+                "integer"
+              ],
+              "presence": 1
+            },
+            {
+              "path": "parameters.time_to_trigger_ms",
+              "types": [
+                "integer"
+              ],
+              "presence": 5
+            },
+            {
+              "path": "parameters.upf_selection_policy",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            }
+          ]
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "snapshots": {
+            "path": "result.tables.configSnapshots",
+            "copy_unmapped": true,
+            "field_map": {
+              "snapshot_id": "snapshotObjectId",
+              "timestamp": "sampleTime",
+              "ne_id": "managedElementId",
+              "cell_id": "cellObjectId"
+            }
+          },
+          "change_records": {
+            "path": "result.tables.changeOrders",
+            "copy_unmapped": true,
+            "field_map": {
+              "change_id": "changeOrderId",
+              "timestamp": "submitTime",
+              "ne_id": "managedElementId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "tickets.json",
+      "dataset": "tickets",
+      "source_hint": "ticket, complaint, or customer-care platform",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\tickets.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "records",
+          "record_count": 18,
+          "required_fields": [
+            {
+              "path": "city",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "created_at",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "district",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "service",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "status",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "ticket_id",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            },
+            {
+              "path": "type",
+              "types": [
+                "string"
+              ],
+              "presence": 18
+            }
+          ],
+          "optional_fields": [
+            {
+              "path": "related_cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 11
+            },
+            {
+              "path": "related_ne_id",
+              "types": [
+                "string"
+              ],
+              "presence": 7
+            }
+          ]
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "records": {
+            "path": "result.tables.workOrders",
+            "copy_unmapped": true,
+            "field_map": {
+              "ticket_id": "workOrderId",
+              "created_at": "createTime",
+              "related_cell_id": "cellObjectId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "fault_cases.json",
+      "dataset": "fault_cases",
+      "source_hint": "fault knowledge base or historical incident repository",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\fault_cases.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "records",
+          "record_count": 10,
+          "required_fields": [
+            {
+              "path": "case_id",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "lessons",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "owner",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "playbook",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "resolution",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "risk_notes",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "rollback",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "root_cause",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "root_cause_category",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "symptoms",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "tags",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "title",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "verification",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 10
+            }
+          ],
+          "optional_fields": []
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          }
+        },
+        "collections": {
+          "records": {
+            "path": "result.tables.knowledgeCases",
+            "copy_unmapped": true,
+            "field_map": {
+              "case_id": "knowledgeCaseId"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "business_impact.json",
+      "dataset": "business_impact",
+      "source_hint": "CRM, SLA, VIP customer, or business-impact platform",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\business_impact.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        },
+        {
+          "path": "root_cause_profiles",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "cell_profiles",
+          "record_count": 10,
+          "required_fields": [
+            {
+              "path": "area_type",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "baseline_active_users",
+              "types": [
+                "integer"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "busy_hour_multiplier",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "cell_id",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "city",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "customer_segment",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "district",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "enterprise_services",
+              "types": [
+                "array",
+                "array[string]"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "sla_profile",
+              "types": [
+                "string"
+              ],
+              "presence": 10
+            },
+            {
+              "path": "vip_user_ratio",
+              "types": [
+                "number"
+              ],
+              "presence": 10
+            }
+          ],
+          "optional_fields": []
+        },
+        {
+          "name": "priority_policy",
+          "record_count": 3,
+          "required_fields": [
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 3
+            },
+            {
+              "path": "min_affected_users",
+              "types": [
+                "integer"
+              ],
+              "presence": 3
+            },
+            {
+              "path": "min_sla_risk",
+              "types": [
+                "number"
+              ],
+              "presence": 3
+            },
+            {
+              "path": "priority",
+              "types": [
+                "string"
+              ],
+              "presence": 3
+            }
+          ],
+          "optional_fields": []
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          },
+          "root_cause_profiles": {
+            "path": "result.objects.rootCauseProfiles"
+          }
+        },
+        "collections": {
+          "cell_profiles": {
+            "path": "result.tables.cellBusinessProfiles",
+            "copy_unmapped": true,
+            "field_map": {
+              "cell_id": "cellObjectId"
+            }
+          },
+          "priority_policy": {
+            "path": "result.tables.priorityPolicies",
+            "copy_unmapped": true,
+            "field_map": {
+              "priority": "priorityCode"
+            }
+          }
+        }
+      }
+    },
+    {
+      "file": "action_policy.json",
+      "dataset": "action_policy",
+      "source_hint": "change policy, risk policy, or automation governance source",
+      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\data\\action_policy.json",
+      "object_fields": [
+        {
+          "path": "metadata",
+          "type": "object"
+        },
+        {
+          "path": "root_cause_policies",
+          "type": "object"
+        }
+      ],
+      "collections": [
+        {
+          "name": "action_type_definitions",
+          "record_count": 4,
+          "required_fields": [
+            {
+              "path": "action_type",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "approval_required",
+              "types": [
+                "boolean"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "automation_allowed",
+              "types": [
+                "boolean"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "default_risk_level",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "description",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            },
+            {
+              "path": "label",
+              "types": [
+                "string"
+              ],
+              "presence": 4
+            }
+          ],
+          "optional_fields": []
+        },
+        {
+          "name": "maintenance_windows",
+          "record_count": 8,
+          "required_fields": [
+            {
+              "path": "allowed_action_types",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "blocked_action_types",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "end_time",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "mode",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "note",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "owner",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "scope",
+              "types": [
+                "array[string]"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "start_time",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            },
+            {
+              "path": "window_id",
+              "types": [
+                "string"
+              ],
+              "presence": 8
+            }
+          ],
+          "optional_fields": []
+        }
+      ],
+      "mapping": {
+        "profile": "mock_vendor_envelope",
+        "objects": {
+          "metadata": {
+            "path": "result.metadata"
+          },
+          "root_cause_policies": {
+            "path": "result.objects.rootCausePolicies"
+          }
+        },
+        "collections": {
+          "action_type_definitions": {
+            "path": "result.tables.actionTypes",
+            "copy_unmapped": true,
+            "field_map": {
+              "action_type": "actionCode"
+            }
+          },
+          "maintenance_windows": {
+            "path": "result.tables.maintenanceWindows",
+            "copy_unmapped": true,
+            "field_map": {
+              "window_id": "maintenanceWindowId"
+            }
+          },
+          "audit_requirements": {
+            "path": "result.tables.auditRequirements",
+            "copy_unmapped": true,
+            "field_map": {}
+          }
+        }
+      }
+    }
+  ],
+  "redaction_requirements": [
+    "No credentials, cookies, tokens, API keys, or secret-like field values.",
+    "No raw private hostnames, raw URLs, IPv4/IPv6 addresses, MAC addresses, mobile numbers, emails, IMSI, IMEI, ICCID, MSISDN, or customer identifiers.",
+    "Use stable synthetic IDs for cells, sites, tickets, customers, and work orders.",
+    "Preserve timestamps, severity, topology relationships, and status fields needed for diagnosis."
+  ],
+  "validation_commands": [
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_data_contract_check.py --sample-dir D:\\secure\\samples\\operator_payloads --mapping-profile mock_vendor_envelope --require-redaction",
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_real_api_profile_check.py --sample-dir D:\\secure\\samples\\operator_payloads --require-external-samples --fail-on-warnings",
+    ".venv\\Scripts\\python.exe -X utf8 network_demo\\evaluation\\run_operator_onboarding_bundle_check.py --bundle-dir D:\\secure\\operator_onboarding_bundle --check-env"
+  ],
+  "acceptance_criteria": [
+    "All required_sample_files are present in the private samples directory.",
+    "Samples pass run_operator_data_contract_check.py with zero missing files and fields.",
+    "Every listed required field is populated or mapped from an operator/vendor field.",
+    "Samples pass redaction scanning with zero findings.",
+    "run_real_api_profile_check.py passes with --require-external-samples --fail-on-warnings.",
+    "run_production_readiness_gate.py passes with --require-sample-dir, --require-endpoint-reachability, --require-receipt-sample, and --require-expert-feedback."
+  ]
+}

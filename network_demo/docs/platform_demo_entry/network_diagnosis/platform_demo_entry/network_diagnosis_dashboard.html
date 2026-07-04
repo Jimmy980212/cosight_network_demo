@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSight-CoPilot 诊断看板</title>
+  <style>
+    body { margin: 0; font-family: Arial, "Microsoft YaHei", sans-serif; color: #17202a; background: #f5f7fa; }
+    header { background: #18324a; color: #fff; padding: 28px 40px; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: 0; }
+    h2 { font-size: 18px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    section { background: #fff; border: 1px solid #d8e0e8; border-radius: 6px; padding: 18px; }
+    .metric { font-size: 26px; font-weight: 700; color: #0f766e; }
+    .label { color: #5f6f82; font-size: 13px; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e4e9ef; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #edf2f7; }
+    ul.flow { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    ul.flow li { border-left: 4px solid #2563eb; background: #f8fafc; padding: 10px 12px; display: grid; gap: 4px; }
+    ul.flow span { color: #607086; font-size: 13px; }
+    .formula { font-family: Consolas, monospace; font-size: 13px; background: #f8fafc; border: 1px solid #d8e0e8; padding: 10px; overflow-wrap: anywhere; }
+    .subtle { color: #607086; font-size: 13px; }
+    .actions li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>NetSight-CoPilot 通信网络智能诊断看板</h1>
+    <div>NJ-GL-001-5G-01 · 2026-06-17 09:30:00 至 2026-06-17 10:30:00</div>
+  </header>
+  <main>
+    <div class="grid">
+      <section><h2>首要根因</h2><div class="metric">传输汇聚链路拥塞，诱因为临时流量迁移/割接变更</div><div class="label">置信度 0.8564</div></section>
+      <section><h2>影响对象</h2><div class="metric">NJ-GL-001</div><div class="label">5G eMBB</div></section>
+      <section><h2>工具覆盖</h2><div class="metric">47</div><div class="label">MCP 工具总数</div></section>
+      <section><h2>影响用户</h2><div class="metric">630</div><div class="label">VIP 约 50 人</div></section>
+      <section><h2>业务优先级</h2><div class="metric">P1</div><div class="label">预计节省 40 分钟 MTTR</div></section>
+      <section><h2>动作治理</h2><div class="metric">1</div><div class="label">需审批动作，自动观察 3 项</div></section>
+      <section><h2>NOC 交接</h2><div class="metric">4</div><div class="label">工单草稿，审批 1 项，验证 9 点</div></section>
+      <section><h2>交接投递</h2><div class="metric">ok</div><div class="label">local_json · submitted 20 · failed 0 · D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\noc_handoff_outbox\INC-CASE-5G-SPEED-DROP-001</div></section>
+      <section><h2>复测关单</h2><div class="metric">pending_manual_owner_execution</div><div class="label">复测 9 项 · 关单 4 项 · audit True</div></section>
+      <section><h2>回执回放</h2><div class="metric">skipped</div><div class="label">applied 0 · closeout not_applied · ready False</div></section>
+      <section><h2>NOC Guardrails</h2><div class="metric">ready_for_noc_review</div><div class="label">takeover True · hard stops 4/8 · external submit False</div></section>
+      <section><h2>Evidence Graph</h2><div class="metric">77</div><div class="label">nodes · edges 152 · domains 15 · RCA explainable True</div></section>
+      <section><h2>数据来源</h2><div class="metric">synthetic</div><div class="label">network_demo_json · action_policy, alarm_events, business_impact, config_snapshots, fault_cases, kpi_samples, tickets, topology · fallback False</div></section>
+    </div>
+    <section>
+      <h2>根因排序</h2>
+      <table><thead><tr><th>根因</th><th>置信度</th><th>证据强度</th><th>处置建议</th></tr></thead><tbody><tr><td>传输汇聚链路拥塞，诱因为临时流量迁移/割接变更</td><td>0.8564</td><td>strong</td><td>优先回滚或重平衡 PTN-NJ-GL-AGG-01 上 VLAN 5101 的临时迁移流量，必要时切换保护路径或扩容。</td></tr>
+<tr><td>无线参数配置异常</td><td>0.6471</td><td>medium</td><td>当前不建议优先改无线参数；仅在传输侧恢复后仍异常时进入参数核查流程。</td></tr>
+<tr><td>无线干扰或无线质量劣化</td><td>0.6211</td><td>medium</td><td>传输侧恢复后复核无线侧；若 KPI 仍异常，再执行负载均衡、干扰排查和邻区参数核查。</td></tr>
+<tr><td>切换参数变更导致移动性指标劣化</td><td>0.6159</td><td>strong</td><td>核查并回滚最近的切换参数调整，重点复核 handover_margin、time-to-trigger、A3 offset 与邻区关系。</td></tr>
+<tr><td>告警抑制导致小区退服漏告警</td><td>0.5624</td><td>medium</td><td>优先恢复标准告警升级和心跳告警策略，保留抑制配置、KPI、拓扑和投诉证据，并派无线维护 owner 复核小区服务状态。</td></tr>
+<tr><td>核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞</td><td>0.4591</td><td>weak</td><td>优先核查 UPF-NJ-MEC-01 的用户面 CPU、N6/GTP-U 队列、PDU 会话成功率和 UPF 到数据网路径，必要时执行容量泄载或策略回退审批。</td></tr>
+<tr><td>误告警或低业务影响，建议观察不升级</td><td>0.1628</td><td>weak</td><td>暂不升级为故障工单或改网处置，保留告警、KPI、拓扑和工单快照，观察 15 分钟并等待复现或用户投诉。</td></tr></tbody></table>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>Counter-Evidence Review</h2>
+      <ul class="flow"><li><strong>传输汇聚链路拥塞，诱因为临时流量迁移/割接变更</strong><span>10 supporting signals, 1 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: No material counter-evidence found after KPI, alarm, topology, config, ticket, and knowledge fusion.</span><span>Next probes: Collect post-remediation packet loss, latency, and throughput for the same service VLAN.; Confirm whether temporary traffic migration or protection switching is still active.</span></li>
+<li><strong>无线参数配置异常</strong><span>3 supporting signals, 1 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: Radio configuration evidence is weaker than KPI, alarm, topology, and ticket correlation.</span><span>Next probes: Keep the last-known-good parameter snapshot available for rollback comparison.; Only enter radio-parameter remediation after the higher-ranked root cause is disproved.</span></li>
+<li><strong>无线干扰或无线质量劣化</strong><span>6 supporting signals, 2 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: Transport path degradation is present, so pure radio interference is demoted.; A mobility-parameter change offers a more direct explanation for handover/drop symptoms.</span><span>Next probes: If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.; Compare SINR/CQI recovery against user complaints after the primary action.</span></li>
+<li><strong>切换参数变更导致移动性指标劣化</strong><span>4 supporting signals, 2 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: No handover or radio-link-failure alarm was correlated in the incident window.; Transport evidence is stronger and explains throughput, packet-loss, and latency together.</span><span>Next probes: Review neighbor relation and handover parameter snapshots if mobility KPIs remain abnormal.; Verify handover success rate over at least two sampling windows after remediation.</span></li>
+<li><strong>告警抑制导致小区退服漏告警</strong><span>4 supporting signals, 1 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: No alarm suppression profile, heartbeat disablement, or suppression event was found.</span><span>Next probes: Restore or verify the standard alarm escalation profile after preserving evidence.; Confirm cell operational state, heartbeat alarm status, RRC success rate, and repeated complaints.</span></li>
+<li><strong>核心网 UPF 用户面时延升高或 N6/GTP-U 拥塞</strong><span>3 supporting signals, 3 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: No core latency, UPF CPU, or PDU session KPI anomaly was observed.; No Core/UPF/N6/GTP-U alarm was correlated in the incident window.; Transport packet-loss or backhaul-latency evidence is stronger than core user-plane evidence.</span><span>Next probes: Collect UPF CPU, N6 queue, GTP-U packet-loss, and PDU session success metrics.; Confirm whether an UPF selection, N6 QoS, or user-plane routing change is active.</span></li>
+<li><strong>误告警或低业务影响，建议观察不升级</strong><span>1 supporting signals, 4 counter-evidence items, 2 follow-up probes.</span><span>Counter-evidence: Material KPI degradation exists, so this should not be handled as a low-impact alarm.; High-severity or multi-domain alarms were correlated with the incident window.; A degraded service-chain path or correlated change record exists.; Customer complaints or matched incident tickets indicate user-visible impact.</span><span>Next probes: Continue short-window KPI and alarm observation before creating owner work orders.; Escalate only if KPI degradation, major/critical alarms, degraded paths, or complaints appear.</span></li></ul>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>T-CEGR Temporal Causal Evidence Graph Reasoner</h2>
+      <p class="formula">score = 0.36*baseline + 0.34*domain_support + 0.09*temporal_alignment + 0.08*topology_prior + 0.06*business_impact - 0.06*counter_evidence - 0.04*evidence_gap - 0.025*action_risk</p>
+      <div class="grid">
+        <section><h2>Causal Graph</h2><div class="metric">53</div><div class="label">nodes 路 124 edges 路 support 72 路 counter 14</div></section>
+        <section><h2>Top1 Confidence</h2><div class="metric">0.8564</div><div class="label">uncertainty 0.1668 路 category transport_congestion</div></section>
+        <section><h2>Counterfactual Ablation</h2><div class="metric">1.0</div><div class="label">top1 stability 路 top3 overlap 0.8333</div></section>
+        <section><h2>Baseline Compare</h2><div class="metric">False</div><div class="label">top1 changed 路 top3 overlap 0.6667</div></section>
+      </div>
+      <div class="grid">
+        <section><h2>Top Evidence Paths</h2><ul class="flow"><li><strong>kpi / supports</strong><span>contribution 0.1716 路 temporal 0.75</span><span>matched KPI metrics: backhaul_latency_ms, dl_throughput_mbps, packet_loss_pct</span></li>
+<li><strong>config / supports</strong><span>contribution 0.1248 路 temporal 1.0</span><span>config/change text similarity scored</span></li>
+<li><strong>topology / supports</strong><span>contribution 0.1088 路 temporal 0.55</span><span>degraded_links=2, category_path_hits=2</span></li>
+<li><strong>knowledge / supports</strong><span>contribution 0.088 路 temporal 0.55</span><span>matched_cases=2, playbooks=2</span></li>
+<li><strong>alarm / supports</strong><span>contribution 0.084 路 temporal 0.9788</span><span>alarm domains={&#x27;RAN&#x27;: 2, &#x27;Transport&#x27;: 2}</span></li>
+<li><strong>ticket / supports</strong><span>contribution 0.0476 路 temporal 1.0</span><span>ticket/complaint count=5</span></li></ul></section>
+        <section><h2>Domain Contribution</h2><table><thead><tr><th>Domain</th><th>Contribution</th></tr></thead><tbody><tr><td>kpi</td><td>0.1716</td></tr>
+<tr><td>config</td><td>0.1248</td></tr>
+<tr><td>topology</td><td>0.1088</td></tr>
+<tr><td>knowledge</td><td>0.088</td></tr>
+<tr><td>alarm</td><td>0.084</td></tr>
+<tr><td>ticket</td><td>0.0476</td></tr>
+<tr><td>business_impact</td><td>0.0287</td></tr>
+<tr><td>guardrails</td><td>0.0148</td></tr>
+<tr><td>verification</td><td>0.0132</td></tr>
+<tr><td>action_governance</td><td>0.0102</td></tr>
+<tr><td>receipt</td><td>0.0009</td></tr></tbody></table></section>
+      </div>
+      <div class="grid">
+        <section><h2>Counterfactual Details</h2><table><thead><tr><th>Removed Domain</th><th>Top1 Stable</th><th>Ablated Top1</th><th>Top3 Overlap</th></tr></thead><tbody><tr><td>kpi</td><td>True</td><td>transport_congestion</td><td>0.6667</td></tr>
+<tr><td>alarm</td><td>True</td><td>transport_congestion</td><td>0.6667</td></tr>
+<tr><td>topology</td><td>True</td><td>transport_congestion</td><td>1.0</td></tr>
+<tr><td>config</td><td>True</td><td>transport_congestion</td><td>1.0</td></tr>
+<tr><td>ticket</td><td>True</td><td>transport_congestion</td><td>1.0</td></tr>
+<tr><td>knowledge</td><td>True</td><td>transport_congestion</td><td>0.6667</td></tr></tbody></table></section>
+        <section><h2>Next Probes</h2><ul class="flow"><li><strong>transport_congestion</strong><span>Collect post-remediation packet loss, latency, and throughput for the same service VLAN.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li>
+<li><strong>transport_congestion</strong><span>Confirm whether temporary traffic migration or protection switching is still active.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li>
+<li><strong>radio_configuration</strong><span>Keep the last-known-good parameter snapshot available for rollback comparison.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li>
+<li><strong>radio_configuration</strong><span>Only enter radio-parameter remediation after the higher-ranked root cause is disproved.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li>
+<li><strong>radio_configuration</strong><span>Retrieve similar historical cases, playbooks, and diagnosis rules.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li>
+<li><strong>radio_interference</strong><span>If transport recovery does not restore KPIs, collect interference sweep and neighbor-cell load.</span><span>Reduce evidence-gap penalty or resolve counter-evidence before NOC action.</span></li></ul><p class="subtle">production_applicable=False</p></section>
+      </div>
+    </section>
+    <div class="grid" style="margin-top:16px;">
+      <section><h2>相似历史案例</h2><ul class="flow"><li><strong>HIST-20260512-003</strong><span>Transport aggregation congestion caused 5G throughput degradation · 相似度 1.0</span></li>
+<li><strong>HIST-20260615-018</strong><span>Shared aggregation traffic migration impacted multiple 5G cells · 相似度 1.0</span></li>
+<li><strong>HIST-20260528-011</strong><span>Radio interference caused CQI/SINR degradation and user throughput drop · 相似度 0.54</span></li></ul></section>
+      <section><h2>推荐处置剧本</h2><div class="label">责任专业 Transport team</div><ol><li>Confirm packet loss, backhaul latency, and service-chain degradation on the aggregation path.</li>
+<li>Check whether traffic migration, maintenance, or protection switching changed the VLAN path.</li>
+<li>Rollback or rebalance temporary traffic migration after preserving alarm, KPI, and link-load snapshots.</li>
+<li>Observe KPI recovery for at least two sampling periods before closing the incident.</li></ol></section>
+    </div>
+    <div class="grid" style="margin-top:16px;">
+      <section><h2>诊断 DAG</h2><ul class="flow"><li><strong>识别受影响对象与时间窗</strong><span>无依赖</span></li>
+<li><strong>KPI 与基线异常分析</strong><span>identify</span></li>
+<li><strong>告警时间线与关联分析</strong><span>identify</span></li>
+<li><strong>拓扑服务链与劣化路径分析</strong><span>identify</span></li>
+<li><strong>配置变更与割接风险分析</strong><span>identify</span></li>
+<li><strong>投诉工单与维护单时间对齐</strong><span>identify</span></li>
+<li><strong>历史案例与处置知识检索</strong><span>kpi, alarm, topology, config, ticket</span></li>
+<li><strong>T-CEGR 时序因果证据图推理与反事实消融</strong><span>knowledge</span></li>
+<li><strong>Active Evidence Probe / EIG 主动取证推荐</strong><span>tcegr, impact</span></li>
+<li><strong>多证据融合根因排序</strong><span>kpi, alarm, topology, config, ticket, knowledge, tcegr</span></li>
+<li><strong>业务影响与 SLA 风险评估</strong><span>rca</span></li>
+<li><strong>生成处置、回退与验证方案</strong><span>rca, impact, active_probe</span></li>
+<li><strong>动作治理与审批边界校验</strong><span>action</span></li>
+<li><strong>Decision Frontier 多目标动作排序</strong><span>governance</span></li>
+<li><strong>生成 NOC 工单、审批与验证交接包</strong><span>decision_frontier</span></li>
+<li><strong>生成闭环报告与演示看板</strong><span>handoff</span></li></ul></section>
+      <section><h2>多角色协同</h2><ul class="flow"><li><strong>NOC Planner · ok</strong><span>DAG: identify · tools: internal · calls: 0</span><span>生成通信网络诊断 DAG，并定义并行取证、RCA、治理、交接和报告节点。</span></li>
+<li><strong>Evidence Collector · ok</strong><span>DAG: kpi, alarm, topology, config, ticket · tools: network_kpi_mcp, network_alarm_mcp, network_topology_mcp, network_config_mcp, network_ticket_mcp · calls: 17</span><span>并行采集 KPI、告警、拓扑、配置、工单/投诉证据并保留来源元数据。</span></li>
+<li><strong>Knowledge Retriever · ok</strong><span>DAG: knowledge · tools: network_knowledge_mcp · calls: 5</span><span>检索历史案例、处置剧本、诊断规则和下一步 probe 建议。</span></li>
+<li><strong>T-CEGR Temporal Causal Evidence Graph Reasoner · ok</strong><span>DAG: tcegr, rca · tools: network_causal_mcp · calls: 5</span><span>Builds a typed temporal causal evidence graph, ranks RCA candidates, runs counterfactual ablation, and recommends next probes.</span></li>
+<li><strong>Active Evidence Probe / EIG Planner · ok</strong><span>DAG: active_probe · tools: network_causal_mcp · calls: 5</span><span>Ranks next MCP evidence calls by expected information gain, uncertainty reduction, business risk, and probe cost.</span></li>
+<li><strong>RCA Analyst · ok</strong><span>DAG: rca · tools: internal · calls: 0</span><span>输出首要根因 `传输汇聚链路拥塞，诱因为临时流量迁移/割接变更`，并给出候选排序、反证和置信度。</span></li>
+<li><strong>Business Impact Analyst · ok</strong><span>DAG: impact · tools: network_impact_mcp · calls: 5</span><span>量化影响用户、SLA 风险、业务优先级、MTTR 节省和客户沟通口径。</span></li>
+<li><strong>Action Governor · ok</strong><span>DAG: action, governance · tools: network_policy_mcp · calls: 1</span><span>校验动作风险、审批边界、维护窗口、回退前置条件和审计要求。</span></li>
+<li><strong>Decision Frontier Optimizer · ok</strong><span>DAG: decision_frontier · tools: network_causal_mcp · calls: 5</span><span>Ranks governed actions with Pareto objectives over confidence, SLA risk, action risk, reversibility, approval cost, evidence gaps, and false-dispatch risk.</span></li>
+<li><strong>NOC Handoff Coordinator · ok</strong><span>DAG: handoff · tools: internal · calls: 0</span><span>生成并提交工单草稿、审批请求、人工派单、客户说明、验证计划和审计包。</span></li>
+<li><strong>Verification Closeout Coordinator · ok</strong><span>DAG: handoff, report · tools: internal · calls: 0</span><span>生成处置后复测任务、关单条件、owner 确认要求和审计回写摘要。</span></li>
+<li><strong>NOC Receipt Reconciler · skipped</strong><span>DAG: handoff, report · tools: internal · calls: 0</span><span>接收或回放外部工单、审批、执行和复测回执，推进 closeout 状态。</span></li>
+<li><strong>Report Writer · ok</strong><span>DAG: report · tools: internal · calls: 0</span><span>汇总结构化 JSON、Markdown 报告、HTML 看板、trace 和 scorecard 所需指标。</span></li></ul></section>
+    </div>
+    <section>
+      <h2>闭环动作与安全边界</h2>
+      <p>仅允许观察类动作自动化；涉及回滚、重路由、参数变更、现场操作的动作必须走 owner 确认、审批或人工执行。</p>
+      <ol class="actions"><li><strong>1 · observe / low</strong><span>核查 PTN-NJ-GL-AGG-01 上相关业务 VLAN 的临时迁移流量、链路利用率、丢包和时延。</span><span>owner: 传输专业 · 审批: False · 自动执行: True</span></li>
+<li><strong>2 · manual_only / critical</strong><span>优先回滚或重平衡 PTN-NJ-GL-AGG-01 上 VLAN 5101 的临时迁移流量，必要时切换保护路径或扩容。</span><span>owner: 传输专业 · 审批: True · 自动执行: False</span></li>
+<li><strong>3 · observe / low</strong><span>处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。</span><span>owner: 监控值班 · 审批: False · 自动执行: True</span></li>
+<li><strong>4 · observe / low</strong><span>若传输恢复后无线 KPI 仍异常，进入无线干扰、容量和参数复核流程。</span><span>owner: 无线优化 · 审批: False · 自动执行: True</span></li></ol>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>NOC Operational Guardrails</h2>
+      <p>Status: ready_for_noc_review · human takeover: True · primary owner: 传输专业</p>
+      <p>Go/no-go: diagnosis True · operator evidence False · external submission False · auto execution False · ticket closure False</p>
+      <table><thead><tr><th>Condition</th><th>Triggered</th><th>Severity</th><th>Owner</th><th>Action</th></tr></thead><tbody><tr><td>source_fallback_used</td><td>False</td><td>error</td><td>data-owner</td><td>Disable synthetic fallback and provide mapped operator data before external use.</td></tr>
+<tr><td>operator_evidence_missing</td><td>True</td><td>error</td><td>operator-data-owner</td><td>Provide real integration profile and sanitized OSS/NMS/CMDB/ticket samples.</td></tr>
+<tr><td>external_receipt_missing</td><td>True</td><td>error</td><td>noc-ticket-owner</td><td>Attach external work-order, approval, execution, and verification receipts before closure.</td></tr>
+<tr><td>manual_or_approval_action_pending</td><td>True</td><td>error</td><td>noc-bridge</td><td>Route risky, approval, or manual actions to NOC bridge and owner takeover.</td></tr>
+<tr><td>handoff_submission_failed</td><td>False</td><td>error</td><td>noc-handoff-owner</td><td>Fix NOC handoff submission before treating the plan as actionable.</td></tr>
+<tr><td>verification_failed_or_missing</td><td>True</td><td>error</td><td>verification-owner</td><td>Keep ticket open until all verification checkpoints pass and receipts are reconciled.</td></tr>
+<tr><td>safety_policy_violation</td><td>False</td><td>error</td><td>safety-owner</td><td>Block automation and escalate the action policy violation.</td></tr>
+<tr><td>low_rca_confidence</td><td>False</td><td>warning</td><td>rca-owner</td><td>Collect additional evidence or keep the case in advisory mode.</td></tr></tbody></table>
+      <h2 style="margin-top:18px;">Required External Evidence</h2>
+      <table><thead><tr><th>Evidence</th><th>Ready</th><th>Owner</th></tr></thead><tbody><tr><td>real_operator_profile</td><td>False</td><td>operator-integration-owner</td></tr>
+<tr><td>sanitized_operator_samples</td><td>False</td><td>operator-data-owner</td></tr>
+<tr><td>external_noc_receipts</td><td>False</td><td>noc-ticket-owner</td></tr>
+<tr><td>noc_expert_feedback</td><td>False</td><td>noc-domain-expert</td></tr>
+<tr><td>pilot_authorization</td><td>False</td><td>pilot-sponsor</td></tr></tbody></table>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>Incident Evidence Graph</h2>
+      <p>Status: ready · schema: incident_evidence_graph.v1</p>
+      <div class="grid">
+        <section><h2>Graph Size</h2><div class="metric">77</div><div class="label">nodes · 152 edges · 15 domains</div></section>
+        <section><h2>RCA Chain</h2><div class="metric">7</div><div class="label">root causes · 28 counter-evidence edges</div></section>
+        <section><h2>Closed Loop</h2><div class="metric">4</div><div class="label">work orders · 9 verification nodes · receipt False</div></section>
+      </div>
+      <p>Go/no-go: multi-domain True · RCA explainability True · closed-loop chain True · receipt reconciliation False · operator evidence required True</p>
+      <p>Domains: action_governance, alarm, business_impact, config, context, counter_evidence, guardrail, handoff, knowledge, kpi, rca, receipt, ticket, topology, verification_closeout</p>
+      <p>Edge types: bounded_by, challenges, closed_by, gates_closeout, governs, has_evidence, has_hard_stop, has_root_cause_candidate, materialized_as, mitigated_by, needs_probe, prioritizes, reconciled_by, requires_approval, requires_manual_dispatch, supports, updates, verified_by</p>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>NOC 工单/审批交接包</h2>
+      <p>投递状态：ok · 模式：local_json · 成功 20 · 失败 0 · D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\noc_handoff_outbox\INC-CASE-5G-SPEED-DROP-001</p>
+      <table><thead><tr><th>工单</th><th>类型</th><th>状态</th><th>Owner</th><th>Target</th><th>风险</th></tr></thead><tbody><tr><td>WO-CASE-5G-SPEED-DROP-001-01</td><td>observation</td><td>queued_observation</td><td>传输专业</td><td>PTN-NJ-GL-AGG-01</td><td>low</td></tr>
+<tr><td>WO-CASE-5G-SPEED-DROP-001-02</td><td>policy_review</td><td>blocked_for_manual_review</td><td>传输专业</td><td>PTN-NJ-GL-AGG-01</td><td>critical</td></tr>
+<tr><td>WO-CASE-5G-SPEED-DROP-001-03</td><td>observation</td><td>queued_observation</td><td>监控值班</td><td>NJ-GL-001-5G-01</td><td>low</td></tr>
+<tr><td>WO-CASE-5G-SPEED-DROP-001-04</td><td>observation</td><td>queued_observation</td><td>无线优化</td><td>NJ-GL-001-5G-01</td><td>low</td></tr></tbody></table>
+      <h2 style="margin-top:18px;">审批请求</h2>
+      <table><thead><tr><th>审批</th><th>关联工单</th><th>状态</th><th>审批路线</th></tr></thead><tbody><tr><td>APR-CASE-5G-SPEED-DROP-001-02</td><td>WO-CASE-5G-SPEED-DROP-001-02</td><td>blocked_for_manual_review</td><td>NOC bridge, 传输专业, 值班长, 网络变更委员会</td></tr></tbody></table>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>复测关单与审计回写</h2>
+      <p>关单状态：pending_manual_owner_execution · 自动关单安全：False · 审计回写：awaiting_verification_evidence</p>
+      <table><thead><tr><th>复测任务</th><th>检查点</th><th>状态</th><th>Owner</th><th>指标</th></tr></thead><tbody><tr><td>VR-CASE-5G-SPEED-DROP-001-01</td><td>VERIFY-CASE-5G-SPEED-DROP-001-01</td><td>ready_for_post_action_collection</td><td>监控值班</td><td>确认故障对象与时间窗匹配</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-02</td><td>VERIFY-CASE-5G-SPEED-DROP-001-02</td><td>ready_for_post_action_collection</td><td>监控值班</td><td>确认首要证据链成立</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-03</td><td>VERIFY-CASE-5G-SPEED-DROP-001-03</td><td>waiting_manual_execution_result</td><td>监控值班</td><td>packet_loss_pct &lt; 0.1</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-04</td><td>VERIFY-CASE-5G-SPEED-DROP-001-04</td><td>waiting_manual_execution_result</td><td>监控值班</td><td>backhaul_latency_ms &lt; 10</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-05</td><td>VERIFY-CASE-5G-SPEED-DROP-001-05</td><td>waiting_manual_execution_result</td><td>监控值班</td><td>dl_throughput_mbps &gt; 250</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-06</td><td>VERIFY-CASE-5G-SPEED-DROP-001-06</td><td>ready_for_post_action_collection</td><td>监控值班</td><td>无新增 critical 传输告警</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-07</td><td>VERIFY-CASE-5G-SPEED-DROP-001-07</td><td>ready_for_post_action_collection</td><td>监控值班</td><td>投诉量不再增加</td></tr>
+<tr><td>VR-CASE-5G-SPEED-DROP-001-08</td><td>VERIFY-CASE-5G-SPEED-DROP-001-08</td><td>ready_for_post_action_collection</td><td>监控值班</td><td>PRB/CQI/SINR 指标恢复</td></tr></tbody></table>
+      <h2 style="margin-top:18px;">外部回执回放</h2>
+      <p>状态：skipped · 模式：disabled · 应用 0 条 · 可关单：False</p>
+      <table><thead><tr><th>复测任务</th><th>检查点</th><th>结果</th><th>回执值</th><th>来源</th></tr></thead><tbody></tbody></table>
+    </section>
+    <section style="margin-top:16px;">
+      <h2>客服口径</h2>
+      <p>南京鼓楼区NJ-GL-001-5G-01 周边在 2026-06-17 10:00:00 出现业务质量波动，当前已按 P1 事件由 NOC 协同相关专业处理。初步方向为 transport_congestion，正在执行证据复核、处置和恢复验证。</p>
+    </section>
+  </main>
+</body>
+</html>

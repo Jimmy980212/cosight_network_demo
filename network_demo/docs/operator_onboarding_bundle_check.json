@@ -1,0 +1,163 @@
+{
+  "status": "failed",
+  "production_applicable": false,
+  "bundle_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template",
+  "options": {
+    "check_env": false,
+    "require_manifest": true,
+    "require_redaction_scan": true,
+    "require_endpoint_reachability": false,
+    "sample_profile": "mock_vendor_envelope",
+    "sample_mapping_path": null,
+    "receipt_sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\noc_receipts.json",
+    "require_receipt_sample": true,
+    "include_sample_smoke_artifacts": true
+  },
+  "blocking_items": [
+    "profile_not_production_ready",
+    "samples_not_production_ready",
+    "receipt_sample_missing",
+    "production_readiness_gate_not_applicable"
+  ],
+  "manifest": {
+    "status": "ok",
+    "ready": true,
+    "manifest_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_onboarding_manifest.json",
+    "bundle_name": "operator_sanitized_noc_bundle",
+    "schema_version": "1.0",
+    "environment": "staging_or_sanitized_replay",
+    "data_classification": "sanitized",
+    "source_system_count": 5,
+    "retention_days": 30,
+    "errors": [],
+    "warnings": []
+  },
+  "sample_redaction": {
+    "status": "ok",
+    "ready": true,
+    "sample_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples",
+    "files_scanned": 0,
+    "finding_count": 0,
+    "findings": [],
+    "errors": []
+  },
+  "profile": {
+    "status": "failed",
+    "production_ready": false,
+    "profile_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json",
+    "profile_name": "operator_noc_profile_env_example",
+    "summary": {
+      "errors": 0,
+      "warnings": 1
+    },
+    "unresolved_env_refs": [
+      "NOC_DATA_API_KEY",
+      "NOC_DATA_BASE_URL",
+      "NOC_HANDOFF_API_KEY",
+      "NOC_HANDOFF_BASE_URL",
+      "NOC_RECEIPT_API_KEY",
+      "NOC_RECEIPT_BASE_URL"
+    ],
+    "errors": [],
+    "warnings": [
+      "Production profile has unresolved required environment variables: NOC_DATA_API_KEY, NOC_DATA_BASE_URL, NOC_HANDOFF_API_KEY, NOC_HANDOFF_BASE_URL, NOC_RECEIPT_API_KEY, NOC_RECEIPT_BASE_URL."
+    ],
+    "production_demo_command": {
+      "command": ".venv\\Scripts\\python.exe -X utf8 network_demo\\run_competition_demo.py --data-mode real_api --handoff-mode real_api --receipt-mode real_api --integration-profile D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\operator_noc_profile.env.json",
+      "requires_reachable_endpoints": true,
+      "requires_env_refs": [
+        "NOC_DATA_API_KEY",
+        "NOC_DATA_BASE_URL",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_HANDOFF_BASE_URL",
+        "NOC_RECEIPT_API_KEY",
+        "NOC_RECEIPT_BASE_URL"
+      ],
+      "optional_env_refs": [
+        "NOC_SOURCE_SYSTEM",
+        "NOC_TENANT"
+      ],
+      "unresolved_env_refs": [
+        "NOC_DATA_API_KEY",
+        "NOC_DATA_BASE_URL",
+        "NOC_HANDOFF_API_KEY",
+        "NOC_HANDOFF_BASE_URL",
+        "NOC_RECEIPT_API_KEY",
+        "NOC_RECEIPT_BASE_URL"
+      ]
+    }
+  },
+  "samples": {
+    "status": "failed",
+    "production_sample_ready": false,
+    "profile": "mock_vendor_envelope",
+    "sample_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\samples",
+    "dataset_count": 8,
+    "summary": {
+      "passed": 0,
+      "failed": 8,
+      "warnings": 0,
+      "precheck_errors": 1
+    },
+    "expected_sample_count": 8,
+    "found_sample_count": 0,
+    "missing_files": [
+      "kpi_samples.json",
+      "alarm_events.json",
+      "topology.json",
+      "config_snapshots.json",
+      "tickets.json",
+      "fault_cases.json",
+      "business_impact.json",
+      "action_policy.json"
+    ],
+    "failed_datasets": [
+      "kpi_samples",
+      "alarm_events",
+      "topology",
+      "config_snapshots",
+      "tickets",
+      "fault_cases",
+      "business_impact",
+      "action_policy"
+    ],
+    "precheck_errors": [
+      "Missing external sample payloads: ['kpi_samples.json', 'alarm_events.json', 'topology.json', 'config_snapshots.json', 'tickets.json', 'fault_cases.json', 'business_impact.json', 'action_policy.json']."
+    ]
+  },
+  "receipts": {
+    "status": "missing",
+    "ready": false,
+    "receipt_sample_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_onboarding_bundle_template\\receipts\\noc_receipts.json",
+    "contract_ready": false,
+    "closeout_ready": false,
+    "summary": {
+      "top_level_errors": 1
+    },
+    "top_level_errors": [
+      "receipt_sample_missing"
+    ],
+    "blocked_incidents": []
+  },
+  "reachability": {
+    "status": "skipped",
+    "ok": false,
+    "failed_sections": []
+  },
+  "readiness_gate": {
+    "status": "failed",
+    "production_applicable": false,
+    "rehearsal_ready": false,
+    "summary": {
+      "total_checks": 24,
+      "passed": 21,
+      "failed_errors": 3,
+      "failed_warnings": 0
+    },
+    "failed_checks": [
+      "real_operator_profile",
+      "operator_sample_mapping",
+      "noc_receipt_contract_check"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "status": "ok",
+  "failed_checks": [],
+  "checks": {
+    "packet_generated": true,
+    "keeps_production_false_without_operator_evidence": true,
+    "groups_owner_requests": true,
+    "routes_core_categories": true,
+    "sample_payloads_request_lists_required_datasets": true,
+    "sample_payloads_validation_references_contract_check": true,
+    "sample_payloads_validation_references_mapping_profile_template": true,
+    "noc_receipts_validation_references_contract_check": true,
+    "noc_expert_feedback_validation_references_audit": true,
+    "production_gate_validation_references_strict_gate": true,
+    "production_gate_request_lists_expert_feedback_file": true,
+    "writes_owner_request_files": true,
+    "exposes_safety_boundary": true
+  },
+  "packet_status": "ready_for_operator_evidence_request",
+  "owner_count": 9,
+  "action_count": 9,
+  "dataset_request_count": 8,
+  "owner_request_files": [
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\01_operator_pilot_owner_and_security_reviewer.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\02_operator_oss_nms_integration_owner.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\03_operator_api_gateway_or_integration_owner.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\04_source_system_data_owner.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\05_security_reviewer_or_data_desensitization_owner.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\06_noc_ticket_approval_verification_system_owner.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\07_noc_rca_lead_or_pilot_expert_reviewer.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\08_noc_change_manager_or_pilot_approver.md",
+    "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\operator_evidence_request_packet\\09_joint_operator_and_co_sight_pilot_owner.md"
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "dry_run_id": "DRY-CASE-RADIO-INTERFERENCE-002-03",
+    "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-03",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "处置后观察 15 分钟，持续采集 KPI、告警、业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  },
+  {
+    "dry_run_id": "DRY-CASE-RADIO-INTERFERENCE-002-04",
+    "work_order_id": "WO-CASE-RADIO-INTERFERENCE-002-04",
+    "status": "queued_observation",
+    "mode": "dry_run_only",
+    "simulated_action": "若干扰排查后吞吐仍未恢复，复核传输时延、丢包和业务链状态。",
+    "guardrail": "仅允许观察、查询、采样类动作进入自动化队列。"
+  }
+]

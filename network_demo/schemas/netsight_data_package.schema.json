@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight.local/schemas/netsight_data_package.schema.json",
+  "title": "NetSight data package",
+  "description": "Directory or zip package consumed by the local NetSight runtime API. Files are validated as a bundle; this schema documents the aggregate JSON shape.",
+  "type": "object",
+  "required": [
+    "manifest",
+    "scenario_catalog",
+    "kpi_samples",
+    "alarm_events",
+    "topology",
+    "config_snapshots",
+    "tickets",
+    "business_impact"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "package_id",
+        "name",
+        "created_at",
+        "data_boundary",
+        "production_applicable"
+      ],
+      "properties": {
+        "schema_version": { "const": "netsight.data_package.v1" },
+        "package_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "minLength": 1 },
+        "data_boundary": {
+          "type": "string",
+          "enum": ["synthetic_or_sanitized_replay", "synthetic", "sanitized_replay"]
+        },
+        "production_applicable": { "const": false },
+        "source_systems": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "scenario_catalog": {
+      "type": "object",
+      "required": ["scenarios"],
+      "properties": {
+        "scenarios": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/scenario" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "kpi_samples": { "$ref": "#/$defs/recordsObject" },
+    "alarm_events": { "$ref": "#/$defs/recordsObject" },
+    "topology": {
+      "type": "object",
+      "required": ["service_chains"],
+      "properties": {
+        "service_chains": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["cell_id", "service", "service_vlan", "path"],
+            "properties": {
+              "cell_id": { "type": "string" },
+              "service": { "type": "string" },
+              "service_vlan": { "type": "string" },
+              "path": {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "config_snapshots": {
+      "type": "object",
+      "required": ["snapshots", "change_records"],
+      "properties": {
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["snapshot_id", "timestamp", "ne_id", "cell_id", "parameters"],
+            "properties": {
+              "snapshot_id": { "type": "string" },
+              "timestamp": { "type": "string" },
+              "ne_id": { "type": "string" },
+              "cell_id": { "type": "string" },
+              "parameters": { "type": "object" }
+            },
+            "additionalProperties": true
+          }
+        },
+        "change_records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "change_id",
+              "timestamp",
+              "domain",
+              "ne_id",
+              "title",
+              "description",
+              "risk_level",
+              "status",
+              "expected_impact"
+            ],
+            "properties": {
+              "change_id": { "type": "string" },
+              "timestamp": { "type": "string" },
+              "domain": { "type": "string" },
+              "ne_id": { "type": "string" },
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "risk_level": { "type": "string" },
+              "status": { "type": "string" },
+              "expected_impact": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "tickets": { "$ref": "#/$defs/recordsObject" },
+    "business_impact": { "$ref": "#/$defs/recordsObject" },
+    "noc_receipts": { "$ref": "#/$defs/recordsObject" },
+    "expert_labels": { "$ref": "#/$defs/recordsObject" }
+  },
+  "$defs": {
+    "recordsObject": {
+      "type": "object",
+      "required": ["records"],
+      "properties": {
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "scenario_id",
+        "name",
+        "affected_object",
+        "city",
+        "district",
+        "site_id",
+        "ne_id",
+        "service",
+        "incident_time",
+        "start_time",
+        "end_time",
+        "diagnosis_pattern",
+        "expected_root_cause",
+        "expected_root_cause_keywords"
+      ],
+      "properties": {
+        "scenario_id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "affected_object": { "type": "string" },
+        "city": { "type": "string" },
+        "district": { "type": "string" },
+        "site_id": { "type": "string" },
+        "ne_id": { "type": "string" },
+        "service": { "type": "string" },
+        "incident_time": { "type": "string" },
+        "start_time": { "type": "string" },
+        "end_time": { "type": "string" },
+        "diagnosis_pattern": { "type": "string" },
+        "expected_root_cause": { "type": "string" },
+        "expected_root_cause_keywords": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

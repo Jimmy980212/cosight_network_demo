@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://netsight-copilot.local/schemas/alarm_events.schema.json",
+  "title": "NetSight-CoPilot alarm events",
+  "type": "object",
+  "required": ["metadata", "records"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["dataset", "version"],
+      "properties": {
+        "dataset": { "type": "string" },
+        "version": { "type": "string" },
+        "scenario_id": { "type": "string" },
+        "timezone": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["alarm_id", "timestamp", "severity", "domain", "ne_id", "alarm_name", "status"],
+        "properties": {
+          "alarm_id": { "type": "string" },
+          "timestamp": { "type": "string" },
+          "clear_time": { "type": ["string", "null"] },
+          "severity": { "type": "string" },
+          "domain": { "type": "string" },
+          "ne_id": { "type": "string" },
+          "site_id": { "type": ["string", "null"] },
+          "cell_id": { "type": ["string", "null"] },
+          "alarm_name": { "type": "string" },
+          "probable_cause": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "type": "string" },
+          "source_system": { "type": "string" },
+          "source_mode": { "type": "string" },
+          "source_dataset": { "type": "string" },
+          "source_record_id": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "correlation_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "name", "reason"],
+        "additionalProperties": true
+      }
+    },
+    "_adapter_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

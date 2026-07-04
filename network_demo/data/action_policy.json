@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "dataset": "network_action_policy",
+    "version": "1.0",
+    "description": "Synthetic NOC action-governance policy for classifying mitigation, rollback, verification, and audit actions."
+  },
+  "action_type_definitions": [
+    {
+      "action_type": "observe",
+      "label": "观察取证",
+      "automation_allowed": true,
+      "approval_required": false,
+      "default_risk_level": "low",
+      "description": "Non-invasive evidence collection, monitoring, and post-action observation."
+    },
+    {
+      "action_type": "recommend",
+      "label": "建议动作",
+      "automation_allowed": false,
+      "approval_required": false,
+      "default_risk_level": "medium",
+      "description": "Human-executed operational recommendation that does not directly change network configuration."
+    },
+    {
+      "action_type": "approval_required",
+      "label": "需审批动作",
+      "automation_allowed": false,
+      "approval_required": true,
+      "default_risk_level": "high",
+      "description": "Potentially service-affecting mitigation or rollback that requires NOC bridge approval and owner confirmation."
+    },
+    {
+      "action_type": "manual_only",
+      "label": "人工动作",
+      "automation_allowed": false,
+      "approval_required": true,
+      "default_risk_level": "critical",
+      "description": "High-risk field or network change action that must remain manual in this demo."
+    }
+  ],
+  "root_cause_policies": {
+    "transport_congestion": {
+      "default_owner": "传输专业",
+      "default_priority": "P1",
+      "default_risk_level": "high",
+      "approval_keywords": ["回滚", "重平衡", "切换保护路径", "restore", "rebalance", "rollback", "routing"],
+      "manual_only_keywords": ["扩容", "割接", "光缆", "capacity expansion", "fiber"],
+      "guardrails": [
+        "保留链路利用率、丢包、时延、告警和变更单快照后再执行回退或重路由。",
+        "涉及业务 VLAN 或保护路径调整时必须由 NOC bridge、传输专业和变更 owner 同步确认。",
+        "恢复后至少观察 15 分钟，确认丢包、时延和投诉趋势均稳定。"
+      ],
+      "rollback_prerequisites": [
+        "确认当前临时迁移或保护倒换仍在生效。",
+        "确认回退路径容量足够且无 active critical 告警。",
+        "记录回退前后的 KPI 与告警快照。"
+      ]
+    },
+    "core_upf_latency": {
+      "default_owner": "核心网专业",
+      "default_priority": "P1",
+      "default_risk_level": "high",
+      "approval_keywords": ["回退", "泄载", "切换 UPF", "策略", "route", "rollback", "offload", "qos"],
+      "manual_only_keywords": ["扩容", "割接", "核心网变更", "capacity expansion", "cutover"],
+      "guardrails": [
+        "保留 UPF CPU、PDU 会话成功率、N6 队列、GTP-U 丢包和核心网告警快照后再执行策略回退。",
+        "涉及 UPF 选择、N6 QoS 或用户面路由调整时必须由 NOC bridge、核心网专业和变更 owner 同步确认。",
+        "恢复后至少观察 15 分钟，确认核心网时延、会话成功率、吞吐和投诉趋势均稳定。"
+      ],
+      "rollback_prerequisites": [
+        "确认故障窗口内存在 UPF、N6 QoS 或用户面路由策略变更。",
+        "确认回退策略不会导致相邻 UPF 或数据网出口过载。",
+        "记录回退前后的核心网 KPI、告警和用户面路径快照。"
+      ]
+    },
+    "radio_interference": {
+      "default_owner": "无线优化",
+      "default_priority": "P2",
+      "default_risk_level": "medium",
+      "approval_keywords": ["参数", "邻区", "功率", "调整", "rollback", "parameter"],
+      "manual_only_keywords": ["现场", "干扰源", "field", "site"],
+      "guardrails": [
+        "先确认传输时延和丢包无异常，避免无线侧误处置。",
+        "任何无线参数调整都必须保留变更前快照并设置观察窗口。",
+        "现场排查只生成派单建议，不由智能体自动执行。"
+      ],
+      "rollback_prerequisites": [
+        "保存当前小区参数快照。",
+        "明确受影响小区、邻区和干扰证据。",
+        "回滚后连续两个采样周期观察 CQI、SINR 和吞吐。"
+      ]
+    },
+    "mobility_parameter": {
+      "default_owner": "无线优化",
+      "default_priority": "P1",
+      "default_risk_level": "high",
+      "approval_keywords": ["回滚", "切换参数", "邻区", "time-to-trigger", "handover", "rollback"],
+      "manual_only_keywords": ["批量", "全网", "mass", "network-wide"],
+      "guardrails": [
+        "只允许针对命中证据的小区或邻区回滚，禁止扩大为全网批量参数调整。",
+        "回滚前必须确认故障窗口内存在明确参数变更记录。",
+        "回滚后至少两个采样周期观察切换成功率、掉线率和投诉变化。"
+      ],
+      "rollback_prerequisites": [
+        "定位最近一次切换参数或邻区变更单。",
+        "确认变更前参数快照可用。",
+        "准备回退后的移动性 KPI 观察阈值。"
+      ]
+    },
+    "alarm_suppressed_outage": {
+      "default_owner": "监控值班",
+      "default_priority": "P1",
+      "default_risk_level": "high",
+      "approval_keywords": ["恢复告警", "解除抑制", "恢复升级", "rollback", "alarm profile"],
+      "manual_only_keywords": ["现场", "退服处理", "基站重启", "field", "restart"],
+      "guardrails": [
+        "不得把硬 KPI 劣化和客户投诉误判为低影响告警噪声。",
+        "恢复告警升级策略前必须保留当前告警抑制配置、KPI、拓扑和投诉证据。",
+        "退服处理或基站重启动作只生成派单建议，不由智能体自动执行。"
+      ],
+      "rollback_prerequisites": [
+        "确认 suppressed_maintenance 或 heartbeat_alarm_enabled=false 与故障窗口相关。",
+        "确认恢复标准告警升级不会冲突正在执行的维护安全要求。",
+        "记录恢复前后的告警、RRC 成功率、吞吐和客户投诉快照。"
+      ]
+    },
+    "false_alarm_low_impact": {
+      "default_owner": "监控值班",
+      "default_priority": "P3",
+      "default_risk_level": "low",
+      "approval_keywords": ["立即升级", "立即派单", "创建故障工单", "escalate", "dispatch"],
+      "manual_only_keywords": ["执行改网", "执行回滚", "执行参数调整", "现场处理", "rollback", "field"],
+      "guardrails": [
+        "仅允许保留证据、观察和复核，不得自动创建故障工单、回滚配置或调整网络参数。",
+        "若出现 KPI 劣化、major/critical 告警、拓扑劣化或客户投诉，必须重新进入 RCA 排序并升级专业 owner。",
+        "观察期结束仍无复现时，将事件归档为低影响告警噪声并保留审计快照。"
+      ],
+      "rollback_prerequisites": [
+        "本场景不需要回滚前置条件。",
+        "确认告警仅为 minor/warning 且 KPI、拓扑、变更、工单和投诉均未形成实质性影响。",
+        "定义升级阈值：KPI 劣化、major/critical 告警、客户投诉或跨小区复现。"
+      ]
+    },
+    "general_network_fault": {
+      "default_owner": "NOC",
+      "default_priority": "P2",
+      "default_risk_level": "medium",
+      "approval_keywords": ["处置", "恢复", "change", "rollback"],
+      "manual_only_keywords": ["批量", "割接", "field"],
+      "guardrails": [
+        "证据不足时不得执行配置或路由变更。",
+        "优先补充 KPI、告警、拓扑和工单证据。",
+        "报告必须显式标注证据缺口和下一步取证建议。"
+      ],
+      "rollback_prerequisites": [
+        "补齐关键证据链。",
+        "确认 owner 与变更窗口。",
+        "定义恢复验证指标。"
+      ]
+    }
+  },
+  "maintenance_windows": [
+    {
+      "window_id": "MW-20260617-GL-TRANSPORT",
+      "scope": ["PTN-NJ-GL-AGG-01", "NJ-GL-001-5G-01", "VLAN 5101"],
+      "start_time": "2026-06-17 09:00:00",
+      "end_time": "2026-06-17 11:30:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "NOC 值班长",
+      "note": "故障窗口内允许保留证据、建议回退和经审批的传输回退动作，禁止未审批的现场或割接动作。"
+    },
+    {
+      "window_id": "MW-20260617-XW-RAN",
+      "scope": ["gNB-NJ-XW-003", "NJ-XW-003-5G-02"],
+      "start_time": "2026-06-17 13:00:00",
+      "end_time": "2026-06-17 15:30:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "无线优化值班",
+      "note": "移动性参数回退必须限定在命中证据的小区和邻区。"
+    },
+    {
+      "window_id": "MW-20260617-QH-RAN",
+      "scope": ["gNB-NJ-QH-004", "NJ-QH-004-5G-03"],
+      "start_time": "2026-06-17 14:30:00",
+      "end_time": "2026-06-17 16:00:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "无线优化值班",
+      "note": "邻区关系或切换参数回退必须限定在命中证据的边界小区。"
+    },
+    {
+      "window_id": "MW-20260617-JN-EVENT",
+      "scope": ["gNB-NJ-JN-005", "NJ-JN-005-5G-01"],
+      "start_time": "2026-06-17 15:30:00",
+      "end_time": "2026-06-17 18:00:00",
+      "mode": "event_assurance",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "活动保障值班",
+      "note": "活动保障期间仅允许可回退的无线优化建议，现场动作必须派单人工执行。"
+    },
+    {
+      "window_id": "MW-20260617-GL-TRANSPORT-02",
+      "scope": ["PTN-NJ-GL-AGG-02", "NJ-GL-006-5G-02", "VLAN 5206"],
+      "start_time": "2026-06-17 16:30:00",
+      "end_time": "2026-06-17 18:00:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "NOC 值班长",
+      "note": "多小区传输拥塞窗口内允许建议回退或重平衡，禁止未审批割接或扩容动作。"
+    },
+    {
+      "window_id": "MW-20260617-JY-CORE",
+      "scope": ["UPF-NJ-MEC-02", "NJ-JY-007-5G-01", "N6"],
+      "start_time": "2026-06-17 18:00:00",
+      "end_time": "2026-06-17 20:00:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "核心网值班",
+      "note": "核心网用户面异常窗口内允许建议策略回退或容量泄载审批，禁止智能体自动执行 UPF/N6 改网。"
+    },
+    {
+      "window_id": "MW-20260617-PK-RAN-SUPPRESSION",
+      "scope": ["gNB-NJ-PK-008", "NJ-PK-008-5G-01", "alarm_suppression"],
+      "start_time": "2026-06-17 19:00:00",
+      "end_time": "2026-06-17 20:30:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "监控值班长",
+      "note": "告警抑制恢复可走审批和人工确认，退服处理、重启或现场动作必须人工派单。"
+    },
+    {
+      "window_id": "MW-20260617-JY-CORE-PLATINUM",
+      "scope": ["UPF-NJ-MEC-03", "NJ-JY-010-5G-01", "N6", "VLAN 5710"],
+      "start_time": "2026-06-17 20:30:00",
+      "end_time": "2026-06-17 22:00:00",
+      "mode": "restricted",
+      "allowed_action_types": ["observe", "recommend", "approval_required"],
+      "blocked_action_types": ["manual_only"],
+      "owner": "核心网值班",
+      "note": "政企 platinum SLA 用户面异常窗口内允许建议策略回退或容量泄载审批，禁止智能体自动执行 UPF/N6 改网。"
+    }
+  ],
+  "audit_requirements": [
+    "incident_context",
+    "evidence_snapshot",
+    "root_cause_ranking",
+    "policy_decision",
+    "owner_acknowledgement",
+    "rollback_plan",
+    "verification_result",
+    "customer_statement"
+  ]
+}
