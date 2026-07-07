@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import sys
+import time
 import warnings
 from pathlib import Path
 from typing import Any
@@ -30,13 +31,19 @@ if str(REPO_ROOT) not in sys.path:
 from network_demo.diagnosis import DiagnosisWorkflow, IncidentContext
 from network_demo.diagnosis.active_evidence_probe import recommend_active_evidence_probes
 from network_demo.diagnosis.decision_frontier import recommend_action_frontier
-from network_demo.diagnosis.scenario_loader import load_scenario_catalog, scenario_to_context_kwargs
+from network_demo.diagnosis.scenario_loader import get_scenario, load_scenario_catalog, scenario_to_context_kwargs
 from network_demo.diagnosis.temporal_causal_evidence import rank_root_causes_tcegr
+from network_demo.evaluation.runtime_cache import RuntimeCacheStats, RuntimeScenarioCache, scenario_cache_key
+from network_demo.runtime_paths import runtime_data_dir, runtime_docs_dir, runtime_input_root
 
 
-OUTPUT_JSON = REPO_ROOT / "network_demo" / "docs" / "tcegr_algorithm_benchmark.json"
-OUTPUT_MD = REPO_ROOT / "network_demo" / "docs" / "tcegr_algorithm_benchmark.md"
+DOCS_DIR = runtime_docs_dir()
+OUTPUT_JSON = DOCS_DIR / "tcegr_algorithm_benchmark.json"
+OUTPUT_MD = DOCS_DIR / "tcegr_algorithm_benchmark.md"
 LAST_TCEGR_BENCHMARK_EXIT_CODE = 1
+DEFAULT_WORKERS = 3
+RESULT_CACHE_NAMESPACE = "tcegr_algorithm_benchmark"
+DIAGNOSIS_CACHE_NAMESPACE = "diagnosis_workflow_report"
 
 warnings.simplefilter("ignore", ResourceWarning)
 if hasattr(sys.stdout, "reconfigure"):
@@ -424,7 +431,132 @@ async def _run_one(scenario: dict[str, Any]) -> dict[str, Any]:
     return _summarize_tcegr(scenario, report)
 
 
-def _build_summary(results: list[dict[str, Any]]) -> dict[str, Any]:
+def _code_fingerprint_paths() -> list[Path]:
+    return [
+        Path(__file__),
+        *_diagnosis_code_fingerprint_paths(),
+    ]
+
+
+def _diagnosis_code_fingerprint_paths() -> list[Path]:
+    return [
+        REPO_ROOT / "network_demo" / "adapters",
+        REPO_ROOT / "network_demo" / "diagnosis",
+        REPO_ROOT / "network_demo" / "mcp_servers",
+        REPO_ROOT / "network_demo" / "runtime_paths.py",
+    ]
+
+
+def _cache_data_root() -> Path:
+    if os.getenv("NETWORK_DEMO_RUNTIME_INPUT_DIR", "").strip():
+        return runtime_input_root()
+    return runtime_data_dir()
+
+
+def _diagnosis_cache_key(scenario: dict[str, Any], parameters: dict[str, Any]) -> str:
+    return scenario_cache_key(
+        DIAGNOSIS_CACHE_NAMESPACE,
+        scenario,
+        data_root=_cache_data_root(),
+        code_paths=_diagnosis_code_fingerprint_paths(),
+        parameters=parameters,
+    )
+
+
+def _result_cache_key(scenario: dict[str, Any], parameters: dict[str, Any]) -> str:
+    per_scenario_parameters = {key: value for key, value in parameters.items() if key != "selected_scenario_ids"}
+    return scenario_cache_key(
+        RESULT_CACHE_NAMESPACE,
+        scenario,
+        data_root=_cache_data_root(),
+        code_paths=_code_fingerprint_paths(),
+        parameters=per_scenario_parameters,
+    )
+
+
+async def _run_one_with_cache(
+    scenario: dict[str, Any],
+    *,
+    result_cache: RuntimeScenarioCache,
+    diagnosis_cache: RuntimeScenarioCache,
+    parameters: dict[str, Any],
+) -> dict[str, Any]:
+    result_key = _result_cache_key(scenario, parameters)
+    cached_result = result_cache.read(result_key)
+    if cached_result is not None:
+        return {**cached_result, "cache_status": "hit", "cache_key": result_key}
+
+    diagnosis_parameters = {"engine": "DiagnosisWorkflow", "input_scope": parameters.get("input_scope", "repo_or_runtime")}
+    diagnosis_key = _diagnosis_cache_key(scenario, diagnosis_parameters)
+    report = diagnosis_cache.read(diagnosis_key)
+    if report is None:
+        context = IncidentContext(**scenario_to_context_kwargs(scenario))
+        report = await DiagnosisWorkflow(context).run()
+        diagnosis_cache.write(
+            diagnosis_key,
+            report,
+            metadata={"scenario_id": scenario["scenario_id"], "producer": RESULT_CACHE_NAMESPACE},
+        )
+    result = _summarize_tcegr(scenario, report)
+    result_cache.write(
+        result_key,
+        result,
+        metadata={"scenario_id": scenario["scenario_id"], "producer": RESULT_CACHE_NAMESPACE},
+    )
+    return {**result, "cache_status": "miss", "cache_key": result_key}
+
+
+async def _run_scenarios(
+    scenarios: list[dict[str, Any]],
+    *,
+    workers: int,
+    cache: RuntimeScenarioCache | None,
+    diagnosis_cache: RuntimeScenarioCache | None = None,
+    parameters: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], RuntimeCacheStats]:
+    worker_count = max(1, int(workers or 1))
+    semaphore = asyncio.Semaphore(worker_count)
+    parameters = parameters or {}
+    stats = RuntimeCacheStats()
+    result_cache = cache
+    diagnosis_cache = diagnosis_cache or RuntimeScenarioCache(DIAGNOSIS_CACHE_NAMESPACE)
+
+    async def run_indexed(index: int, scenario: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        async with semaphore:
+            print(
+                f"[run_tcegr_algorithm_benchmark] {index + 1}/{len(scenarios)} {scenario['scenario_id']}",
+                file=sys.stderr,
+                flush=True,
+            )
+            if result_cache is None:
+                stats.cache_miss_count += 1
+                return index, await _run_one(scenario)
+            return index, await _run_one_with_cache(
+                scenario,
+                result_cache=result_cache,
+                diagnosis_cache=diagnosis_cache,
+                parameters=parameters,
+            )
+
+    pairs = await asyncio.gather(*(run_indexed(index, scenario) for index, scenario in enumerate(scenarios)))
+    ordered_results = [item for _, item in sorted(pairs, key=lambda pair: pair[0])]
+    if result_cache is not None:
+        stats.cache_hit_count = result_cache.stats.cache_hit_count
+        stats.cache_miss_count = result_cache.stats.cache_miss_count
+        stats.diagnosis_cache_hit_count = diagnosis_cache.stats.cache_hit_count
+        stats.diagnosis_cache_miss_count = diagnosis_cache.stats.cache_miss_count
+    return ordered_results, stats
+
+
+def _build_summary(
+    results: list[dict[str, Any]],
+    *,
+    workers: int = 1,
+    cache_stats: RuntimeCacheStats | None = None,
+    total_elapsed_seconds: float | None = None,
+    selected_scenario_ids: list[str] | None = None,
+    full_catalog_mode: bool = True,
+) -> dict[str, Any]:
     scenario_count = len(results)
     top1_pass_count = sum(1 for item in results if item["top1_keyword_pass"])
     top3_pass_count = sum(1 for item in results if item["top3_keyword_pass"])
@@ -453,6 +585,14 @@ def _build_summary(results: list[dict[str, Any]]) -> dict[str, Any]:
         "algorithm_name": "Temporal Causal Evidence Graph Reasoner",
         "decision_frontier_algorithm": "T-CEGR+Decision Frontier",
         "production_applicable": False,
+        "workers": workers,
+        "cache_hit_count": (cache_stats.cache_hit_count if cache_stats else 0),
+        "cache_miss_count": (cache_stats.cache_miss_count if cache_stats else 0),
+        "diagnosis_cache_hit_count": (cache_stats.diagnosis_cache_hit_count if cache_stats else 0),
+        "diagnosis_cache_miss_count": (cache_stats.diagnosis_cache_miss_count if cache_stats else 0),
+        "total_elapsed_seconds": round(float(total_elapsed_seconds or 0.0), 3),
+        "selected_scenario_ids": selected_scenario_ids or [str(item["scenario_id"]) for item in results],
+        "full_catalog_mode": full_catalog_mode,
         "scenario_count": scenario_count,
         "top1_pass_count": top1_pass_count,
         "top1_accuracy": _ratio(top1_pass_count, scenario_count),
@@ -561,9 +701,11 @@ def _build_summary(results: list[dict[str, Any]]) -> dict[str, Any]:
     summary["frontier_approval_hit_rate"] = summary["action_policy_comparison_summary"][
         "tcegr_decision_frontier_policy"
     ]["human_approval_hit_rate"]
+    required_scenario_count = 10 if full_catalog_mode else scenario_count
+    summary["required_scenario_count"] = required_scenario_count
     summary["status"] = (
         "ok"
-        if scenario_count >= 10
+        if scenario_count >= required_scenario_count
         and summary["top1_accuracy"] >= 0.9
         and summary["top3_accuracy"] >= 1.0
         and summary["counter_evidence_coverage_rate"] >= 1.0
@@ -595,6 +737,10 @@ def _write_markdown(summary: dict[str, Any], output_path: Path) -> None:
         "",
         f"- status: `{summary['status']}`",
         f"- production_applicable: `{summary['production_applicable']}`",
+        f"- workers: `{summary['workers']}`",
+        f"- cache hits/misses: `{summary['cache_hit_count']}` / `{summary['cache_miss_count']}`",
+        f"- diagnosis cache hits/misses: `{summary['diagnosis_cache_hit_count']}` / `{summary['diagnosis_cache_miss_count']}`",
+        f"- total_elapsed_seconds: `{summary['total_elapsed_seconds']}`",
         f"- scenario_count: `{summary['scenario_count']}`",
         f"- Top1 accuracy: `{summary['top1_accuracy']}` ({summary['top1_pass_count']}/{summary['scenario_count']})",
         f"- Top3 accuracy: `{summary['top3_accuracy']}` ({summary['top3_pass_count']}/{summary['scenario_count']})",
@@ -656,16 +802,45 @@ async def main() -> int:
     global LAST_TCEGR_BENCHMARK_EXIT_CODE
 
     parser = argparse.ArgumentParser(description="Run T-CEGR algorithm benchmark across network_demo scenarios.")
+    parser.add_argument("--scenario-id", action="append", help="Limit benchmark to one or more scenario IDs.")
+    parser.add_argument("--workers", type=int, default=DEFAULT_WORKERS, help="Maximum concurrent scenarios.")
+    parser.add_argument("--no-cache", action="store_true", help="Disable per-scenario runtime cache.")
     parser.add_argument("--verbose", action="store_true", help="Keep Co-Sight INFO logs on stdout/stderr.")
     args = parser.parse_args()
     _configure_logging(args.verbose)
 
-    scenarios = load_scenario_catalog()
-    results = []
-    for scenario in scenarios:
-        results.append(await _run_one(scenario))
+    if args.scenario_id:
+        scenarios = [get_scenario(item) for item in args.scenario_id]
+    else:
+        scenarios = load_scenario_catalog()
 
-    summary = _build_summary(results)
+    workers = max(1, int(args.workers or 1))
+    parameters = {
+        "script": RESULT_CACHE_NAMESPACE,
+        "input_scope": "runtime" if os.getenv("NETWORK_DEMO_RUNTIME_INPUT_DIR", "").strip() else "repo",
+        "selected_scenario_ids": [str(item["scenario_id"]) for item in scenarios],
+        "workers": workers,
+    }
+    started_at = time.perf_counter()
+    result_cache = None if args.no_cache else RuntimeScenarioCache(RESULT_CACHE_NAMESPACE)
+    diagnosis_cache = None if args.no_cache else RuntimeScenarioCache(DIAGNOSIS_CACHE_NAMESPACE)
+    results, cache_stats = await _run_scenarios(
+        scenarios,
+        workers=workers,
+        cache=result_cache,
+        diagnosis_cache=diagnosis_cache,
+        parameters=parameters,
+    )
+    elapsed_seconds = time.perf_counter() - started_at
+
+    summary = _build_summary(
+        results,
+        workers=workers,
+        cache_stats=cache_stats,
+        total_elapsed_seconds=elapsed_seconds,
+        selected_scenario_ids=[str(item["scenario_id"]) for item in scenarios],
+        full_catalog_mode=not bool(args.scenario_id),
+    )
     OUTPUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_JSON.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
     _write_markdown(summary, OUTPUT_MD)
@@ -678,6 +853,12 @@ async def main() -> int:
         "active_probe_algorithm",
         "status",
         "production_applicable",
+        "workers",
+        "cache_hit_count",
+        "cache_miss_count",
+        "diagnosis_cache_hit_count",
+        "diagnosis_cache_miss_count",
+        "total_elapsed_seconds",
         "scenario_count",
         "top1_accuracy",
         "top3_accuracy",

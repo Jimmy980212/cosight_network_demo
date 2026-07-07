@@ -21,43 +21,45 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from network_demo.runtime_paths import runtime_docs_dir, runtime_or_repo_docs_path
 
-DOCS_DIR = REPO_ROOT / "network_demo" / "docs"
+
+DOCS_DIR = runtime_docs_dir()
 
 DEFAULT_OUTPUT_JSON = DOCS_DIR / "presentation_artifacts_smoke.json"
 DEFAULT_OUTPUT_MD = DOCS_DIR / "presentation_artifacts_smoke.md"
 
 PRESENTATION_DOCS = {
-    "judge_walkthrough": DOCS_DIR / "judge_walkthrough.md",
-    "judging_rubric_mapping": DOCS_DIR / "judging_rubric_mapping.md",
-    "competition_storyboard": DOCS_DIR / "competition_storyboard.md",
-    "safety_and_governance": DOCS_DIR / "safety_and_governance.md",
-    "demo_script_3min": DOCS_DIR / "demo_script_3min.md",
-    "algorithm_whitepaper": DOCS_DIR / "algorithm_whitepaper.md",
-    "work_submission_readme": DOCS_DIR / "work_submission_readme.md",
-    "submission_index": DOCS_DIR / "submission_index.md",
-    "product_manual_zh": DOCS_DIR / "product_manual_zh.md",
-    "final_competition_acceptance_v2": DOCS_DIR / "final_competition_acceptance_v2.md",
-    "workflow_config_explainer": DOCS_DIR / "workflow_config_explainer.md",
-    "final_award_readiness_matrix": DOCS_DIR / "final_award_readiness_matrix.md",
-    "cosight_development_base_proof": DOCS_DIR / "cosight_development_base_proof.md",
-    "benchmark_executive_summary": DOCS_DIR / "benchmark_executive_summary.md",
-    "business_value_scorecard": DOCS_DIR / "business_value_scorecard.md",
-    "final_submission_package": DOCS_DIR / "final_submission_package.md",
+    "judge_walkthrough": runtime_or_repo_docs_path("judge_walkthrough.md"),
+    "judging_rubric_mapping": runtime_or_repo_docs_path("judging_rubric_mapping.md"),
+    "competition_storyboard": runtime_or_repo_docs_path("competition_storyboard.md"),
+    "safety_and_governance": runtime_or_repo_docs_path("safety_and_governance.md"),
+    "demo_script_3min": runtime_or_repo_docs_path("demo_script_3min.md"),
+    "algorithm_whitepaper": runtime_or_repo_docs_path("algorithm_whitepaper.md"),
+    "work_submission_readme": runtime_or_repo_docs_path("work_submission_readme.md"),
+    "submission_index": runtime_or_repo_docs_path("submission_index.md"),
+    "product_manual_zh": runtime_or_repo_docs_path("product_manual_zh.md"),
+    "final_competition_acceptance_v2": runtime_or_repo_docs_path("final_competition_acceptance_v2.md"),
+    "workflow_config_explainer": runtime_or_repo_docs_path("workflow_config_explainer.md"),
+    "final_award_readiness_matrix": runtime_or_repo_docs_path("final_award_readiness_matrix.md"),
+    "cosight_development_base_proof": runtime_or_repo_docs_path("cosight_development_base_proof.md"),
+    "benchmark_executive_summary": runtime_or_repo_docs_path("benchmark_executive_summary.md"),
+    "business_value_scorecard": runtime_or_repo_docs_path("business_value_scorecard.md"),
+    "final_submission_package": runtime_or_repo_docs_path("final_submission_package.md"),
 }
 
-SCORECARD_JSON = DOCS_DIR / "scorecard.json"
-PRODUCTION_GATE_JSON = DOCS_DIR / "production_readiness_gate.json"
-INCIDENT_EVIDENCE_GRAPH_SMOKE_JSON = DOCS_DIR / "incident_evidence_graph_smoke.json"
-TCEGR_BENCHMARK_JSON = DOCS_DIR / "tcegr_algorithm_benchmark.json"
-TCEGR_BENCHMARK_MD = DOCS_DIR / "tcegr_algorithm_benchmark.md"
-PLATFORM_DEMO_ENTRY_TRACE_JSON = DOCS_DIR / "platform_demo_entry_trace.json"
-LLM_PLATFORM_TRACE_SMOKE_JSON = DOCS_DIR / "llm_platform_trace_smoke.json"
-DATASET_REALISM_AUDIT_JSON = DOCS_DIR / "dataset_realism_audit.json"
-DATASET_REALISM_AUDIT_MD = DOCS_DIR / "dataset_realism_audit.md"
-COCKPIT_INDEX_HTML = DOCS_DIR / "competition_cockpit" / "index.html"
-COCKPIT_SMOKE_SPEC = DOCS_DIR / "competition_cockpit" / "tests" / "cockpit.smoke.spec.js"
-COCKPIT_PACKAGE_JSON = DOCS_DIR / "competition_cockpit" / "package.json"
+SCORECARD_JSON = runtime_or_repo_docs_path("scorecard.json")
+PRODUCTION_GATE_JSON = runtime_or_repo_docs_path("production_readiness_gate.json")
+INCIDENT_EVIDENCE_GRAPH_SMOKE_JSON = runtime_or_repo_docs_path("incident_evidence_graph_smoke.json")
+TCEGR_BENCHMARK_JSON = runtime_or_repo_docs_path("tcegr_algorithm_benchmark.json")
+TCEGR_BENCHMARK_MD = runtime_or_repo_docs_path("tcegr_algorithm_benchmark.md")
+PLATFORM_DEMO_ENTRY_TRACE_JSON = runtime_or_repo_docs_path("platform_demo_entry_trace.json")
+LLM_PLATFORM_TRACE_SMOKE_JSON = runtime_or_repo_docs_path("llm_platform_trace_smoke.json")
+DATASET_REALISM_AUDIT_JSON = runtime_or_repo_docs_path("dataset_realism_audit.json")
+DATASET_REALISM_AUDIT_MD = runtime_or_repo_docs_path("dataset_realism_audit.md")
+COCKPIT_INDEX_HTML = runtime_or_repo_docs_path("competition_cockpit/index.html")
+COCKPIT_SMOKE_SPEC = runtime_or_repo_docs_path("competition_cockpit/tests/cockpit.smoke.spec.js")
+COCKPIT_PACKAGE_JSON = runtime_or_repo_docs_path("competition_cockpit/package.json")
 
 REQUIRED_BLOCKERS = {
     "real_operator_profile",

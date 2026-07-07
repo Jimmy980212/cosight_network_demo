@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -15,6 +16,9 @@ from pathlib import Path
 
 from network_demo.runtime_api.manager import RuntimeManager
 from network_demo.runtime_api.serve import create_http_server
+
+
+TERMINAL_STATUSES = {"completed", "failed"}
 
 
 class RuntimeApiTest(unittest.TestCase):
@@ -188,6 +192,27 @@ class RuntimeApiTest(unittest.TestCase):
         with urllib.request.urlopen(request, timeout=10) as response:
             return json.loads(response.read().decode("utf-8"))
 
+    def _wait_for_http_run(self, run_id: str, *, timeout: float = 10.0, min_event_count: int | None = None) -> dict:
+        deadline = time.monotonic() + timeout
+        last_payload: dict | None = None
+        while time.monotonic() < deadline:
+            last_payload = self._request_json("GET", f"/runs/{run_id}")
+            events = self._request_json("GET", f"/runs/{run_id}/events")["events"]
+            if last_payload["status"] in TERMINAL_STATUSES and (min_event_count is None or len(events) >= min_event_count):
+                return last_payload
+            time.sleep(0.05)
+        self.fail(f"run {run_id} did not finish in {timeout}s; last={last_payload}")
+
+    def _wait_for_event(self, run_id: str, event_name: str, *, timeout: float = 10.0) -> list[dict]:
+        deadline = time.monotonic() + timeout
+        last_events: list[dict] = []
+        while time.monotonic() < deadline:
+            last_events = self._request_json("GET", f"/runs/{run_id}/events")["events"]
+            if any(item.get("event") == event_name for item in last_events):
+                return last_events
+            time.sleep(0.05)
+        self.fail(f"run {run_id} did not emit {event_name}; events={last_events}")
+
     def _upload_zip(self, source: Path) -> dict:
         request = urllib.request.Request(
             f"{self.base_url}/packages/upload",
@@ -201,7 +226,7 @@ class RuntimeApiTest(unittest.TestCase):
         with urllib.request.urlopen(request, timeout=10) as response:
             return json.loads(response.read().decode("utf-8"))
 
-    def _write_adapter_stub(self, relative: str) -> None:
+    def _write_adapter_stub(self, relative: str, *, exit_code: int = 0) -> None:
         script = self.repo_root / relative
         script.parent.mkdir(parents=True, exist_ok=True)
         script.write_text(
@@ -210,17 +235,30 @@ class RuntimeApiTest(unittest.TestCase):
                     "from __future__ import annotations",
                     "import json",
                     "import os",
+                    "import sys",
                     "from pathlib import Path",
                     "artifact_dir = Path(os.environ['NETWORK_DEMO_RUNTIME_ARTIFACTS_DIR'])",
+                    "input_dir = Path(os.environ['NETWORK_DEMO_RUNTIME_INPUT_DIR'])",
+                    "catalog = json.loads((input_dir / 'scenario_catalog.json').read_text(encoding='utf-8'))",
+                    "scenario_ids = [item['scenario_id'] for item in catalog.get('scenarios', [])]",
                     "artifact_dir.mkdir(parents=True, exist_ok=True)",
                     "marker = artifact_dir / 'adapter_invocations.jsonl'",
-                    f"record = {{'script': {relative!r}, 'run_dir': os.environ.get('NETWORK_DEMO_RUNTIME_RUN_DIR')}}",
+                    f"record = {{'script': {relative!r}, 'run_dir': os.environ.get('NETWORK_DEMO_RUNTIME_RUN_DIR'), 'scenario_ids': scenario_ids, 'argv': sys.argv[1:]}}",
                     "with marker.open('a', encoding='utf-8') as handle:",
                     "    handle.write(json.dumps(record, ensure_ascii=False) + '\\n')",
                     "print(json.dumps({'status': 'ok', 'script': record['script']}, ensure_ascii=False))",
+                    f"raise SystemExit({exit_code})",
                 ]
             ),
             encoding="utf-8",
+        )
+
+    def _new_manager(self, *, promote_to_docs: bool = False) -> RuntimeManager:
+        return RuntimeManager(
+            self.repo_root,
+            promote_to_docs=promote_to_docs,
+            python_executable=sys.executable,
+            background_start_delay_seconds=0.01,
         )
 
     def test_health_reports_local_runtime_boundary(self) -> None:
@@ -274,11 +312,17 @@ class RuntimeApiTest(unittest.TestCase):
             },
         )
 
-        self.assertEqual(run["status"], "completed")
+        self.assertEqual(run["status"], "running")
         self.assertEqual(run["production_applicable"], False)
+        self.assertEqual(run["events_url"], f"/runs/{run['run_id']}/events")
+        self.assertEqual(run["artifacts_url"], f"/runs/{run['run_id']}/artifacts")
         run_id = run["run_id"]
         run_dir = self.repo_root / "network_demo" / "runtime_runs" / run_id
         self.assertTrue((run_dir / "input" / "manifest.json").is_file())
+        early_events = self._request_json("GET", f"/runs/{run_id}/events")
+        self.assertGreaterEqual(len(early_events["events"]), 1)
+        self._wait_for_event(run_id, "package_validation")
+        self._wait_for_http_run(run_id, min_event_count=5)
         self.assertTrue((run_dir / "artifacts" / "run_summary.json").is_file())
         self.assertEqual(self.scorecard.read_text(encoding="utf-8"), before_scorecard)
 
@@ -288,13 +332,33 @@ class RuntimeApiTest(unittest.TestCase):
 
         events = self._request_json("GET", f"/runs/{run_id}/events")
         event_names = [item["event"] for item in events["events"]]
+        stage_status = {item.get("stage"): item.get("status") for item in events["events"] if item.get("stage")}
         self.assertIn("package_validated", event_names)
         self.assertIn("dry_run_completed", event_names)
+        self.assertEqual(stage_status["upload"], "completed")
+        self.assertEqual(stage_status["package_validation"], "completed")
+        self.assertEqual(stage_status["diagnosis"], "completed")
+        self.assertEqual(stage_status["tcegr"], "completed")
+        self.assertEqual(stage_status["benchmark"], "completed")
+        self.assertEqual(stage_status["dataset_audit"], "completed")
+        self.assertEqual(stage_status["production_gate"], "completed")
+        self.assertEqual(stage_status["final_award_check"], "completed")
+        self.assertEqual(stage_status["artifact_packaging"], "completed")
+        self.assertEqual(stage_status["completed"], "completed")
 
         artifacts = self._request_json("GET", f"/runs/{run_id}/artifacts")
         artifact_names = {item["name"] for item in artifacts["artifacts"]}
         self.assertIn("run_summary.json", artifact_names)
         self.assertIn("run_summary.md", artifact_names)
+        completed_sequence = next(
+            item["sequence"] for item in events["events"] if item.get("stage") == "completed"
+        )
+        summary_sequence = next(
+            item["sequence"]
+            for item in events["events"]
+            if item.get("stage") == "artifact_packaging" and item.get("status") == "completed"
+        )
+        self.assertGreater(completed_sequence, summary_sequence)
 
         artifact_id = next(item["artifact_id"] for item in artifacts["artifacts"] if item["name"] == "run_summary.json")
         artifact = self._request_json("GET", f"/artifacts/{artifact_id}")
@@ -314,11 +378,7 @@ class RuntimeApiTest(unittest.TestCase):
         for relative in expected_scripts:
             self._write_adapter_stub(relative)
 
-        manager = RuntimeManager(
-            self.repo_root,
-            promote_to_docs=True,
-            python_executable=sys.executable,
-        )
+        manager = self._new_manager(promote_to_docs=True)
         package = manager.register_package_dir(self.package_dir, name="adapter-package")
         run = manager.start_run(
             {
@@ -332,6 +392,8 @@ class RuntimeApiTest(unittest.TestCase):
             }
         )
 
+        self.assertEqual(run.status, "running")
+        run = manager.wait_for_run(run.run_id, timeout=10)
         self.assertEqual(run.status, "completed")
         marker = run.run_dir / "artifacts" / "adapter_invocations.jsonl"
         self.assertTrue(marker.is_file())
@@ -343,9 +405,216 @@ class RuntimeApiTest(unittest.TestCase):
         self.assertEqual(invocations, expected_scripts)
         events = [item["event"] for item in run.events]
         self.assertIn("python_adapter_completed", events)
+        stage_events = [item for item in run.events if item.get("stage")]
+        stage_names = {item["stage"] for item in stage_events}
+        self.assertTrue(
+            {
+                "package_validation",
+                "diagnosis",
+                "tcegr",
+                "benchmark",
+                "dataset_audit",
+                "production_gate",
+                "final_award_check",
+                "artifact_packaging",
+                "completed",
+            }.issubset(stage_names)
+        )
         artifact_names = {item["name"] for item in run.artifacts}
         self.assertIn("adapter_run_competition_demo.json", artifact_names)
         self.assertIn("adapter_run_final_award_check.json", artifact_names)
+
+    def test_non_dry_run_invokes_full_adapter_chain_without_promoting_docs(self) -> None:
+        expected_scripts = [
+            "network_demo/run_competition_demo.py",
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+            "network_demo/evaluation/run_dataset_realism_audit.py",
+            "network_demo/evaluation/run_production_readiness_gate.py",
+            "network_demo/evaluation/run_final_award_check.py",
+        ]
+        for relative in expected_scripts:
+            self._write_adapter_stub(relative)
+
+        before_scorecard = self.scorecard.read_text(encoding="utf-8")
+        manager = self._new_manager(promote_to_docs=False)
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+        run = manager.start_run(
+            {
+                "package_id": package.package_id,
+                "dry_run": False,
+                "scenario_scope": "single",
+                "scenario_id": "CASE-RUNTIME-001",
+                "run_benchmark": True,
+                "run_gate": True,
+                "run_final_check": True,
+            }
+        )
+
+        self.assertEqual(run.status, "running")
+        run = manager.wait_for_run(run.run_id, timeout=10)
+        self.assertEqual(run.status, "completed")
+        self.assertEqual(self.scorecard.read_text(encoding="utf-8"), before_scorecard)
+        self.assertFalse(run.config["promote_to_docs"])
+        self.assertFalse(run.config["dry_run"])
+        event_names = [item["event"] for item in run.events]
+        self.assertNotIn("diagnosis_dry_run", event_names)
+        self.assertIn("python_adapter_chain_completed", event_names)
+        marker = run.run_dir / "artifacts" / "adapter_invocations.jsonl"
+        self.assertTrue(marker.is_file())
+        invocations = [
+            json.loads(line)
+            for line in marker.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual([item["script"] for item in invocations], expected_scripts)
+        self.assertTrue(all(item["scenario_ids"] == ["CASE-RUNTIME-001"] for item in invocations))
+        invocation_by_script = {item["script"]: item for item in invocations}
+        for script in (
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+        ):
+            argv = invocation_by_script[script]["argv"]
+            self.assertIn("--scenario-id", argv)
+            self.assertIn("CASE-RUNTIME-001", argv)
+        artifact_names = {item["name"] for item in run.artifacts}
+        self.assertIn("adapter_run_competition_demo.stdout.log", artifact_names)
+        self.assertIn("adapter_run_final_award_check.stdout.log", artifact_names)
+        self.assertIn("run_summary.json", artifact_names)
+        summary = json.loads((run.run_dir / "artifacts" / "run_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["status"], "completed")
+        self.assertEqual(summary["adapter_mode"], "runtime_adapter_chain")
+        self.assertFalse(summary["production_applicable"])
+
+    def test_start_run_defaults_to_full_non_dry_adapter_chain_for_uploaded_package(self) -> None:
+        expected_scripts = [
+            "network_demo/run_competition_demo.py",
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+            "network_demo/evaluation/run_dataset_realism_audit.py",
+            "network_demo/evaluation/run_production_readiness_gate.py",
+            "network_demo/evaluation/run_final_award_check.py",
+        ]
+        for relative in expected_scripts:
+            self._write_adapter_stub(relative)
+
+        before_scorecard = self.scorecard.read_text(encoding="utf-8")
+        manager = self._new_manager(promote_to_docs=False)
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+        run = manager.start_run({"package_id": package.package_id})
+
+        self.assertEqual(run.status, "running")
+        run = manager.wait_for_run(run.run_id, timeout=10)
+        self.assertEqual(run.status, "completed")
+        self.assertFalse(run.config["dry_run"])
+        self.assertEqual(run.config["scenario_scope"], "all")
+        self.assertTrue(run.config["run_benchmark"])
+        self.assertTrue(run.config["run_gate"])
+        self.assertTrue(run.config["run_final_check"])
+        self.assertEqual(self.scorecard.read_text(encoding="utf-8"), before_scorecard)
+        event_names = [item["event"] for item in run.events]
+        self.assertNotIn("diagnosis_dry_run", event_names)
+        self.assertIn("python_adapter_chain_completed", event_names)
+        marker = run.run_dir / "artifacts" / "adapter_invocations.jsonl"
+        invocations = [
+            json.loads(line)
+            for line in marker.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual([item["script"] for item in invocations], expected_scripts)
+        invocation_by_script = {item["script"]: item for item in invocations}
+        for script in (
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+        ):
+            argv = invocation_by_script[script]["argv"]
+            self.assertIn("--workers", argv)
+            workers_index = argv.index("--workers")
+            self.assertEqual(argv[workers_index + 1], "3")
+        artifact_names = {item["name"] for item in run.artifacts}
+        self.assertIn("run_summary.json", artifact_names)
+        self.assertIn("adapter_run_benchmark.stdout.log", artifact_names)
+        self.assertIn("adapter_run_production_readiness_gate.stdout.log", artifact_names)
+        self.assertIn("adapter_run_final_award_check.stdout.log", artifact_names)
+
+    def test_non_dry_run_continues_after_adapter_failure_and_summarizes_truthfully(self) -> None:
+        expected_scripts = [
+            "network_demo/run_competition_demo.py",
+            "network_demo/evaluation/run_tcegr_algorithm_benchmark.py",
+            "network_demo/evaluation/run_benchmark.py",
+            "network_demo/evaluation/run_dataset_realism_audit.py",
+            "network_demo/evaluation/run_production_readiness_gate.py",
+            "network_demo/evaluation/run_final_award_check.py",
+        ]
+        for relative in expected_scripts:
+            self._write_adapter_stub(
+                relative,
+                exit_code=1 if relative.endswith("run_benchmark.py") else 0,
+            )
+
+        manager = self._new_manager(promote_to_docs=False)
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+        run = manager.start_run(
+            {
+                "package_id": package.package_id,
+                "dry_run": False,
+                "scenario_scope": "single",
+                "scenario_id": "CASE-RUNTIME-001",
+                "run_benchmark": True,
+                "run_gate": True,
+                "run_final_check": True,
+            }
+        )
+
+        self.assertEqual(run.status, "running")
+        run = manager.wait_for_run(run.run_id, timeout=10)
+        self.assertEqual(run.status, "failed")
+        marker = run.run_dir / "artifacts" / "adapter_invocations.jsonl"
+        invocations = [
+            json.loads(line)["script"]
+            for line in marker.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        self.assertEqual(invocations, expected_scripts)
+        event_names = [item["event"] for item in run.events]
+        self.assertIn("python_adapter_failed", event_names)
+        self.assertIn("python_adapter_chain_completed", event_names)
+        stage_status = {(item.get("stage"), item.get("details", {}).get("label")): item.get("status") for item in run.events if item.get("stage")}
+        self.assertEqual(stage_status[("benchmark", "run_benchmark")], "failed")
+        terminal_failures = [item for item in run.events if item.get("stage") == "failed"]
+        self.assertEqual(terminal_failures[-1]["details"]["adapter_failed_labels"], ["run_benchmark"])
+        artifact_names = {item["name"] for item in run.artifacts}
+        self.assertIn("adapter_run_benchmark.stderr.log", artifact_names)
+        self.assertIn("adapter_run_production_readiness_gate.stdout.log", artifact_names)
+        self.assertIn("adapter_run_final_award_check.stdout.log", artifact_names)
+        summary = json.loads((run.run_dir / "artifacts" / "run_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["status"], "failed")
+        self.assertEqual(summary["adapter_failure_count"], 1)
+        self.assertEqual(summary["adapter_failed_labels"], ["run_benchmark"])
+        self.assertFalse(summary["competition_ready"])
+        self.assertFalse(summary["controlled_pilot_ready"])
+        self.assertFalse(summary["production_applicable"])
+
+    def test_runtime_adapter_timeouts_allow_full_diagnosis_chain(self) -> None:
+        manager = RuntimeManager(
+            self.repo_root,
+            promote_to_docs=False,
+            python_executable=sys.executable,
+        )
+
+        self.assertEqual(manager._adapter_timeout_seconds("run_competition_demo"), 300)
+        self.assertGreaterEqual(manager._adapter_timeout_seconds("run_tcegr_algorithm_benchmark"), 900)
+        self.assertGreaterEqual(manager._adapter_timeout_seconds("run_benchmark"), 900)
+        self.assertGreaterEqual(manager._adapter_timeout_seconds("run_production_readiness_gate"), 900)
+        self.assertGreaterEqual(manager._adapter_timeout_seconds("run_final_award_check"), 900)
+
+    def test_benchmark_summary_keeps_top_level_production_boundary_false(self) -> None:
+        script = self.repo_root / "network_demo" / "evaluation" / "run_benchmark.py"
+        script.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(Path(__file__).resolve().parents[1] / "evaluation" / "run_benchmark.py", script)
+        text = script.read_text(encoding="utf-8")
+
+        self.assertIn('"production_applicable": False', text)
 
     def test_smoke_cli_exits_zero_against_temp_repo(self) -> None:
         script = Path(__file__).resolve().parents[1] / "runtime_api" / "serve.py"

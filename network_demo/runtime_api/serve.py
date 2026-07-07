@@ -229,6 +229,7 @@ def run_smoke(repo_root: Path, promote_to_docs: bool = False) -> dict[str, Any]:
                 "run_final_check": True,
             }
         )
+        run = manager.wait_for_run(run.run_id, timeout=30)
     return {
         "status": "ok" if package.validation.get("valid") and run.status == "completed" else "failed",
         "package": package.to_json(),

@@ -7,14 +7,16 @@ from typing import Any
 
 try:
     from network_demo.adapters import load_dataset
+    from network_demo.runtime_paths import runtime_data_dir
 except ModuleNotFoundError:
     import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from network_demo.adapters import load_dataset
+    from network_demo.runtime_paths import runtime_data_dir
 
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = runtime_data_dir()
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 SOURCE_FIELD_NAMES = (
     "source_system",

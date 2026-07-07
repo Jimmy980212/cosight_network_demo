@@ -25,6 +25,11 @@ body {
   font-family: Inter, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
 }
 
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 button,
 select {
   font: inherit;
@@ -688,11 +693,17 @@ main {
 }
 
 .check-row {
+  min-width: 0;
   grid-template-columns: minmax(0, 1fr) auto;
   padding: 10px 12px;
   border-radius: 8px;
   border: 1px solid var(--line);
   background: #fbfcfe;
+}
+
+.check-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .check-row.ok strong {
@@ -926,6 +937,7 @@ main {
 }
 
 .runtime-toggles label {
+  min-width: 0;
   min-height: 36px;
   padding: 8px 10px;
   border: 1px solid #dce7ef;
@@ -937,6 +949,7 @@ main {
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .runtime-toggles input {
@@ -947,7 +960,8 @@ main {
 
 .run-status,
 .runtime-boundary,
-.loaded-run-banner {
+.loaded-run-banner,
+.runtime-mode-summary {
   padding: 9px 10px;
   border-radius: 6px;
   background: #edf4f7;
@@ -957,13 +971,18 @@ main {
   overflow-wrap: anywhere;
 }
 
+.runtime-help {
+  overflow-wrap: anywhere;
+}
+
 .runtime-progress {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
 }
 
 .runtime-progress span {
+  min-width: 0;
   min-height: 34px;
   padding: 8px;
   border: 1px solid #dce7ef;
@@ -973,12 +992,276 @@ main {
   text-align: center;
   font-size: 12px;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .runtime-progress span.done {
   border-color: #b8dcc9;
   background: #f0faf4;
   color: var(--green);
+}
+
+.runtime-progress span.failed {
+  border-color: #efc9c5;
+  background: #fff3f0;
+  color: #a4473e;
+}
+
+.current-stage-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cfe0ec;
+  border-radius: 8px;
+  background: #ffffff;
+  display: grid;
+  gap: 10px;
+}
+
+.current-stage-card > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.current-stage-card strong,
+.current-stage-card p,
+.adapter-status-row strong,
+.adapter-status-row span,
+.live-event-row strong,
+.live-event-row p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.current-stage-card strong {
+  color: var(--ink);
+}
+
+.current-stage-card span {
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #edf4f7;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.current-stage-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.current-stage-card.running,
+.current-stage-card.started {
+  border-color: #b7d3e8;
+  background: #f4f9fd;
+}
+
+.current-stage-card.completed {
+  border-color: #b8dcc9;
+  background: #f0faf4;
+}
+
+.current-stage-card.failed {
+  border-color: #efc4bf;
+  background: #fff8f7;
+}
+
+.current-stage-card.failed span {
+  background: #ffe3df;
+  color: #9b3229;
+}
+
+.runtime-progress-meter {
+  position: relative;
+  min-width: 0;
+  height: 20px;
+  border-radius: 999px;
+  background: #dfe8f0;
+  overflow: hidden;
+}
+
+.runtime-progress-meter span {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  background: linear-gradient(90deg, var(--teal), var(--green));
+}
+
+.runtime-progress-meter strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1f3442;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.runtime-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+}
+
+.runtime-stage {
+  min-width: 0;
+  min-height: 78px;
+  padding: 8px;
+  border: 1px solid #dce7ef;
+  border-radius: 8px;
+  background: #ffffff;
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.runtime-stage span {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #edf4f7;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.runtime-stage strong,
+.runtime-stage small {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.runtime-stage strong {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.runtime-stage small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.runtime-stage.started,
+.runtime-stage.running {
+  border-color: #b7d3e8;
+  background: #f4f9fd;
+}
+
+.runtime-stage.completed {
+  border-color: #b8dcc9;
+  background: #f0faf4;
+}
+
+.runtime-stage.completed span {
+  background: #dff4e9;
+  color: var(--green);
+}
+
+.runtime-stage.failed {
+  border-color: #efc4bf;
+  background: #fff8f7;
+}
+
+.runtime-stage.failed span {
+  background: #ffe3df;
+  color: #9b3229;
+}
+
+.adapter-status-list,
+.live-event-stream {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.adapter-status-list.empty,
+.live-event-stream.empty {
+  min-height: 56px;
+  padding: 12px;
+  border: 1px solid #dce7ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--muted);
+  align-content: center;
+  font-size: 12px;
+}
+
+.adapter-status-row,
+.live-event-row {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #dce7ef;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.adapter-status-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.adapter-status-row strong,
+.live-event-row strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.adapter-status-row span,
+.live-event-row p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.adapter-status-row.failed,
+.live-event-row.failed {
+  border-color: #efc4bf;
+  background: #fff8f7;
+}
+
+.adapter-status-row.completed,
+.live-event-row.completed {
+  border-color: #b8dcc9;
+  background: #f0faf4;
+}
+
+.live-event-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 0.8fr);
+  gap: 4px 8px;
+}
+
+.live-event-row span {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #edf4f7;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.live-event-row p {
+  grid-column: 2;
+  margin: 0;
 }
 
 .runtime-log-panel,
@@ -1024,6 +1307,15 @@ main {
   place-items: center;
   font-size: 12px;
   font-weight: 900;
+}
+
+.runtime-log-row.failed {
+  border-color: #efc9c5;
+  background: #fff8f6;
+}
+
+.runtime-log-row.failed span {
+  background: #a4473e;
 }
 
 .runtime-log-row strong,
@@ -1142,6 +1434,19 @@ select:disabled {
 
   .runtime-progress {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .runtime-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adapter-status-row,
+  .live-event-row {
+    grid-template-columns: 1fr;
+  }
+
+  .live-event-row p {
+    grid-column: auto;
   }
 
   .frontier-row span,

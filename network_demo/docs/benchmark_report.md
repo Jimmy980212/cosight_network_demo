@@ -30,7 +30,7 @@
 - 事故证据图：present=`True`，节点=`77`，边=`152`，domains=`15`，counter_边=`28`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'manual_only': 1}`；风险分布：`{'low': 3, 'critical': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`55.69` 秒
+- 耗时：`62.98` 秒
 
 ### CASE-RADIO-INTERFERENCE-002 无线干扰与质量劣化
 
@@ -55,7 +55,7 @@
 - 事故证据图：present=`True`，节点=`81`，边=`156`，domains=`15`，counter_边=`31`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'manual_only': 1, 'approval_required': 1, 'observe': 2}`；风险分布：`{'critical': 1, 'high': 1, 'low': 2}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`56.1` 秒
+- 耗时：`64.88` 秒
 
 ### CASE-MOBILITY-PARAM-003 参数变更后的移动性 KPI 劣化
 
@@ -80,7 +80,7 @@
 - 事故证据图：present=`True`，节点=`80`，边=`155`，domains=`15`，counter_边=`30`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'approval_required': 3, 'observe': 1}`；风险分布：`{'high': 3, 'low': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`54.88` 秒
+- 耗时：`65.22` 秒
 
 ### CASE-NEIGHBOR-MISSING-004 邻区关系变更导致边界移动性劣化
 
@@ -105,7 +105,7 @@
 - 事故证据图：present=`True`，节点=`80`，边=`155`，domains=`15`，counter_边=`30`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'approval_required': 3, 'observe': 1}`；风险分布：`{'high': 3, 'low': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`53.92` 秒
+- 耗时：`54.26` 秒
 
 ### CASE-RADIO-CAPACITY-005 事件高峰期无线质量和容量劣化
 
@@ -130,7 +130,7 @@
 - 事故证据图：present=`True`，节点=`80`，边=`155`，domains=`15`，counter_边=`30`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'manual_only': 1, 'approval_required': 1, 'observe': 2}`；风险分布：`{'critical': 1, 'high': 1, 'low': 2}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`53.7` 秒
+- 耗时：`53.42` 秒
 
 ### CASE-TRANSPORT-MULTICELL-006 多小区传输汇聚拥塞
 
@@ -155,7 +155,7 @@
 - 事故证据图：present=`True`，节点=`77`，边=`152`，domains=`15`，counter_边=`28`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'manual_only': 1}`；风险分布：`{'low': 3, 'critical': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`55.44` 秒
+- 耗时：`53.92` 秒
 
 ### CASE-UPF-LATENCY-007 核心网 UPF 用户面时延与 N6 拥塞
 
@@ -180,9 +180,9 @@
 - 事故证据图：present=`True`，节点=`82`，边=`161`，domains=`15`，counter_边=`32`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'approval_required': 1}`；风险分布：`{'low': 3, 'high': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`53.85` 秒
+- 耗时：`53.86` 秒
 
-### CASE-ALARM-SUPPRESSED-008 告警抑制 profile 配置 掩盖小区退服
+### CASE-ALARM-SUPPRESSED-008 告警抑制 profile 掩盖小区退服
 
 - Top1 根因：`告警抑制导致小区退服漏告警`
 - 预期根因：`告警抑制导致小区退服漏告警`
@@ -205,7 +205,7 @@
 - 事故证据图：present=`True`，节点=`78`，边=`157`，domains=`15`，counter_边=`28`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'approval_required': 1}`；风险分布：`{'low': 3, 'high': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`58.18` 秒
+- 耗时：`53.4` 秒
 
 ### CASE-FALSE-ALARM-009 无用户可感知影响的轻微 RAN 告警
 
@@ -230,7 +230,7 @@
 - 事故证据图：present=`True`，节点=`80`，边=`159`，domains=`15`，counter_边=`31`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'recommend': 1}`；风险分布：`{'low': 3, 'medium': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'topology']`，fallback=`False`
-- 耗时：`63.36` 秒
+- 耗时：`53.14` 秒
 
 ### CASE-ENTERPRISE-SLA-010 白金切片企业 SLA 时延抖动
 
@@ -255,4 +255,4 @@
 - 事故证据图：present=`True`，节点=`82`，边=`161`，domains=`15`，counter_边=`32`，closed_loop=`True`，rca_可解释性=`True`，receipt_reconciliation=`False`
 - 动作分布：`{'observe': 3, 'approval_required': 1}`；风险分布：`{'low': 3, 'high': 1}`
 - 数据来源：modes=`['synthetic']`，systems=`['network_demo_json']`，datasets=`['action_policy', 'alarm_events', 'business_impact', 'config_snapshots', 'fault_cases', 'kpi_samples', 'tickets', 'topology']`，fallback=`False`
-- 耗时：`54.38` 秒
+- 耗时：`41.85` 秒

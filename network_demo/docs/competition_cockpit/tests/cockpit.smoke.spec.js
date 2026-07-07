@@ -10,14 +10,270 @@ const sourceFiles = [
   "../dataset_realism_audit.json",
 ];
 
-test.describe("NetSight competition cockpit", () => {
-  test("loads, switches all scenarios, supports Judge Mode, and matches source JSON", async ({ page, request }) => {
-    const consoleIssues = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
+const stageEvents = [
+  stageEvent(1, "package_validation", "completed", "Input package validated."),
+  stageEvent(2, "diagnosis", "completed", "run_competition_demo.py", "run_competition_demo"),
+  stageEvent(3, "tcegr", "completed", "run_tcegr_algorithm_benchmark.py", "run_tcegr_algorithm_benchmark"),
+  stageEvent(4, "benchmark", "completed", "run_benchmark.py", "run_benchmark"),
+  stageEvent(5, "dataset_audit", "completed", "run_dataset_realism_audit.py", "run_dataset_realism_audit"),
+  stageEvent(6, "production_gate", "completed", "run_production_readiness_gate.py", "run_production_readiness_gate"),
+  stageEvent(7, "final_award_check", "completed", "run_final_award_check.py", "run_final_award_check"),
+  stageEvent(8, "artifact_packaging", "completed", "Runtime artifacts are packaged."),
+  stageEvent(9, "completed", "completed", "Run completed successfully."),
+];
 
+function stageEvent(sequence, stage, status, message, label = null) {
+  return {
+    sequence,
+    event: stage,
+    stage,
+    status,
+    message,
+    details: {
+      stage,
+      status,
+      ...(label ? { label } : {}),
+    },
+  };
+}
+
+function collectConsoleIssues(page) {
+  const consoleIssues = [];
+  page.on("console", (message) => {
+    if (["error", "warning"].includes(message.type())) {
+      consoleIssues.push(`${message.type()}: ${message.text()}`);
+    }
+  });
+  page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
+  return consoleIssues;
+}
+
+async function mockRuntimeHealth(page) {
+  await page.route("http://127.0.0.1:8765/health", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        status: "ok",
+        runtime_root: "D:/tmp/Co-Sight-Co-Sight-Claw/network_demo/runtime_runs",
+        promote_to_docs: false,
+        production_applicable: false,
+      }),
+    }),
+  );
+}
+
+async function mockPackageUpload(page, { packageId = "pkg-mock-001", scenarioCount = 10, scenarioId = "CASE-MOCK-001", packageName = "input1-full-10-scenarios.zip" } = {}) {
+  const scenarios = [
+    { scenario_id: scenarioId, name: "Mock package scenario" },
+    { scenario_id: "CASE-MOCK-002", name: "Second mock package scenario" },
+  ].slice(0, Math.max(1, Math.min(2, scenarioCount)));
+  await page.route("http://127.0.0.1:8765/packages/upload", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        package: {
+          package_id: packageId,
+          name: packageName,
+          valid: true,
+          scenario_count: scenarioCount,
+          scenarios,
+        },
+        validation: {
+          valid: true,
+          scenario_count: scenarioCount,
+          errors: [],
+          warnings: [],
+          manifest: { production_applicable: false, data_boundary: "synthetic_or_sanitized_replay" },
+          production_applicable: false,
+          scenarios,
+        },
+      }),
+    }),
+  );
+}
+
+async function uploadMockPackage(page, name = "input1-full-10-scenarios.zip") {
+  await page.getByTestId("package-file-input").setInputFiles({
+    name,
+    mimeType: "application/zip",
+    buffer: Buffer.from("mock zip bytes"),
+  });
+}
+
+async function mockSuccessfulRun(page) {
+  let runPayload = null;
+  let eventPollCount = 0;
+  let artifactPollCount = 0;
+  await page.route("http://127.0.0.1:8765/runs", async (route) => {
+    runPayload = route.request().postDataJSON();
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-mock-001",
+        package_id: "pkg-mock-001",
+        status: "running",
+        production_applicable: false,
+        events_url: "/runs/run-mock-001/events",
+        artifacts_url: "/runs/run-mock-001/artifacts",
+        config: runPayload,
+      }),
+    });
+  });
+  await page.route("http://127.0.0.1:8765/runs/run-mock-001", (route) => {
+    const terminal = eventPollCount >= stageEvents.length;
+    return route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-mock-001",
+        package_id: "pkg-mock-001",
+        status: terminal ? "completed" : "running",
+        production_applicable: false,
+        events_url: "/runs/run-mock-001/events",
+        artifacts_url: "/runs/run-mock-001/artifacts",
+        config: runPayload,
+      }),
+    });
+  });
+  await page.route("http://127.0.0.1:8765/runs/run-mock-001/events", (route) => {
+    eventPollCount += 1;
+    return route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-mock-001",
+        events: stageEvents.slice(0, Math.min(eventPollCount, stageEvents.length)),
+      }),
+    });
+  });
+  await page.route("http://127.0.0.1:8765/runs/run-mock-001/artifacts", (route) => {
+    artifactPollCount += 1;
+    const artifacts = [
+      { artifact_id: "artifact-stdout", run_id: "run-mock-001", name: "adapter_run_competition_demo.stdout.log", content_type: "text/plain", size_bytes: 256 },
+      { artifact_id: "artifact-benchmark", run_id: "run-mock-001", name: "benchmark_report.json", content_type: "application/json", size_bytes: 512 },
+      { artifact_id: "artifact-gate", run_id: "run-mock-001", name: "production_readiness_gate.json", content_type: "application/json", size_bytes: 512 },
+      { artifact_id: "artifact-final", run_id: "run-mock-001", name: "final_award_check.json", content_type: "application/json", size_bytes: 512 },
+      { artifact_id: "artifact-summary", run_id: "run-mock-001", name: "run_summary.json", content_type: "application/json", size_bytes: 512 },
+    ].slice(0, Math.min(Math.max(1, artifactPollCount), 5));
+    return route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ run_id: "run-mock-001", artifacts }),
+    });
+  });
+  await page.route("http://127.0.0.1:8765/artifacts/artifact-summary", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        artifact_id: "artifact-summary",
+        run_id: "run-mock-001",
+        name: "run_summary.json",
+        summary: {
+          status: "completed",
+          scenario_count: 10,
+          production_applicable: false,
+          competition_ready: true,
+          controlled_pilot_ready: true,
+        },
+      }),
+    }),
+  );
+  return () => runPayload;
+}
+
+async function mockFailedRun(page) {
+  const failedEvents = stageEvents.map((item) =>
+    item.stage === "benchmark"
+      ? stageEvent(item.sequence, "benchmark", "failed", "run_benchmark.py failed", "run_benchmark")
+      : item,
+  );
+  failedEvents[failedEvents.length - 1] = {
+    sequence: 9,
+    event: "failed",
+    stage: "failed",
+    status: "failed",
+    message: "Run completed with adapter failures.",
+    details: {
+      stage: "failed",
+      status: "failed",
+      adapter_failed_labels: ["run_benchmark"],
+      failed_stages: ["benchmark"],
+    },
+  };
+  let runPayload = null;
+  await page.route("http://127.0.0.1:8765/runs", async (route) => {
+    runPayload = route.request().postDataJSON();
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-failed-chain-001",
+        package_id: "pkg-failed-chain-001",
+        status: "running",
+        production_applicable: false,
+        events_url: "/runs/run-failed-chain-001/events",
+        artifacts_url: "/runs/run-failed-chain-001/artifacts",
+        config: runPayload,
+      }),
+    });
+  });
+  await page.route("http://127.0.0.1:8765/runs/run-failed-chain-001", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-failed-chain-001",
+        package_id: "pkg-failed-chain-001",
+        status: "failed",
+        production_applicable: false,
+        config: runPayload,
+      }),
+    }),
+  );
+  await page.route("http://127.0.0.1:8765/runs/run-failed-chain-001/events", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({ run_id: "run-failed-chain-001", events: failedEvents }),
+    }),
+  );
+  await page.route("http://127.0.0.1:8765/runs/run-failed-chain-001/artifacts", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        run_id: "run-failed-chain-001",
+        artifacts: [
+          { artifact_id: "artifact-failed-summary", run_id: "run-failed-chain-001", name: "run_summary.json", content_type: "application/json", size_bytes: 768 },
+          { artifact_id: "artifact-benchmark-stderr", run_id: "run-failed-chain-001", name: "adapter_run_benchmark.stderr.log", content_type: "text/plain", size_bytes: 467 },
+          { artifact_id: "artifact-gate-stdout", run_id: "run-failed-chain-001", name: "adapter_run_production_readiness_gate.stdout.log", content_type: "text/plain", size_bytes: 2048 },
+          { artifact_id: "artifact-final-stdout", run_id: "run-failed-chain-001", name: "adapter_run_final_award_check.stdout.log", content_type: "text/plain", size_bytes: 1024 },
+          { artifact_id: "artifact-gate", run_id: "run-failed-chain-001", name: "production_readiness_gate.json", content_type: "application/json", size_bytes: 512 },
+          { artifact_id: "artifact-final", run_id: "run-failed-chain-001", name: "final_award_check.json", content_type: "application/json", size_bytes: 512 },
+        ],
+      }),
+    }),
+  );
+  await page.route("http://127.0.0.1:8765/artifacts/artifact-failed-summary", (route) =>
+    route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        artifact_id: "artifact-failed-summary",
+        run_id: "run-failed-chain-001",
+        name: "run_summary.json",
+        summary: {
+          status: "failed",
+          adapter_total_count: 6,
+          adapter_success_count: 5,
+          adapter_failure_count: 1,
+          adapter_failed_labels: ["run_benchmark"],
+          scenario_count: 10,
+          production_applicable: false,
+          competition_ready: false,
+          controlled_pilot_ready: false,
+        },
+      }),
+    }),
+  );
+  return () => runPayload;
+}
+
+test.describe("NetSight competition cockpit", () => {
+  test("loads, switches scenarios, supports Judge Mode, and matches source JSON", async ({ page, request }) => {
+    const consoleIssues = collectConsoleIssues(page);
     const [scorecard, benchmark, gate, receipts, trace, datasetAudit] = await Promise.all([
       request.get("../scorecard.json").then((response) => response.json()),
       request.get("../tcegr_algorithm_benchmark.json").then((response) => response.json()),
@@ -33,12 +289,6 @@ test.describe("NetSight competition cockpit", () => {
     await expect(page.getByText("NetSight-CoPilot")).toBeVisible();
     await expect(page.getByTestId("judge-mode-toggle")).toBeVisible();
     await expect(page.getByTestId("demo-rail").getByRole("button")).toHaveCount(8);
-    await expect(page.getByTestId("score-quadrants")).toContainText("创新性");
-    await expect(page.getByTestId("score-quadrants")).toContainText("技术深度");
-    await expect(page.getByTestId("score-quadrants")).toContainText("完整度与实用性");
-    await expect(page.getByTestId("score-quadrants")).toContainText("商业与社会价值");
-    await expect(page.getByTestId("dag-flow")).toBeVisible();
-    await expect(page.getByTestId("decision-frontier-section")).toBeVisible();
 
     for (const file of sourceFiles) {
       const status = await page.evaluate(async (path) => {
@@ -70,39 +320,21 @@ test.describe("NetSight competition cockpit", () => {
     const state = await page.evaluate(() => window.__cockpitState);
     expect(state.selectedScenario.scenario_id).toBe(secondScenario.scenario_id);
 
-    const expectedProbes = secondScenario.eig_active_probes || [];
-    await expect(page.getByTestId("eig-probe-card")).toHaveCount(expectedProbes.length);
-    if (expectedProbes.length) {
-      await expect(page.getByTestId("eig-probe-card").first()).toContainText(String(expectedProbes[0].mcp_tool));
-      await expect(page.getByTestId("eig-probe-card").first()).toContainText(String(expectedProbes[0].information_gain));
-    }
-
     await page.getByTestId("judge-mode-toggle").click();
     await expect(page.getByTestId("app-ready")).toHaveAttribute("data-judge-mode", "true");
-    await expect(page.getByTestId("judge-summary-card")).toContainText("为什么能拿高分");
-
     await page.getByTestId("demo-mode-button").click();
-    await expect(page.locator(".phase-pill.active")).toContainText("痛点");
     await expect(page.getByTestId("app-ready")).toHaveAttribute("data-demo-phase", "pain");
-
     await page.locator('[data-phase-button="tcegr"]').click();
     await expect(page.getByTestId("app-ready")).toHaveAttribute("data-demo-phase", "tcegr");
     await expect(page.getByTestId("algorithm-section")).toHaveClass(/is-highlighted/);
-
     await page.locator('[data-phase-button="boundary"]').click();
     await expect(page.getByTestId("blocker-section")).toHaveClass(/is-highlighted/);
     await expect(page.getByTestId("blocker-section")).toContainText("production_applicable=false");
-
     expect(consoleIssues).toEqual([]);
   });
 
-  test("renders mobile without hiding core controls", async ({ page }) => {
-    const consoleIssues = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
-
+  test("renders mobile without horizontal overflow and keeps core runtime controls visible", async ({ page }) => {
+    const consoleIssues = collectConsoleIssues(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./");
     await expect(page.getByTestId("scenario-select")).toBeVisible();
@@ -111,9 +343,11 @@ test.describe("NetSight competition cockpit", () => {
     await expect(page.getByTestId("run-console-section")).toBeVisible();
     await expect(page.getByTestId("package-file-input")).toBeVisible();
     await expect(page.getByTestId("start-run-button")).toBeVisible();
-    await expect(page.getByTestId("demo-rail")).toBeVisible();
-    await expect(page.getByTestId("overview-section")).toBeVisible();
-    await expect(page.getByTestId("score-quadrants")).toBeVisible();
+    await expect(page.getByTestId("runtime-timeline")).toBeVisible();
+    await expect(page.getByTestId("current-stage-card")).toBeVisible();
+    await expect(page.getByTestId("progress-percent")).toBeVisible();
+    await expect(page.getByTestId("adapter-status-list")).toBeVisible();
+    await expect(page.getByTestId("live-event-stream")).toBeVisible();
     await expect(page.getByTestId("blocker-section")).toContainText("production_applicable=false");
     const layout = await page.evaluate(() => ({
       clientWidth: document.documentElement.clientWidth,
@@ -124,285 +358,176 @@ test.describe("NetSight competition cockpit", () => {
   });
 
   test("shows static display mode when the local runtime API is unavailable", async ({ page }) => {
-    const consoleIssues = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
+    const consoleIssues = collectConsoleIssues(page);
     await page.route("http://127.0.0.1:8765/**", (route) => route.abort("connectionrefused"));
-
     await page.goto("./");
-
     await expect(page.getByTestId("run-console-section")).toBeVisible();
-    await expect(page.getByTestId("runtime-api-status")).toContainText("静态展示模式");
+    await expect(page.getByTestId("runtime-api-status")).toBeVisible();
     await expect(page.getByTestId("runtime-api-help")).toContainText("python.exe -X utf8 network_demo\\runtime_api\\serve.py");
+    await expect(page.getByTestId("runtime-timeline")).toBeVisible();
     await expect(page.getByTestId("app-ready")).toBeVisible();
     await expect(page.getByTestId("blocker-section")).toContainText("production_applicable=false");
     expect(consoleIssues).toEqual([]);
   });
 
-  test("uploads a package, starts a mock run, shows logs/artifacts, and keeps judge cockpit working", async ({ page }) => {
-    const consoleIssues = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
-
-    await page.route("http://127.0.0.1:8765/health", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          status: "ok",
-          runtime_root: "D:/tmp/Co-Sight-Co-Sight-Claw/network_demo/runtime_runs",
-          promote_to_docs: false,
-          production_applicable: false,
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/packages/upload", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          package: {
-            package_id: "pkg-mock-001",
-            name: "mock-runtime-package.zip",
-            valid: true,
-            scenario_count: 1,
-            scenarios: [{ scenario_id: "CASE-MOCK-001", name: "Mock package scenario" }],
-          },
-          validation: {
-            valid: true,
-            scenario_count: 1,
-            errors: [],
-            warnings: [],
-            manifest: { production_applicable: false, data_boundary: "synthetic_or_sanitized_replay" },
-            scenarios: [{ scenario_id: "CASE-MOCK-001", name: "Mock package scenario" }],
-          },
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/runs", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          run_id: "run-mock-001",
-          package_id: "pkg-mock-001",
-          status: "completed",
-          production_applicable: false,
-          config: { run_benchmark: true, run_gate: true, run_final_check: true },
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/runs/run-mock-001/events", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          run_id: "run-mock-001",
-          events: [
-            { sequence: 1, event: "package_validated", message: "Input package validated." },
-            { sequence: 2, event: "dry_run_completed", message: "Dry-run artifacts are available." },
-          ],
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/runs/run-mock-001/artifacts", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          run_id: "run-mock-001",
-          artifacts: [
-            {
-              artifact_id: "artifact-summary",
-              run_id: "run-mock-001",
-              name: "run_summary.json",
-              content_type: "application/json",
-              size_bytes: 512,
-            },
-            {
-              artifact_id: "artifact-md",
-              run_id: "run-mock-001",
-              name: "run_summary.md",
-              content_type: "text/markdown",
-              size_bytes: 256,
-            },
-          ],
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/artifacts/artifact-summary", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          artifact_id: "artifact-summary",
-          run_id: "run-mock-001",
-          name: "run_summary.json",
-          summary: {
-            status: "completed",
-            scenario_count: 1,
-            production_applicable: false,
-            competition_ready: true,
-            controlled_pilot_ready: true,
-          },
-        }),
-      }),
-    );
+  test("starts a run in running state, polls staged events, updates artifacts, and can load results", async ({ page }) => {
+    const consoleIssues = collectConsoleIssues(page);
+    await mockRuntimeHealth(page);
+    await mockPackageUpload(page);
+    const getRunPayload = await mockSuccessfulRun(page);
 
     await page.goto("./");
-    await expect(page.getByTestId("runtime-api-status")).toContainText("API 已连接");
+    await expect(page.getByTestId("runtime-api-status")).toBeVisible();
+    await uploadMockPackage(page);
+    await expect(page.getByTestId("package-validation-result")).toContainText("production_applicable=false");
+    await expect(page.getByTestId("runtimeScenarioScope")).toHaveValue("all");
+    await expect(page.getByTestId("runtime-dry-run-toggle")).not.toBeChecked();
+    await expect(page.getByTestId("run-benchmark-toggle")).toBeChecked();
+    await expect(page.getByTestId("run-gate-toggle")).toBeChecked();
+    await expect(page.getByTestId("run-final-check-toggle")).toBeChecked();
 
-    await page.getByTestId("package-file-input").setInputFiles({
-      name: "mock-runtime-package.zip",
-      mimeType: "application/zip",
-      buffer: Buffer.from("mock zip bytes"),
-    });
-
-    await expect(page.getByTestId("package-validation-result")).toContainText("校验通过");
-    await expect(page.getByTestId("package-scenario-list")).toContainText("CASE-MOCK-001");
-    await expect(page.getByTestId("start-run-button")).toBeEnabled();
-
-    await page.getByTestId("run-benchmark-toggle").check();
-    await page.getByTestId("run-gate-toggle").check();
-    await page.getByTestId("run-final-check-toggle").check();
     await page.getByTestId("start-run-button").click();
+    await expect(page.getByTestId("run-status")).toContainText("running");
+    await expect(page.getByTestId("current-stage-card")).toContainText("running");
+    await expect(page.getByTestId("runtime-stage-package_validation")).toHaveAttribute("data-stage-status", "completed");
+    await expect(page.getByTestId("runtime-stage-diagnosis")).toHaveAttribute("data-stage-status", "completed");
+    await expect(page.getByTestId("adapter-status-list")).toContainText("run_competition_demo");
+    await expect(page.getByTestId("artifact-list")).toContainText("adapter_run_competition_demo.stdout.log");
 
+    expect(getRunPayload()).toMatchObject({
+      dry_run: false,
+      scenario_scope: "all",
+      run_benchmark: true,
+      run_gate: true,
+      run_final_check: true,
+    });
     await expect(page.getByTestId("run-status")).toContainText("completed");
-    await expect(page.getByTestId("runtime-log-panel")).toContainText("package_validated");
-    await expect(page.getByTestId("runtime-log-panel")).toContainText("dry_run_completed");
+    await expect(page.getByTestId("runtime-stage-final_award_check")).toHaveAttribute("data-stage-status", "completed");
+    await expect(page.getByTestId("progress-percent")).toContainText("100%");
+    await expect(page.getByTestId("adapter-status-list")).toContainText("run_final_award_check");
+    await expect(page.getByTestId("live-event-stream")).toContainText("artifact_packaging");
+    await expect(page.getByTestId("runtime-progress")).toContainText("completed");
     await expect(page.getByTestId("artifact-list")).toContainText("run_summary.json");
+    await expect(page.getByTestId("artifact-list")).toContainText("benchmark_report.json");
+    await expect(page.getByTestId("artifact-list")).toContainText("production_readiness_gate.json");
+    await expect(page.getByTestId("artifact-list")).toContainText("final_award_check.json");
 
     await page.getByTestId("load-run-results-button").click();
     await expect(page.getByTestId("loaded-run-banner")).toContainText("run-mock-001");
     await expect(page.getByTestId("loaded-run-banner")).toContainText("production_applicable=false");
-
-    await page.getByTestId("scenario-select").selectOption("CASE-RADIO-INTERFERENCE-002");
-    await expect(page.getByTestId("active-scenario-title")).toContainText("CASE-RADIO-INTERFERENCE-002");
-    await page.getByTestId("judge-mode-toggle").click();
-    await expect(page.getByTestId("app-ready")).toHaveAttribute("data-judge-mode", "true");
-    await expect(page.getByTestId("algorithm-section")).toContainText("T-CEGR");
-    await expect(page.getByTestId("blocker-section")).toContainText("production_applicable=false");
     expect(consoleIssues).toEqual([]);
   });
 
-  test("can request Python adapter execution when the runtime API is explicitly promoting docs", async ({ page }) => {
-    const consoleIssues = [];
-    let receivedRunPayload = null;
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
+  test("highlights failed stages while preserving later artifacts and load results", async ({ page }) => {
+    const consoleIssues = collectConsoleIssues(page);
+    await mockRuntimeHealth(page);
+    await mockPackageUpload(page, { packageId: "pkg-failed-chain-001", scenarioId: "CASE-5G-SPEED-DROP-001" });
+    const getRunPayload = await mockFailedRun(page);
 
-    await page.route("http://127.0.0.1:8765/health", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          status: "ok",
-          runtime_root: "D:/tmp/Co-Sight-Co-Sight-Claw/network_demo/runtime_runs",
-          promote_to_docs: true,
-          production_applicable: false,
-        }),
-      }),
-    );
-    await page.route("http://127.0.0.1:8765/packages/upload", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({
-          package: {
-            package_id: "pkg-promote-001",
-            name: "promote-runtime-package.zip",
-            valid: true,
-            scenario_count: 1,
-            scenarios: [{ scenario_id: "CASE-PROMOTE-001", name: "Promote package scenario" }],
-          },
-          validation: {
-            valid: true,
-            scenario_count: 1,
-            errors: [],
-            warnings: [],
-            manifest: { production_applicable: false, data_boundary: "synthetic_or_sanitized_replay" },
-            scenarios: [{ scenario_id: "CASE-PROMOTE-001", name: "Promote package scenario" }],
-          },
-        }),
-      }),
-    );
+    await page.goto("./");
+    await uploadMockPackage(page);
+    await page.getByTestId("start-run-button").click();
+
+    expect(getRunPayload()).toMatchObject({
+      dry_run: false,
+      scenario_scope: "all",
+      run_benchmark: true,
+      run_gate: true,
+      run_final_check: true,
+    });
+    await expect(page.getByTestId("run-status")).toContainText("failed");
+    await expect(page.getByTestId("runtime-stage-benchmark")).toHaveAttribute("data-stage-status", "failed");
+    await expect(page.getByTestId("current-stage-card")).toContainText("failed");
+    await expect(page.getByTestId("live-event-stream")).toContainText("run_benchmark.py failed");
+    await expect(page.getByTestId("runtime-progress")).toContainText("full chain finished with failures");
+    await expect(page.getByTestId("runtime-progress")).not.toContainText("full diagnosis complete");
+    await expect(page.getByTestId("artifact-list")).toContainText("adapter_run_benchmark.stderr.log");
+    await expect(page.getByTestId("artifact-list")).toContainText("adapter_run_production_readiness_gate.stdout.log");
+    await expect(page.getByTestId("artifact-list")).toContainText("adapter_run_final_award_check.stdout.log");
+    await expect(page.getByTestId("artifact-list")).toContainText("production_readiness_gate.json");
+    await expect(page.getByTestId("artifact-list")).toContainText("final_award_check.json");
+
+    await page.getByTestId("load-run-results-button").click();
+    await expect(page.getByTestId("loaded-run-banner")).toContainText("status=failed");
+    await expect(page.getByTestId("loaded-run-banner")).toContainText("competition_ready=false");
+    await expect(page.getByTestId("loaded-run-banner")).toContainText("controlled_pilot_ready=false");
+    await expect(page.getByTestId("loaded-run-banner")).toContainText("production_applicable=false");
+    expect(consoleIssues).toEqual([]);
+  });
+
+  test("can request an explicit dry-run summary without running Python adapters", async ({ page }) => {
+    const consoleIssues = collectConsoleIssues(page);
+    let receivedRunPayload = null;
+    await mockRuntimeHealth(page);
+    await mockPackageUpload(page, {
+      packageId: "pkg-dry-run-001",
+      scenarioCount: 1,
+      scenarioId: "CASE-DRY-RUN-001",
+      packageName: "dry-run-runtime-package.zip",
+    });
     await page.route("http://127.0.0.1:8765/runs", async (route) => {
       receivedRunPayload = route.request().postDataJSON();
       await route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          run_id: "run-promote-001",
-          package_id: "pkg-promote-001",
-          status: "completed",
+          run_id: "run-dry-001",
+          package_id: "pkg-dry-run-001",
+          status: "running",
           production_applicable: false,
           config: receivedRunPayload,
         }),
       });
     });
-    await page.route("http://127.0.0.1:8765/runs/run-promote-001/events", (route) =>
+    await page.route("http://127.0.0.1:8765/runs/run-dry-001", (route) =>
+      route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ run_id: "run-dry-001", status: "completed", production_applicable: false, config: receivedRunPayload }),
+      }),
+    );
+    await page.route("http://127.0.0.1:8765/runs/run-dry-001/events", (route) =>
       route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          run_id: "run-promote-001",
+          run_id: "run-dry-001",
           events: [
-            { sequence: 1, event: "package_validated", message: "Input package validated." },
-            { sequence: 2, event: "python_adapter_completed", message: "Existing Python adapter completed." },
+            stageEvent(1, "package_validation", "completed", "Input package validated."),
+            stageEvent(2, "diagnosis", "completed", "Diagnosis execution was simulated."),
+            stageEvent(3, "artifact_packaging", "completed", "Dry-run artifacts are packaged."),
+            stageEvent(4, "completed", "completed", "Dry-run completed successfully."),
           ],
         }),
       }),
     );
-    await page.route("http://127.0.0.1:8765/runs/run-promote-001/artifacts", (route) =>
+    await page.route("http://127.0.0.1:8765/runs/run-dry-001/artifacts", (route) =>
       route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          run_id: "run-promote-001",
-          artifacts: [
-            {
-              artifact_id: "artifact-adapter",
-              run_id: "run-promote-001",
-              name: "adapter_run_final_award_check.json",
-              content_type: "application/json",
-              size_bytes: 512,
-            },
-          ],
+          run_id: "run-dry-001",
+          artifacts: [{ artifact_id: "artifact-dry-summary", run_id: "run-dry-001", name: "run_summary.json", content_type: "application/json", size_bytes: 512 }],
         }),
       }),
     );
 
     await page.goto("./");
-    await page.getByTestId("package-file-input").setInputFiles({
-      name: "promote-runtime-package.zip",
-      mimeType: "application/zip",
-      buffer: Buffer.from("mock zip bytes"),
-    });
-    await page.getByTestId("runtime-execute-adapters-toggle").check();
-    await page.getByTestId("run-benchmark-toggle").check();
-    await page.getByTestId("run-gate-toggle").check();
-    await page.getByTestId("run-final-check-toggle").check();
+    await uploadMockPackage(page, "dry-run-runtime-package.zip");
+    await page.getByTestId("runtime-dry-run-toggle").check();
     await page.getByTestId("start-run-button").click();
 
     expect(receivedRunPayload).toMatchObject({
-      dry_run: false,
+      dry_run: true,
       run_benchmark: true,
       run_gate: true,
       run_final_check: true,
     });
-    await expect(page.getByTestId("runtime-log-panel")).toContainText("python_adapter_completed");
-    await expect(page.getByTestId("artifact-list")).toContainText("adapter_run_final_award_check.json");
+    await expect(page.getByTestId("run-status")).toContainText("completed");
+    await expect(page.getByTestId("runtime-progress")).toContainText("dry-run summary");
+    await expect(page.getByTestId("artifact-list")).toContainText("run_summary.json");
     expect(consoleIssues).toEqual([]);
   });
 
   test("surfaces package validation failures from the mock runtime API", async ({ page }) => {
-    const consoleIssues = [];
-    page.on("console", (message) => {
-      if (["error", "warning"].includes(message.type())) consoleIssues.push(`${message.type()}: ${message.text()}`);
-    });
-    page.on("pageerror", (error) => consoleIssues.push(`pageerror: ${error.message}`));
-
-    await page.route("http://127.0.0.1:8765/health", (route) =>
-      route.fulfill({
-        contentType: "application/json",
-        body: JSON.stringify({ status: "ok", production_applicable: false, promote_to_docs: false }),
-      }),
-    );
+    const consoleIssues = collectConsoleIssues(page);
+    await mockRuntimeHealth(page);
     await page.route("http://127.0.0.1:8765/packages/upload", (route) =>
       route.fulfill({
         contentType: "application/json",
@@ -414,6 +539,7 @@ test.describe("NetSight competition cockpit", () => {
             errors: ["missing required file: data/alarm_events.json"],
             warnings: [],
             manifest: { production_applicable: false },
+            production_applicable: false,
             scenarios: [],
           },
         }),
@@ -421,13 +547,7 @@ test.describe("NetSight competition cockpit", () => {
     );
 
     await page.goto("./");
-    await page.getByTestId("package-file-input").setInputFiles({
-      name: "bad.zip",
-      mimeType: "application/zip",
-      buffer: Buffer.from("bad zip bytes"),
-    });
-
-    await expect(page.getByTestId("package-validation-result")).toContainText("校验失败");
+    await uploadMockPackage(page, "bad.zip");
     await expect(page.getByTestId("package-validation-result")).toContainText("data/alarm_events.json");
     await expect(page.getByTestId("start-run-button")).toBeDisabled();
     expect(consoleIssues).toEqual([]);

@@ -4,13 +4,13 @@ import json
 from pathlib import Path
 from typing import Any
 
+from network_demo.runtime_paths import runtime_scenario_catalog_path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCENARIO_CATALOG_PATH = REPO_ROOT / "network_demo" / "data" / "scenario_catalog.json"
 
 
 def load_scenario_catalog() -> list[dict[str, Any]]:
-    payload = json.loads(SCENARIO_CATALOG_PATH.read_text(encoding="utf-8"))
+    payload = json.loads(runtime_scenario_catalog_path().read_text(encoding="utf-8"))
     return payload.get("scenarios", [])
 
 
@@ -53,4 +53,3 @@ def scenario_to_context_kwargs(scenario: dict[str, Any]) -> dict[str, Any]:
         "start_time": scenario["start_time"],
         "end_time": scenario["end_time"],
     }
-

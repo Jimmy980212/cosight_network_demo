@@ -1,15 +1,19 @@
 # T-CEGR 算法 基准测试
 
-T-CEGR（时序因果证据图推理器，时序因果证据图推理器（Temporal 因果证据图 Reasoner））会从 KPI、告警、拓扑、配置、工单、知识、业务影响、治理、回执、验证和护栏证据中构建类型化时序因果证据图。
+T-CEGR (时序因果证据图推理器（Temporal 因果证据图 Reasoner）) builds a typed temporal 因果证据图 from KPI, alarm, topology, config, ticket, knowledge, business-impact, governance, receipt, verification, 和 guardrail evidence.
 
 Formula: `score = 0.36*baseline + 0.34*domain_support + 0.09*temporal_alignment + 0.08*topology_prior + 0.06*business_impact - 0.06*counter_evidence - 0.04*evidence_gap - 0.025*action_risk`.
 
 T-CEGR+决策前沿（Decision Frontier）增加了可复现的多目标动作策略层。它不是提示词技巧：代码会围绕根因置信度、SLA 风险、动作风险、可回滚性、审批成本、证据缺口、误派风险和预期 MTTR 节省，对受治理动作做 Pareto/前沿目标排序。
 
-主动取证（Active Evidence Probe）/ 期望信息增益（Expected Information Gain）会按当前 RCA 不确定性、证据缺口、业务风险和 MCP 采集成本，对下一批 MCP 证据调用排序。它只推荐继续取证，并保持 production_applicable=false。
+主动取证（Active Evidence Probe）/ 期望信息增益（Expected Information Gain） ranks the next MCP evidence calls by current RCA 不确定性, evidence gaps, business risk, 和 MCP collection 成本. It recommends evidence gathering only 和 keeps production_applicable=false.
 
 - 状态： `ok`
 - production_applicable: `False`
+- workers: `3`
+- cache hits/misses: `10` / `0`
+- diagnosis cache hits/misses: `0` / `0`
+- total_elapsed_seconds: `0.914`
 - scenario_count: `10`
 - Top1 accuracy: `1.0` (10/10)
 - Top3 accuracy: `1.0` (10/10)

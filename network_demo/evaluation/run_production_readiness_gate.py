@@ -41,126 +41,126 @@ from network_demo.evaluation.run_noc_receipt_contract_check import (
 from network_demo.evaluation.run_noc_expert_feedback_audit import (
     run_audit as run_noc_expert_feedback_audit,
 )
+from network_demo.runtime_paths import (
+    runtime_docs_dir,
+    runtime_or_repo_docs_path,
+    runtime_scenario_catalog_path,
+)
 
 
-DEFAULT_OUTPUT_JSON = REPO_ROOT / "network_demo" / "docs" / "production_readiness_gate.json"
-DEFAULT_OUTPUT_MD = REPO_ROOT / "network_demo" / "docs" / "production_readiness_gate.md"
+DOCS_DIR = runtime_docs_dir()
+DEFAULT_OUTPUT_JSON = DOCS_DIR / "production_readiness_gate.json"
+DEFAULT_OUTPUT_MD = DOCS_DIR / "production_readiness_gate.md"
 DEFAULT_OPERATOR_PROFILE = REPO_ROOT / "network_demo" / "adapters" / "profiles" / "operator_noc_profile.example.json"
 
-SCORECARD_JSON = REPO_ROOT / "network_demo" / "docs" / "scorecard.json"
-TCEGR_BENCHMARK_JSON = REPO_ROOT / "network_demo" / "docs" / "tcegr_algorithm_benchmark.json"
-TCEGR_BENCHMARK_MD = REPO_ROOT / "network_demo" / "docs" / "tcegr_algorithm_benchmark.md"
-MANIFEST_JSON = REPO_ROOT / "network_demo" / "docs" / "competition_demo_manifest.json"
-COMPETITION_REPORT_JSON = REPO_ROOT / "network_demo" / "docs" / "competition_demo_report.json"
-SCENARIO_CATALOG_JSON = REPO_ROOT / "network_demo" / "data" / "scenario_catalog.json"
+SCORECARD_JSON = runtime_or_repo_docs_path("scorecard.json")
+TCEGR_BENCHMARK_JSON = runtime_or_repo_docs_path("tcegr_algorithm_benchmark.json")
+TCEGR_BENCHMARK_MD = runtime_or_repo_docs_path("tcegr_algorithm_benchmark.md")
+MANIFEST_JSON = runtime_or_repo_docs_path("competition_demo_manifest.json")
+COMPETITION_REPORT_JSON = runtime_or_repo_docs_path("competition_demo_report.json")
+SCENARIO_CATALOG_JSON = runtime_scenario_catalog_path()
 PLATFORM_ACTOR_SMOKE_JSON = (
-    REPO_ROOT
-    / "network_demo"
-    / "docs"
-    / "platform_actor_smoke"
-    / "network_diagnosis"
-    / "network_actor_smoke"
-    / "platform_actor_smoke_summary.json"
+    runtime_or_repo_docs_path("platform_actor_smoke/network_diagnosis/network_actor_smoke/platform_actor_smoke_summary.json")
 )
-PLATFORM_DEMO_ENTRY_TRACE_JSON = REPO_ROOT / "network_demo" / "docs" / "platform_demo_entry_trace.json"
-LLM_PLATFORM_TRACE_SMOKE_JSON = REPO_ROOT / "network_demo" / "docs" / "llm_platform_trace_smoke.json"
-WORK_SUBMISSION_README_MD = REPO_ROOT / "network_demo" / "docs" / "work_submission_readme.md"
-SUBMISSION_INDEX_MD = REPO_ROOT / "network_demo" / "docs" / "submission_index.md"
-INTEGRATION_PROFILE_SMOKE_JSON = REPO_ROOT / "network_demo" / "docs" / "integration_profile_smoke.json"
+PLATFORM_DEMO_ENTRY_TRACE_JSON = runtime_or_repo_docs_path("platform_demo_entry_trace.json")
+LLM_PLATFORM_TRACE_SMOKE_JSON = runtime_or_repo_docs_path("llm_platform_trace_smoke.json")
+WORK_SUBMISSION_README_MD = runtime_or_repo_docs_path("work_submission_readme.md")
+SUBMISSION_INDEX_MD = runtime_or_repo_docs_path("submission_index.md")
+INTEGRATION_PROFILE_SMOKE_JSON = runtime_or_repo_docs_path("integration_profile_smoke.json")
 INCIDENT_INPUT_REAL_API_FULL_LOOP_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "incident_input_real_api_full_loop_smoke.json"
+    runtime_or_repo_docs_path("incident_input_real_api_full_loop_smoke.json")
 )
-REAL_API_ADAPTER_SMOKE_JSON = REPO_ROOT / "network_demo" / "docs" / "real_api_adapter_smoke.json"
+REAL_API_ADAPTER_SMOKE_JSON = runtime_or_repo_docs_path("real_api_adapter_smoke.json")
 REAL_API_SAMPLE_ONBOARDING_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "real_api_sample_onboarding_smoke.json"
+    runtime_or_repo_docs_path("real_api_sample_onboarding_smoke.json")
 )
 REAL_API_SAMPLE_EDGE_CASE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "real_api_sample_edge_case_smoke.json"
+    runtime_or_repo_docs_path("real_api_sample_edge_case_smoke.json")
 )
 OPERATOR_ONBOARDING_BUNDLE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_onboarding_bundle_smoke.json"
+    runtime_or_repo_docs_path("operator_onboarding_bundle_smoke.json")
 )
 OPERATOR_ONBOARDING_BUNDLE_EDGE_CASE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_onboarding_bundle_edge_case_smoke.json"
+    runtime_or_repo_docs_path("operator_onboarding_bundle_edge_case_smoke.json")
 )
 OPERATOR_ONBOARDING_TEMPLATE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_onboarding_template_smoke.json"
+    runtime_or_repo_docs_path("operator_onboarding_template_smoke.json")
 )
 OPERATOR_EVIDENCE_INTAKE_AUDIT_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_evidence_intake_audit_smoke.json"
+    runtime_or_repo_docs_path("operator_evidence_intake_audit_smoke.json")
 )
 OPERATOR_EVIDENCE_REQUEST_PACKET_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_evidence_request_packet_smoke.json"
+    runtime_or_repo_docs_path("operator_evidence_request_packet_smoke.json")
 )
 OPERATOR_DELIVERY_STATUS_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_delivery_status_smoke.json"
+    runtime_or_repo_docs_path("operator_delivery_status_smoke.json")
 )
 OPERATOR_SAMPLE_QUALITY_MATRIX_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_sample_quality_matrix_smoke.json"
+    runtime_or_repo_docs_path("operator_sample_quality_matrix_smoke.json")
 )
 OPERATOR_MAPPING_PROFILE_TEMPLATE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operator_mapping_profile_template_smoke.json"
+    runtime_or_repo_docs_path("operator_mapping_profile_template_smoke.json")
 )
 NOC_EXPERT_FEEDBACK_AUDIT_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_expert_feedback_audit_smoke.json"
+    runtime_or_repo_docs_path("noc_expert_feedback_audit_smoke.json")
 )
-NOC_RECEIPT_REAL_API_SMOKE_JSON = REPO_ROOT / "network_demo" / "docs" / "noc_receipt_real_api_smoke.json"
+NOC_RECEIPT_REAL_API_SMOKE_JSON = runtime_or_repo_docs_path("noc_receipt_real_api_smoke.json")
 NOC_RECEIPT_EDGE_CASE_REAL_API_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_receipt_edge_case_real_api_smoke.json"
+    runtime_or_repo_docs_path("noc_receipt_edge_case_real_api_smoke.json")
 )
 NOC_RECEIPT_CONTRACT_CHECK_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_receipt_contract_check_smoke.json"
+    runtime_or_repo_docs_path("noc_receipt_contract_check_smoke.json")
 )
 NOC_RECEIPT_MULTI_SCENARIO_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_receipt_multi_scenario_smoke.json"
+    runtime_or_repo_docs_path("noc_receipt_multi_scenario_smoke.json")
 )
 PRODUCTION_READINESS_RECEIPT_EDGE_CASE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "production_readiness_receipt_edge_case_smoke.json"
+    runtime_or_repo_docs_path("production_readiness_receipt_edge_case_smoke.json")
 )
 NOC_PILOT_HANDOFF_CHECKLIST_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_pilot_handoff_checklist_smoke.json"
+    runtime_or_repo_docs_path("noc_pilot_handoff_checklist_smoke.json")
 )
 NOC_PILOT_EVIDENCE_PACK_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_pilot_evidence_pack_smoke.json"
+    runtime_or_repo_docs_path("noc_pilot_evidence_pack_smoke.json")
 )
 PILOT_AUTHORIZATION_CHECK_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "pilot_authorization_check_smoke.json"
+    runtime_or_repo_docs_path("pilot_authorization_check_smoke.json")
 )
 NOC_PILOT_REHEARSAL_BUNDLE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_pilot_rehearsal_bundle_smoke.json"
+    runtime_or_repo_docs_path("noc_pilot_rehearsal_bundle_smoke.json")
 )
 CONTROLLED_PILOT_ACCEPTANCE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "controlled_pilot_acceptance_smoke.json"
+    runtime_or_repo_docs_path("controlled_pilot_acceptance_smoke.json")
 )
 CONTROLLED_PILOT_PREFLIGHT_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "controlled_pilot_preflight_smoke.json"
+    runtime_or_repo_docs_path("controlled_pilot_preflight_smoke.json")
 )
-NOC_PILOT_RUNBOOK_SMOKE_JSON = REPO_ROOT / "network_demo" / "docs" / "noc_pilot_runbook_smoke.json"
+NOC_PILOT_RUNBOOK_SMOKE_JSON = runtime_or_repo_docs_path("noc_pilot_runbook_smoke.json")
 NOC_PILOT_EVIDENCE_ARCHIVE_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "noc_pilot_evidence_archive_smoke.json"
+    runtime_or_repo_docs_path("noc_pilot_evidence_archive_smoke.json")
 )
 OPERATIONAL_GUARDRAILS_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "operational_guardrails_smoke.json"
+    runtime_or_repo_docs_path("operational_guardrails_smoke.json")
 )
 INCIDENT_EVIDENCE_GRAPH_SMOKE_JSON = (
-    REPO_ROOT / "network_demo" / "docs" / "incident_evidence_graph_smoke.json"
+    runtime_or_repo_docs_path("incident_evidence_graph_smoke.json")
 )
 
 REQUIRED_PRESENTATION_ARTIFACTS = (
-    REPO_ROOT / "network_demo" / "docs" / "competition_demo_report.md",
-    REPO_ROOT / "network_demo" / "docs" / "competition_dashboard.html",
-    REPO_ROOT / "network_demo" / "docs" / "business_value_scorecard.md",
-    REPO_ROOT / "network_demo" / "docs" / "judge_walkthrough.md",
-    REPO_ROOT / "network_demo" / "docs" / "competition_storyboard.md",
-    REPO_ROOT / "network_demo" / "docs" / "judging_rubric_mapping.md",
-    REPO_ROOT / "network_demo" / "docs" / "safety_and_governance.md",
-    REPO_ROOT / "network_demo" / "docs" / "demo_script_3min.md",
-    REPO_ROOT / "network_demo" / "docs" / "algorithm_whitepaper.md",
-    REPO_ROOT / "network_demo" / "docs" / "tcegr_algorithm_benchmark.md",
+    runtime_or_repo_docs_path("competition_demo_report.md"),
+    runtime_or_repo_docs_path("competition_dashboard.html"),
+    runtime_or_repo_docs_path("business_value_scorecard.md"),
+    runtime_or_repo_docs_path("judge_walkthrough.md"),
+    runtime_or_repo_docs_path("competition_storyboard.md"),
+    runtime_or_repo_docs_path("judging_rubric_mapping.md"),
+    runtime_or_repo_docs_path("safety_and_governance.md"),
+    runtime_or_repo_docs_path("demo_script_3min.md"),
+    runtime_or_repo_docs_path("algorithm_whitepaper.md"),
+    runtime_or_repo_docs_path("tcegr_algorithm_benchmark.md"),
     WORK_SUBMISSION_README_MD,
     SUBMISSION_INDEX_MD,
-    REPO_ROOT / "network_demo" / "docs" / "platform_demo_entry_trace.md",
-    REPO_ROOT / "network_demo" / "docs" / "llm_platform_trace_smoke.md",
+    runtime_or_repo_docs_path("platform_demo_entry_trace.md"),
+    runtime_or_repo_docs_path("llm_platform_trace_smoke.md"),
 )
 
 

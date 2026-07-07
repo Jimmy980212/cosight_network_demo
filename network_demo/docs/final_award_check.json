@@ -18,16 +18,16 @@
       "evidence": "npm --prefix network_demo\\docs\\competition_cockpit test",
       "details": {
         "status": "ok",
-        "command": "npm.cmd --prefix D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\competition_cockpit test",
+        "command": "npm.cmd --prefix D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\competition_cockpit test",
         "returncode": 0,
-        "stdout_tail": "\n> netsight-competition-cockpit@1.0.0 test\n> playwright test\n\n\nRunning 6 tests using 1 worker\n\n  ok 1 tests\\cockpit.smoke.spec.js:14:3 › NetSight competition cockpit › loads, switches all scenarios, supports Judge Mode, and matches source JSON (2.0s)\n  ok 2 tests\\cockpit.smoke.spec.js:99:3 › NetSight competition cockpit › renders mobile without hiding core controls (654ms)\n  ok 3 tests\\cockpit.smoke.spec.js:126:3 › NetSight competition cockpit › shows static display mode when the local runtime API is unavailable (716ms)\n  ok 4 tests\\cockpit.smoke.spec.js:144:3 › NetSight competition cockpit › uploads a package, starts a mock run, shows logs/artifacts, and keeps judge cockpit working (1.3s)\n  ok 5 tests\\cockpit.smoke.spec.js:286:3 › NetSight competition cockpit › can request Python adapter execution when the runtime API is explicitly promoting docs (1.1s)\n  ok 6 tests\\cockpit.smoke.spec.js:393:3 › NetSight competition cockpit › surfaces package validation failures from the mock runtime API (745ms)\n\n  6 passed (7.8s)\n",
+        "stdout_tail": "\n> netsight-competition-cockpit@1.0.0 test\n> playwright test\n\n\nRunning 7 tests using 1 worker\n\n  ok 1 tests\\cockpit.smoke.spec.js:275:3 › NetSight competition cockpit › loads, switches scenarios, supports Judge Mode, and matches source JSON (2.3s)\n  ok 2 tests\\cockpit.smoke.spec.js:336:3 › NetSight competition cockpit › renders mobile without horizontal overflow and keeps core runtime controls visible (655ms)\n  ok 3 tests\\cockpit.smoke.spec.js:360:3 › NetSight competition cockpit › shows static display mode when the local runtime API is unavailable (703ms)\n  ok 4 tests\\cockpit.smoke.spec.js:373:3 › NetSight competition cockpit › starts a run in running state, polls staged events, updates artifacts, and can load results (9.5s)\n  ok 5 tests\\cockpit.smoke.spec.js:421:3 › NetSight competition cockpit › highlights failed stages while preserving later artifacts and load results (1.2s)\n  ok 6 tests\\cockpit.smoke.spec.js:458:3 › NetSight competition cockpit › can request an explicit dry-run summary without running Python adapters (882ms)\n  ok 7 tests\\cockpit.smoke.spec.js:528:3 › NetSight competition cockpit › surfaces package validation failures from the mock runtime API (714ms)\n\n  7 passed (17.0s)\n",
         "stderr_tail": ""
       }
     },
     {
       "name": "dataset_realism_audit",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\dataset_realism_audit.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\dataset_realism_audit.json",
       "details": {
         "status": "ok",
         "scenario_count": 10,
@@ -48,7 +48,7 @@
     {
       "name": "production_readiness_gate_boundary",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\production_readiness_gate.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\production_readiness_gate.json",
       "details": {
         "status": "warning",
         "summary": {
@@ -69,7 +69,7 @@
     {
       "name": "benchmark_json_consistency",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\tcegr_algorithm_benchmark.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\tcegr_algorithm_benchmark.json",
       "details": {
         "status": "ok",
         "scenario_count": 10,
@@ -92,7 +92,7 @@
     {
       "name": "workflow_config_structure",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\workflows\\network_diagnosis_workflow.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\workflows\\network_diagnosis_workflow.json",
       "details": {
         "schema_version": "netsight.workflow.v1",
         "production_applicable": false,
@@ -167,7 +167,7 @@
     {
       "name": "scorecard_consistency",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\scorecard.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\scorecard.json",
       "details": {
         "status": "ok",
         "scenario_count": 10,
@@ -185,7 +185,7 @@
     {
       "name": "platform_demo_trace",
       "ok": true,
-      "evidence": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\platform_demo_entry_trace.json",
+      "evidence": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\platform_demo_entry_trace.json",
       "details": {
         "status": "ok",
         "dag_node_count": 16,

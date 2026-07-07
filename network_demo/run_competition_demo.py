@@ -25,10 +25,11 @@ from network_demo.diagnosis.scenario_loader import (
     load_scenario_catalog,
     scenario_to_context_kwargs,
 )
+from network_demo.runtime_paths import runtime_docs_dir, runtime_or_repo_docs_path
 
 
 DEFAULT_SCENARIO_ID = "CASE-5G-SPEED-DROP-001"
-SCORECARD_JSON = REPO_ROOT / "network_demo" / "docs" / "scorecard.json"
+SCORECARD_JSON = runtime_or_repo_docs_path("scorecard.json")
 LAST_DEMO_EXIT_CODE = 1
 
 warnings.simplefilter("ignore", ResourceWarning)
@@ -63,7 +64,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--manifest-json",
         type=Path,
-        default=REPO_ROOT / "network_demo" / "docs" / "competition_demo_manifest.json",
+        default=runtime_docs_dir() / "competition_demo_manifest.json",
         help="Write a compact demo manifest with artifacts, modes, closeout, and scorecard snapshot.",
     )
     parser.add_argument("--city")
@@ -295,7 +296,7 @@ async def main() -> int:
     with _temporary_env(overrides):
         report = await DiagnosisWorkflow(context).run()
 
-    output_dir = REPO_ROOT / "network_demo" / "docs"
+    output_dir = runtime_docs_dir()
     markdown_path = write_markdown_report(report, output_dir / "competition_demo_report.md")
     json_path = write_json_report(report, output_dir / "competition_demo_report.json")
     html_path = write_html_dashboard(report, output_dir / "competition_dashboard.html")
