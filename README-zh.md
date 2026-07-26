@@ -1,6 +1,8 @@
 
 ## 🚀还在为邀请码发愁？一键部署 Co-Sight，快速搭建专属的类Manus系统！
 
+本仓库同时包含可独立演示的 `network_demo` NetSight-CoPilot 网络运维包。GitHub 上传前请先阅读根目录的 [上传说明](GITHUB_UPLOAD.md)，评审入口见 `network_demo/docs/submission_index.md`。
+
 [![arXiv](https://img.shields.io/badge/arXiv-2510.21557-b31b1b)](https://arxiv.org/abs/2510.21557)
 
 自Manus发布之后，一些闭源平台虽具备优秀的用户体验和商业支持，却常面临高成本、访问受限、私有化部署困难等问题；而开源框架虽拥有更高的灵活性与透明度，却在功能完整性、样式丰富性和稳定性方面略显不足。

@@ -971,6 +971,41 @@ main {
   overflow-wrap: anywhere;
 }
 
+.runtime-warning-panel {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #e2c472;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #77530e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.runtime-warning-panel strong {
+  color: #6a470a;
+}
+
+.runtime-warning-panel ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.runtime-warning-panel div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.runtime-warning-panel code {
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #fff3c4;
+  color: #6a470a;
+  font-size: 11px;
+}
+
 .runtime-help {
   overflow-wrap: anywhere;
 }

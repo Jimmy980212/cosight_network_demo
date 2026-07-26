@@ -253,6 +253,26 @@ class RuntimeApiTest(unittest.TestCase):
             encoding="utf-8",
         )
 
+    def _write_adapter_report_stub(self, relative: str, report_name: str, report: dict, *, exit_code: int = 0) -> None:
+        script = self.repo_root / relative
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text(
+            "\n".join(
+                [
+                    "from __future__ import annotations",
+                    "import json",
+                    "import os",
+                    "from pathlib import Path",
+                    "artifact_dir = Path(os.environ['NETWORK_DEMO_RUNTIME_ARTIFACTS_DIR'])",
+                    "artifact_dir.mkdir(parents=True, exist_ok=True)",
+                    f"(artifact_dir / {report_name!r}).write_text(json.dumps({report!r}, ensure_ascii=False, indent=2), encoding='utf-8')",
+                    f"print(json.dumps({report!r}, ensure_ascii=False))",
+                    f"raise SystemExit({exit_code})",
+                ]
+            ),
+            encoding="utf-8",
+        )
+
     def _new_manager(self, *, promote_to_docs: bool = False) -> RuntimeManager:
         return RuntimeManager(
             self.repo_root,
@@ -260,6 +280,128 @@ class RuntimeApiTest(unittest.TestCase):
             python_executable=sys.executable,
             background_start_delay_seconds=0.01,
         )
+
+    def test_register_full_demo_package_builds_complete_synthetic_runtime_input(self) -> None:
+        source_data = Path(__file__).resolve().parents[1] / "data"
+        source_workflow = Path(__file__).resolve().parents[1] / "workflows" / "network_diagnosis_workflow.json"
+        shutil.copytree(source_data, self.repo_root / "network_demo" / "data")
+        (self.repo_root / "network_demo" / "workflows").mkdir(parents=True)
+        shutil.copy2(source_workflow, self.repo_root / "network_demo" / "workflows" / "network_diagnosis_workflow.json")
+        manager = self._new_manager()
+
+        record, zip_path = manager.register_full_demo_package()
+
+        self.assertTrue(record.validation["valid"], record.validation)
+        self.assertEqual(record.validation["scenario_count"], 10)
+        self.assertFalse(record.validation["production_applicable"])
+        self.assertFalse(record.validation["manifest"]["production_applicable"])
+        self.assertEqual(record.validation["manifest"]["package_id"], "pkg-netsight-defense-full-demo")
+        self.assertTrue((record.input_dir / "data" / "noc_receipts.json").is_file())
+        self.assertTrue((record.input_dir / "data" / "noc_expert_feedback.json").is_file())
+        self.assertTrue((record.input_dir / "data" / "action_policy.json").is_file())
+        self.assertTrue((record.input_dir / "data" / "expert_labels.json").is_file())
+        self.assertTrue((record.input_dir / "workflows" / "network_diagnosis_workflow.json").is_file())
+        self.assertTrue(zip_path.is_file())
+        expert_labels = json.loads((record.input_dir / "data" / "expert_labels.json").read_text(encoding="utf-8"))
+        self.assertEqual(expert_labels["label_boundary"], "synthetic_from_scenario_catalog")
+        self.assertEqual(len(expert_labels["labels"]), 10)
+
+    def test_demo_full_endpoint_registers_package_without_overwriting_docs(self) -> None:
+        source_data = Path(__file__).resolve().parents[1] / "data"
+        source_workflow = Path(__file__).resolve().parents[1] / "workflows" / "network_diagnosis_workflow.json"
+        shutil.copytree(source_data, self.repo_root / "network_demo" / "data")
+        (self.repo_root / "network_demo" / "workflows").mkdir(parents=True)
+        shutil.copy2(source_workflow, self.repo_root / "network_demo" / "workflows" / "network_diagnosis_workflow.json")
+        before_scorecard = self.scorecard.read_text(encoding="utf-8")
+
+        payload = self._request_json("POST", "/packages/demo-full")
+
+        self.assertEqual(self.scorecard.read_text(encoding="utf-8"), before_scorecard)
+        self.assertTrue(payload["validation"]["valid"], payload)
+        self.assertEqual(payload["validation"]["scenario_count"], 10)
+        self.assertFalse(payload["production_applicable"])
+        self.assertTrue(Path(payload["zip_path"]).is_file())
+        package_id = payload["package"]["package_id"]
+        packages = self._request_json("GET", "/packages")
+        self.assertIn(package_id, [item["package_id"] for item in packages["packages"]])
+
+    def test_expected_production_gate_warning_completes_demo_run_with_warning_summary(self) -> None:
+        warning_gate = {
+            "status": "warning",
+            "production_applicable": False,
+            "competition_ready": True,
+            "controlled_pilot_ready": True,
+            "summary": {"failed_errors": 0, "failed_warnings": 4},
+            "checks": [
+                {"name": "real_operator_profile", "ok": False, "severity": "warning"},
+                {"name": "operator_sample_mapping", "ok": False, "severity": "warning"},
+                {"name": "noc_receipt_contract_check", "ok": False, "severity": "warning"},
+                {"name": "noc_expert_feedback_production", "ok": False, "severity": "warning"},
+            ],
+        }
+        final_report = {
+            "status": "failed",
+            "production_applicable": False,
+            "competition_ready": True,
+            "controlled_pilot_ready": True,
+            "production_gate_status": "warning",
+        }
+        self._write_adapter_stub("network_demo/run_competition_demo.py")
+        self._write_adapter_stub("network_demo/evaluation/run_tcegr_algorithm_benchmark.py")
+        self._write_adapter_stub("network_demo/evaluation/run_benchmark.py")
+        self._write_adapter_stub("network_demo/evaluation/run_dataset_realism_audit.py")
+        self._write_adapter_report_stub(
+            "network_demo/evaluation/run_production_readiness_gate.py",
+            "production_readiness_gate.json",
+            warning_gate,
+            exit_code=0,
+        )
+        self._write_adapter_report_stub(
+            "network_demo/evaluation/run_final_award_check.py",
+            "final_award_check.json",
+            final_report,
+            exit_code=1,
+        )
+        manager = self._new_manager(promote_to_docs=False)
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+
+        run = manager.start_run({"package_id": package.package_id, "dry_run": False})
+        run = manager.wait_for_run(run.run_id, timeout=10)
+
+        self.assertEqual(run.status, "completed")
+        stage_status = {(item.get("stage"), item.get("details", {}).get("label")): item.get("status") for item in run.events if item.get("stage")}
+        self.assertEqual(stage_status[("production_gate", "run_production_readiness_gate")], "completed")
+        self.assertEqual(stage_status[("final_award_check", "run_final_award_check")], "completed")
+        summary = json.loads((run.run_dir / "artifacts" / "run_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["status"], "completed")
+        self.assertEqual(summary["acceptance_state"], "warning")
+        self.assertTrue(summary["demo_ready"])
+        self.assertEqual(summary["adapter_warning_labels"], ["run_production_readiness_gate", "run_final_award_check"])
+        self.assertEqual(summary["boundary_blockers"], sorted(RuntimeManager.PRODUCTION_BOUNDARY_BLOCKERS))
+
+    def test_non_boundary_benchmark_failure_still_fails_demo_run(self) -> None:
+        self._write_adapter_stub("network_demo/run_competition_demo.py")
+        self._write_adapter_stub("network_demo/evaluation/run_tcegr_algorithm_benchmark.py")
+        self._write_adapter_report_stub(
+            "network_demo/evaluation/run_benchmark.py",
+            "benchmark_report.json",
+            {"status": "needs_attention", "top1_accuracy": 0.2, "production_applicable": False},
+            exit_code=1,
+        )
+        self._write_adapter_stub("network_demo/evaluation/run_dataset_realism_audit.py")
+        self._write_adapter_stub("network_demo/evaluation/run_production_readiness_gate.py")
+        self._write_adapter_stub("network_demo/evaluation/run_final_award_check.py")
+        manager = self._new_manager(promote_to_docs=False)
+        package = manager.register_package_dir(self.package_dir, name="adapter-package")
+
+        run = manager.start_run({"package_id": package.package_id, "dry_run": False})
+        run = manager.wait_for_run(run.run_id, timeout=10)
+
+        self.assertEqual(run.status, "failed")
+        summary = json.loads((run.run_dir / "artifacts" / "run_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["acceptance_state"], "fail")
+        self.assertFalse(summary["demo_ready"])
+        self.assertEqual(summary["adapter_failed_labels"], ["run_benchmark"])
 
     def test_health_reports_local_runtime_boundary(self) -> None:
         payload = self._request_json("GET", "/health")

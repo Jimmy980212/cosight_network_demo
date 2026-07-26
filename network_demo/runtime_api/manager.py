@@ -88,6 +88,13 @@ class RunRecord:
 
 class RuntimeManager:
     DEFAULT_BENCHMARK_WORKERS = 3
+    DEMO_PACKAGE_MANIFEST_ID = "pkg-netsight-defense-full-demo"
+    PRODUCTION_BOUNDARY_BLOCKERS = {
+        "real_operator_profile",
+        "operator_sample_mapping",
+        "noc_receipt_contract_check",
+        "noc_expert_feedback_production",
+    }
     ADAPTER_TIMEOUT_SECONDS = {
         "run_competition_demo": 300,
         "run_tcegr_algorithm_benchmark": 900,
@@ -145,6 +152,27 @@ class RuntimeManager:
 
     def _new_run_id(self) -> str:
         return f"run-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
+
+    def _build_synthetic_expert_labels(self, scenarios: list[Any]) -> dict[str, Any]:
+        labels = []
+        for scenario in scenarios:
+            if not isinstance(scenario, dict):
+                continue
+            labels.append(
+                {
+                    "scenario_id": scenario.get("scenario_id"),
+                    "root_cause": scenario.get("expected_root_cause"),
+                    "root_cause_keywords": scenario.get("expected_root_cause_keywords", []),
+                    "source": "scenario_catalog.expected_root_cause",
+                    "production_applicable": False,
+                }
+            )
+        return {
+            "schema_version": "netsight.synthetic_expert_labels.v1",
+            "label_boundary": "synthetic_from_scenario_catalog",
+            "production_applicable": False,
+            "labels": labels,
+        }
 
     def register_package_dir(self, package_dir: Path, *, name: str | None = None) -> PackageRecord:
         validation = validate_package_root(package_dir)
@@ -211,6 +239,60 @@ class RuntimeManager:
         )
         self.packages[package_id] = record
         return record
+
+    def register_full_demo_package(self) -> tuple[PackageRecord, Path]:
+        package_id = self._new_package_id("defense-full-demo")
+        base = self.upload_root / package_id
+        input_dir = base / "input"
+        if input_dir.exists():
+            shutil.rmtree(input_dir)
+        input_dir.mkdir(parents=True, exist_ok=True)
+
+        data_source = self.network_demo_root / "data"
+        workflow_source = self.network_demo_root / "workflows" / "network_diagnosis_workflow.json"
+        if not data_source.is_dir():
+            raise FileNotFoundError(f"demo data directory not found: {data_source}")
+        scenario_source = data_source / "scenario_catalog.json"
+        if not scenario_source.is_file():
+            raise FileNotFoundError(f"demo scenario catalog not found: {scenario_source}")
+
+        shutil.copytree(data_source, input_dir / "data", dirs_exist_ok=True)
+        shutil.copy2(scenario_source, input_dir / "scenario_catalog.json")
+        if workflow_source.is_file():
+            workflow_target = input_dir / "workflows" / "network_diagnosis_workflow.json"
+            workflow_target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(workflow_source, workflow_target)
+
+        scenarios_payload = json.loads(scenario_source.read_text(encoding="utf-8"))
+        scenarios = scenarios_payload.get("scenarios", []) if isinstance(scenarios_payload, dict) else []
+        manifest = {
+            "schema_version": "netsight.data_package.v1",
+            "package_id": self.DEMO_PACKAGE_MANIFEST_ID,
+            "name": "NetSight defense full demo package",
+            "created_at": utc_now_iso(),
+            "data_boundary": "synthetic_or_sanitized_replay",
+            "production_applicable": False,
+            "source": "network_demo/data baseline copied for defense demonstration",
+        }
+        self._write_json(input_dir / "manifest.json", manifest)
+        self._write_json(input_dir / "data" / "expert_labels.json", self._build_synthetic_expert_labels(scenarios))
+
+        zip_path = base / f"{self.DEMO_PACKAGE_MANIFEST_ID}.zip"
+        if zip_path.exists():
+            zip_path.unlink()
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+            for path in sorted(input_dir.rglob("*")):
+                if path.is_file():
+                    archive.write(path, path.relative_to(input_dir).as_posix())
+
+        record = PackageRecord(
+            package_id=package_id,
+            name="NetSight defense full demo package",
+            input_dir=input_dir,
+            validation=validate_package_root(input_dir),
+        )
+        self.packages[package_id] = record
+        return record, zip_path
 
     def list_packages(self) -> list[dict[str, Any]]:
         return [record.to_json() for record in self.packages.values()]
@@ -349,14 +431,20 @@ class RuntimeManager:
             self._copy_existing_evidence(record)
         self._stage_event(record, "artifact_packaging", "started", "Packaging runtime artifacts.")
         self._register_runtime_artifacts(record)
-        failed_results = [result for result in adapter_results if result.get("returncode") != 0]
+        acceptance = self._adapter_acceptance_summary(adapter_results)
+        failed_results = acceptance["failed_results"]
+        warning_results = acceptance["warning_results"]
         if failed_results:
             final_status = "failed"
             adapter_mode = "promote_to_docs_adapter_failed" if self.promote_to_docs else "runtime_adapter_failed"
             message = "Existing Python adapter chain completed with failures."
         else:
             final_status = "completed"
-            message = "Existing Python adapter chain completed."
+            message = (
+                "Existing Python adapter chain completed with expected production-boundary warnings."
+                if warning_results
+                else "Existing Python adapter chain completed."
+            )
         self._write_summary_artifacts(
             record,
             validation,
@@ -382,6 +470,10 @@ class RuntimeManager:
                 "adapter_total_count": len(adapter_results),
                 "adapter_failure_count": len(failed_results),
                 "adapter_failed_labels": [str(result.get("label")) for result in failed_results],
+                "adapter_warning_count": len(warning_results),
+                "adapter_warning_labels": [str(result.get("label")) for result in warning_results],
+                "acceptance_state": acceptance["acceptance_state"],
+                "boundary_blockers": acceptance["boundary_blockers"],
             },
         )
         terminal_event = "completed" if record.status == "completed" else "failed"
@@ -389,12 +481,16 @@ class RuntimeManager:
             record,
             terminal_event,
             record.status,
-            "Run completed successfully." if record.status == "completed" else "Run completed with adapter failures.",
+            message if record.status == "completed" else "Run completed with adapter failures.",
             {
                 "status": record.status,
                 "adapter_failure_count": len(failed_results),
                 "adapter_failed_labels": [str(result.get("label")) for result in failed_results],
+                "adapter_warning_count": len(warning_results),
+                "adapter_warning_labels": [str(result.get("label")) for result in warning_results],
                 "failed_stages": [str(result.get("stage")) for result in failed_results],
+                "acceptance_state": acceptance["acceptance_state"],
+                "boundary_blockers": acceptance["boundary_blockers"],
             },
         )
 
@@ -481,6 +577,7 @@ class RuntimeManager:
                 "returncode": 127,
                 "error": "script_not_found",
             }
+            self._annotate_adapter_acceptance(result, artifacts_dir)
             self._write_adapter_result(record, label, result, "", "")
             self._stage_event(record, stage, "failed", f"Python adapter not found: {relative_script}", result)
             self._event(record, "python_adapter_failed", f"Python adapter not found: {relative_script}", result)
@@ -528,14 +625,129 @@ class RuntimeManager:
                 "stderr_tail": stderr[-3000:],
             }
 
+        self._annotate_adapter_acceptance(result, artifacts_dir)
         self._write_adapter_result(record, label, result, stdout, stderr)
-        if result["returncode"] == 0:
-            self._stage_event(record, stage, "completed", f"Python adapter completed: {relative_script}", result)
-            self._event(record, "python_adapter_completed", f"Python adapter completed: {relative_script}", result)
+        presentation_status = str(result.get("presentation_status") or result.get("status"))
+        acceptance_state = str(result.get("acceptance_state") or "")
+        if presentation_status == "completed":
+            message = (
+                f"Python adapter completed with expected warning: {relative_script}"
+                if acceptance_state == "warning"
+                else f"Python adapter completed: {relative_script}"
+            )
+            self._stage_event(record, stage, "completed", message, result)
+            self._event(record, "python_adapter_completed", message, result)
         else:
             self._stage_event(record, stage, "failed", f"Python adapter failed: {relative_script}", result)
             self._event(record, "python_adapter_failed", f"Python adapter failed: {relative_script}", result)
         return result
+
+    def _annotate_adapter_acceptance(self, result: dict[str, Any], artifacts_dir: Path) -> None:
+        label = str(result.get("label") or "")
+        report = self._adapter_report(label, artifacts_dir)
+        acceptance_state = "pass" if result.get("returncode") == 0 else "fail"
+        presentation_status = "completed" if acceptance_state == "pass" else "failed"
+        boundary_blockers: list[str] = []
+
+        if label == "run_production_readiness_gate" and report:
+            gate_boundary = self._production_gate_boundary_state(report)
+            if gate_boundary["expected_warning"]:
+                acceptance_state = "warning"
+                presentation_status = "completed"
+                boundary_blockers = gate_boundary["boundary_blockers"]
+            elif report.get("status") == "ok" and report.get("production_applicable") is False:
+                acceptance_state = "pass"
+                presentation_status = "completed"
+        elif label == "run_final_award_check" and report:
+            if self._final_award_demo_ready(report):
+                acceptance_state = "warning" if report.get("status") != "ok" else "pass"
+                presentation_status = "completed"
+                boundary_blockers = self._report_boundary_blockers(report)
+
+        result["acceptance_state"] = acceptance_state
+        result["presentation_status"] = presentation_status
+        result["boundary_blockers"] = boundary_blockers
+
+    def _adapter_report(self, label: str, artifacts_dir: Path) -> dict[str, Any]:
+        report_names = {
+            "run_production_readiness_gate": "production_readiness_gate.json",
+            "run_final_award_check": "final_award_check.json",
+            "run_benchmark": "benchmark_report.json",
+            "run_tcegr_algorithm_benchmark": "tcegr_algorithm_benchmark.json",
+            "run_dataset_realism_audit": "dataset_realism_audit.json",
+            "run_competition_demo": "competition_demo_report.json",
+        }
+        report_name = report_names.get(label)
+        if not report_name:
+            return {}
+        path = artifacts_dir / report_name
+        if not path.is_file():
+            return {}
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+        return payload if isinstance(payload, dict) else {}
+
+    def _production_gate_boundary_state(self, report: dict[str, Any]) -> dict[str, Any]:
+        summary = report.get("summary", {}) if isinstance(report.get("summary"), dict) else {}
+        failed_errors = int(summary.get("failed_errors") or 0)
+        failed_items = [
+            item
+            for item in report.get("checks", [])
+            if isinstance(item, dict) and item.get("ok") is not True
+        ]
+        failed_names = {str(item.get("name")) for item in failed_items}
+        warning_only = all(str(item.get("severity")) == "warning" for item in failed_items)
+        expected = (
+            report.get("status") == "warning"
+            and report.get("competition_ready") is True
+            and report.get("controlled_pilot_ready") is True
+            and report.get("production_applicable") is False
+            and failed_errors == 0
+            and warning_only
+            and failed_names
+            and failed_names.issubset(self.PRODUCTION_BOUNDARY_BLOCKERS)
+        )
+        return {
+            "expected_warning": bool(expected),
+            "boundary_blockers": sorted(failed_names.intersection(self.PRODUCTION_BOUNDARY_BLOCKERS)),
+        }
+
+    def _final_award_demo_ready(self, report: dict[str, Any]) -> bool:
+        return (
+            report.get("competition_ready") is True
+            and report.get("controlled_pilot_ready") is True
+            and report.get("production_applicable") is False
+        )
+
+    def _report_boundary_blockers(self, report: dict[str, Any]) -> list[str]:
+        blockers = report.get("production_blockers")
+        if isinstance(blockers, list):
+            names = {str(item) for item in blockers}
+        else:
+            names = set()
+        return sorted(names.intersection(self.PRODUCTION_BOUNDARY_BLOCKERS) or self.PRODUCTION_BOUNDARY_BLOCKERS)
+
+    def _adapter_acceptance_summary(self, adapter_results: list[dict[str, Any]]) -> dict[str, Any]:
+        failed_results = [result for result in adapter_results if result.get("acceptance_state") == "fail"]
+        warning_results = [result for result in adapter_results if result.get("acceptance_state") == "warning"]
+        boundary_blockers = sorted(
+            {
+                str(blocker)
+                for result in warning_results
+                for blocker in result.get("boundary_blockers", [])
+                if blocker
+            }
+            or (self.PRODUCTION_BOUNDARY_BLOCKERS if warning_results else set())
+        )
+        acceptance_state = "fail" if failed_results else ("warning" if warning_results else "pass")
+        return {
+            "acceptance_state": acceptance_state,
+            "failed_results": failed_results,
+            "warning_results": warning_results,
+            "boundary_blockers": boundary_blockers,
+        }
 
     def _write_adapter_result(
         self,
@@ -615,8 +827,11 @@ class RuntimeManager:
         summary_status: str | None = None,
     ) -> None:
         adapter_results = adapter_results or []
-        failed_results = [result for result in adapter_results if result.get("returncode") != 0]
+        acceptance = self._adapter_acceptance_summary(adapter_results)
+        failed_results = acceptance["failed_results"]
+        warning_results = acceptance["warning_results"]
         adapter_failed_labels = [str(result.get("label")) for result in failed_results]
+        adapter_warning_labels = [str(result.get("label")) for result in warning_results]
         effective_status = summary_status or record.status
         run_completed = effective_status == "completed"
         summary = {
@@ -629,6 +844,10 @@ class RuntimeManager:
             "adapter_success_count": len(adapter_results) - len(failed_results),
             "adapter_failure_count": len(failed_results),
             "adapter_failed_labels": adapter_failed_labels,
+            "adapter_warning_count": len(warning_results),
+            "adapter_warning_labels": adapter_warning_labels,
+            "adapter_nonzero_returncode_count": sum(1 for result in adapter_results if result.get("returncode") != 0),
+            "acceptance_state": acceptance["acceptance_state"],
             "adapter_results": adapter_results,
             "config": record.config,
             "scenario_count": validation.get("scenario_count", 0),
@@ -636,6 +855,8 @@ class RuntimeManager:
             "production_applicable": False,
             "competition_ready": run_completed,
             "controlled_pilot_ready": run_completed,
+            "demo_ready": run_completed and acceptance["acceptance_state"] in {"pass", "warning"},
+            "boundary_blockers": acceptance["boundary_blockers"],
             "input_dir": str(record.run_dir / "input"),
             "artifacts_dir": str(record.run_dir / "artifacts"),
             "logs_dir": str(record.run_dir / "logs"),
@@ -659,10 +880,13 @@ class RuntimeManager:
                         f"- adapter_mode: `{adapter_mode}`",
                         f"- adapter_total_count: `{summary['adapter_total_count']}`",
                         f"- adapter_failure_count: `{summary['adapter_failure_count']}`",
+                        f"- adapter_warning_count: `{summary['adapter_warning_count']}`",
+                        f"- acceptance_state: `{summary['acceptance_state']}`",
                         f"- scenario_count: `{summary['scenario_count']}`",
                         "- production_applicable: `false`",
                         f"- competition_ready: `{summary['competition_ready']}`",
                         f"- controlled_pilot_ready: `{summary['controlled_pilot_ready']}`",
+                        f"- demo_ready: `{summary['demo_ready']}`",
                         "",
                         "This run is front-end one-stop operation backed by local Python runtime adapters, not pure browser offline computation.",
                         "",

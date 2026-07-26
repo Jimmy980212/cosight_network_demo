@@ -88,6 +88,17 @@ def create_http_server(
                     record = manager.upload_zip_bytes(data, filename=filename)
                     self._json({"package": record.to_json(), "validation": record.validation})
                     return
+                if parsed.path == "/packages/demo-full":
+                    record, zip_path = manager.register_full_demo_package()
+                    self._json(
+                        {
+                            "package": record.to_json(),
+                            "validation": record.validation,
+                            "zip_path": str(zip_path),
+                            "production_applicable": False,
+                        }
+                    )
+                    return
                 if parsed.path == "/runs":
                     payload = self._read_json()
                     run = manager.start_run(payload)
