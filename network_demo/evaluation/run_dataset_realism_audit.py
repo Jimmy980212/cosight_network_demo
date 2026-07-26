@@ -22,10 +22,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from network_demo.diagnosis.scenario_loader import load_scenario_catalog
+from network_demo.runtime_paths import runtime_data_dir, runtime_docs_dir
 
 
-DATA_DIR = REPO_ROOT / "network_demo" / "data"
-DOCS_DIR = REPO_ROOT / "network_demo" / "docs"
+DATA_DIR = runtime_data_dir()
+DOCS_DIR = runtime_docs_dir()
 OUTPUT_JSON = DOCS_DIR / "dataset_realism_audit.json"
 OUTPUT_MD = DOCS_DIR / "dataset_realism_audit.md"
 

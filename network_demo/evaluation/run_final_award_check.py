@@ -26,20 +26,21 @@ if str(REPO_ROOT) not in sys.path:
 from network_demo.evaluation.run_dataset_realism_audit import run_audit as run_dataset_audit
 from network_demo.evaluation.run_presentation_artifacts_smoke import run_smoke as run_presentation_smoke
 from network_demo.evaluation.run_production_readiness_gate import run_gate as run_production_gate
+from network_demo.runtime_paths import runtime_docs_dir, runtime_or_repo_docs_path, runtime_workflows_dir
 
 
-DOCS_DIR = REPO_ROOT / "network_demo" / "docs"
-WORKFLOW_JSON = REPO_ROOT / "network_demo" / "workflows" / "network_diagnosis_workflow.json"
+DOCS_DIR = runtime_docs_dir()
+WORKFLOW_JSON = runtime_workflows_dir() / "network_diagnosis_workflow.json"
 COCKPIT_DIR = DOCS_DIR / "competition_cockpit"
 
 OUTPUT_JSON = DOCS_DIR / "final_award_check.json"
 OUTPUT_MD = DOCS_DIR / "final_award_check.md"
 
-SCORECARD_JSON = DOCS_DIR / "scorecard.json"
-BENCHMARK_JSON = DOCS_DIR / "tcegr_algorithm_benchmark.json"
-DATASET_AUDIT_JSON = DOCS_DIR / "dataset_realism_audit.json"
-PRODUCTION_GATE_JSON = DOCS_DIR / "production_readiness_gate.json"
-PLATFORM_TRACE_JSON = DOCS_DIR / "platform_demo_entry_trace.json"
+SCORECARD_JSON = runtime_or_repo_docs_path("scorecard.json")
+BENCHMARK_JSON = runtime_or_repo_docs_path("tcegr_algorithm_benchmark.json")
+DATASET_AUDIT_JSON = runtime_or_repo_docs_path("dataset_realism_audit.json")
+PRODUCTION_GATE_JSON = runtime_or_repo_docs_path("production_readiness_gate.json")
+PLATFORM_TRACE_JSON = runtime_or_repo_docs_path("platform_demo_entry_trace.json")
 
 REQUIRED_BLOCKERS = {
     "real_operator_profile",
@@ -49,15 +50,15 @@ REQUIRED_BLOCKERS = {
 }
 
 REQUIRED_DOCS = {
-    "submission_index": DOCS_DIR / "submission_index.md",
-    "product_manual_zh": DOCS_DIR / "product_manual_zh.md",
-    "final_competition_acceptance_v2": DOCS_DIR / "final_competition_acceptance_v2.md",
-    "workflow_config_explainer": DOCS_DIR / "workflow_config_explainer.md",
-    "final_award_readiness_matrix": DOCS_DIR / "final_award_readiness_matrix.md",
-    "cosight_development_base_proof": DOCS_DIR / "cosight_development_base_proof.md",
-    "benchmark_executive_summary": DOCS_DIR / "benchmark_executive_summary.md",
-    "business_value_scorecard": DOCS_DIR / "business_value_scorecard.md",
-    "final_submission_package": DOCS_DIR / "final_submission_package.md",
+    "submission_index": runtime_or_repo_docs_path("submission_index.md"),
+    "product_manual_zh": runtime_or_repo_docs_path("product_manual_zh.md"),
+    "final_competition_acceptance_v2": runtime_or_repo_docs_path("final_competition_acceptance_v2.md"),
+    "workflow_config_explainer": runtime_or_repo_docs_path("workflow_config_explainer.md"),
+    "final_award_readiness_matrix": runtime_or_repo_docs_path("final_award_readiness_matrix.md"),
+    "cosight_development_base_proof": runtime_or_repo_docs_path("cosight_development_base_proof.md"),
+    "benchmark_executive_summary": runtime_or_repo_docs_path("benchmark_executive_summary.md"),
+    "business_value_scorecard": runtime_or_repo_docs_path("business_value_scorecard.md"),
+    "final_submission_package": runtime_or_repo_docs_path("final_submission_package.md"),
 }
 
 
@@ -365,9 +366,15 @@ def run_final_award_check(
     run_cockpit: bool = True,
     cockpit_timeout_seconds: int = 120,
 ) -> dict[str, Any]:
-    presentation = run_presentation_smoke()
+    presentation = run_presentation_smoke(
+        output_json=DOCS_DIR / "presentation_artifacts_smoke.json",
+        output_md=DOCS_DIR / "presentation_artifacts_smoke.md",
+    )
     dataset_audit = run_dataset_audit()
-    gate = run_production_gate()
+    gate = run_production_gate(
+        output_json=DOCS_DIR / "production_readiness_gate.json",
+        output_md=DOCS_DIR / "production_readiness_gate.md",
+    )
     cockpit = _run_cockpit_smoke(cockpit_timeout_seconds) if run_cockpit else {
         "status": "skipped",
         "command": "npm --prefix network_demo\\docs\\competition_cockpit test",
@@ -486,7 +493,22 @@ def run_final_award_check(
 
 
 def main() -> int:
-    report = run_final_award_check()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run final award readiness checks.")
+    parser.add_argument("--output-json", type=Path, default=OUTPUT_JSON)
+    parser.add_argument("--output-md", type=Path, default=OUTPUT_MD)
+    parser.add_argument("--skip-cockpit", action="store_true", help="Skip nested cockpit Playwright smoke.")
+    parser.add_argument("--cockpit-timeout-seconds", type=int, default=120)
+    parser.add_argument("--no-output", action="store_true")
+    args = parser.parse_args()
+
+    report = run_final_award_check(
+        output_json=None if args.no_output else args.output_json,
+        output_md=None if args.no_output else args.output_md,
+        run_cockpit=not args.skip_cockpit,
+        cockpit_timeout_seconds=args.cockpit_timeout_seconds,
+    )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["status"] == "ok" else 1
 

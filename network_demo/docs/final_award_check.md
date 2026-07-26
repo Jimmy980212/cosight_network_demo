@@ -16,13 +16,13 @@
 | --- | --- | --- |
 | `presentation_artifacts_smoke` | `True` | `network_demo/docs/presentation_artifacts_smoke.json` |
 | `cockpit_playwright_smoke` | `True` | `npm --prefix network_demo\docs\competition_cockpit test` |
-| `dataset_realism_audit` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\dataset_realism_audit.json` |
-| `production_readiness_gate_boundary` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\production_readiness_gate.json` |
-| `benchmark_json_consistency` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\tcegr_algorithm_benchmark.json` |
-| `workflow_config_structure` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\workflows\network_diagnosis_workflow.json` |
+| `dataset_realism_audit` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\docs\dataset_realism_audit.json` |
+| `production_readiness_gate_boundary` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\docs\production_readiness_gate.json` |
+| `benchmark_json_consistency` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\docs\tcegr_algorithm_benchmark.json` |
+| `workflow_config_structure` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\workflows\network_diagnosis_workflow.json` |
 | `product_and_submission_docs` | `True` | `network_demo/docs` |
-| `scorecard_consistency` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\scorecard.json` |
-| `platform_demo_trace` | `True` | `D:\tmp\Co-Sight-Co-Sight-Claw\network_demo\docs\platform_demo_entry_trace.json` |
+| `scorecard_consistency` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\docs\scorecard.json` |
+| `platform_demo_trace` | `True` | `D:\tmp\cosight_network_demo_publish\network_demo\docs\platform_demo_entry_trace.json` |
 | `blocker_boundary_check` | `True` | `production gate + workflow + benchmark` |
 
 ## 生产阻塞项

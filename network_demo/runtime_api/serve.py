@@ -88,6 +88,17 @@ def create_http_server(
                     record = manager.upload_zip_bytes(data, filename=filename)
                     self._json({"package": record.to_json(), "validation": record.validation})
                     return
+                if parsed.path == "/packages/demo-full":
+                    record, zip_path = manager.register_full_demo_package()
+                    self._json(
+                        {
+                            "package": record.to_json(),
+                            "validation": record.validation,
+                            "zip_path": str(zip_path),
+                            "production_applicable": False,
+                        }
+                    )
+                    return
                 if parsed.path == "/runs":
                     payload = self._read_json()
                     run = manager.start_run(payload)
@@ -229,6 +240,7 @@ def run_smoke(repo_root: Path, promote_to_docs: bool = False) -> dict[str, Any]:
                 "run_final_check": True,
             }
         )
+        run = manager.wait_for_run(run.run_id, timeout=30)
     return {
         "status": "ok" if package.validation.get("valid") and run.status == "completed" else "failed",
         "package": package.to_json(),

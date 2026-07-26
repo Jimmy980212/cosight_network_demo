@@ -8,11 +8,13 @@ from typing import Any
 
 try:
     from network_demo.adapters import load_dataset
+    from network_demo.runtime_paths import runtime_data_dir
 except ModuleNotFoundError:
     load_dataset = None  # type: ignore[assignment]
+    from network_demo.runtime_paths import runtime_data_dir
 
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = runtime_data_dir()
 POLICY_PATH = DATA_DIR / "action_policy.json"
 TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
 

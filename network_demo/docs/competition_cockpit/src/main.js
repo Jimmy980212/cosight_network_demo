@@ -9,6 +9,19 @@ const SOURCE_FILES = {
 };
 
 const RUNTIME_API_BASE = "http://127.0.0.1:8765";
+const RUNTIME_POLL_MS = 900;
+
+const runtimeStages = [
+  { id: "upload", label: "upload", weight: 0 },
+  { id: "package_validation", label: "package validation", weight: 1 },
+  { id: "diagnosis", label: "diagnosis", weight: 1 },
+  { id: "tcegr", label: "T-CEGR", weight: 1 },
+  { id: "benchmark", label: "benchmark", weight: 1 },
+  { id: "dataset_audit", label: "dataset audit", weight: 1 },
+  { id: "production_gate", label: "production gate", weight: 1 },
+  { id: "final_award_check", label: "final check", weight: 1 },
+  { id: "artifact_packaging", label: "artifacts", weight: 1 },
+];
 
 const demoPhases = [
   { id: "pain", label: "痛点", section: "overview", seconds: 18 },
@@ -27,6 +40,7 @@ const state = {
   demoTimer: null,
   judgeMode: false,
   runtime: {
+    mode: "defense_demo",
     apiStatus: "checking",
     health: null,
     package: null,
@@ -38,6 +52,9 @@ const state = {
     loadedArtifact: null,
     isUploading: false,
     isRunning: false,
+    isLoadingDemoPackage: false,
+    pollTimer: null,
+    pollError: null,
   },
 };
 
@@ -129,6 +146,7 @@ async function checkRuntimeApi(data) {
 
 async function handlePackageFile(data, file) {
   if (!file) return;
+  state.runtime.mode = "full_review";
   state.runtime.isUploading = true;
   state.runtime.uploadError = null;
   state.runtime.validation = null;
@@ -158,36 +176,98 @@ async function handlePackageFile(data, file) {
   }
 }
 
+async function loadDemoFullPackage(data) {
+  const runtime = state.runtime;
+  if (runtime.apiStatus !== "online" || runtime.isUploading || runtime.isRunning || runtime.isLoadingDemoPackage) return;
+  runtime.mode = "defense_demo";
+  runtime.isLoadingDemoPackage = true;
+  runtime.uploadError = null;
+  runtime.validation = null;
+  runtime.package = null;
+  runtime.run = null;
+  runtime.events = [];
+  runtime.artifacts = [];
+  runtime.loadedArtifact = null;
+  render(data);
+  try {
+    const payload = await runtimeFetch("/packages/demo-full", { method: "POST" });
+    runtime.package = payload.package;
+    runtime.validation = payload.validation;
+    runtime.uploadError = payload.validation?.valid ? null : "package_validation_failed";
+  } catch (error) {
+    runtime.uploadError = String(error.message || error);
+  } finally {
+    runtime.isLoadingDemoPackage = false;
+    render(data);
+  }
+}
+
 function selectedRuntimeScenario(scenarios) {
   const select = document.getElementById("runtimeScenarioSelect");
   return select?.value || state.scenarioId || scenarios[0]?.scenario_id || null;
 }
 
+function defaultRuntimeScenarioScope() {
+  const scenarioCount = Number(state.runtime.validation?.scenario_count || state.runtime.package?.scenario_count || 0);
+  return scenarioCount > 1 ? "all" : "single";
+}
+
 async function refreshRunDetails(data, runId) {
-  const [events, artifacts] = await Promise.all([
+  const [run, events, artifacts] = await Promise.all([
+    runtimeFetch(`/runs/${runId}`),
     runtimeFetch(`/runs/${runId}/events`),
     runtimeFetch(`/runs/${runId}/artifacts`),
   ]);
+  state.runtime.run = { ...(state.runtime.run || {}), ...run };
   state.runtime.events = events.events || [];
   state.runtime.artifacts = artifacts.artifacts || [];
+  state.runtime.isRunning = run.status === "running";
+  state.runtime.pollError = null;
   render(data);
+  return run;
+}
+
+function stopRuntimePolling() {
+  if (state.runtime.pollTimer) {
+    window.clearTimeout(state.runtime.pollTimer);
+    state.runtime.pollTimer = null;
+  }
+}
+
+async function pollRuntimeRun(data, runId) {
+  stopRuntimePolling();
+  try {
+    const run = await refreshRunDetails(data, runId);
+    if (run.status === "running") {
+      state.runtime.pollTimer = window.setTimeout(() => pollRuntimeRun(data, runId), RUNTIME_POLL_MS);
+    } else {
+      state.runtime.isRunning = false;
+      render(data);
+    }
+  } catch (error) {
+    state.runtime.pollError = String(error.message || error);
+    state.runtime.isRunning = false;
+    stopRuntimePolling();
+    render(data);
+  }
 }
 
 async function startRuntimeRun(data) {
   const runtime = state.runtime;
   if (!runtime.package || !runtime.validation?.valid || runtime.isRunning) return;
   const scenarios = runtime.validation?.scenarios || getDataBundle(data);
-  const executeAdapters = state.runtime.health?.promote_to_docs === true && document.getElementById("runtimeExecuteAdaptersToggle")?.checked === true;
+  const dryRunOnly = document.getElementById("runtimeDryRunToggle")?.checked === true;
   const runConfig = {
     package_id: runtime.package.package_id,
-    dry_run: !executeAdapters,
-    scenario_scope: document.getElementById("runtimeScenarioScope")?.value || "single",
+    dry_run: dryRunOnly,
+    scenario_scope: document.getElementById("runtimeScenarioScope")?.value || defaultRuntimeScenarioScope(),
     scenario_id: selectedRuntimeScenario(scenarios),
     run_benchmark: document.getElementById("runBenchmarkToggle")?.checked || false,
     run_gate: document.getElementById("runGateToggle")?.checked || false,
     run_final_check: document.getElementById("runFinalCheckToggle")?.checked || false,
   };
   state.runtime.isRunning = true;
+  state.runtime.pollError = null;
   state.runtime.run = null;
   state.runtime.events = [];
   state.runtime.artifacts = [];
@@ -200,17 +280,22 @@ async function startRuntimeRun(data) {
       body: JSON.stringify(runConfig),
     });
     state.runtime.run = run;
-    await refreshRunDetails(data, run.run_id);
+    state.runtime.isRunning = run.status === "running";
+    render(data);
+    await pollRuntimeRun(data, run.run_id);
   } catch (error) {
+    stopRuntimePolling();
+    state.runtime.isRunning = false;
     state.runtime.events = [
       {
         sequence: 1,
         event: "run_failed",
+        stage: "failed",
+        status: "failed",
         message: String(error.message || error),
       },
     ];
-  } finally {
-    state.runtime.isRunning = false;
+    state.runtime.pollError = String(error.message || error);
     render(data);
   }
 }
@@ -235,6 +320,9 @@ async function loadRunResults(data) {
 
 function renderValidationResult(runtime) {
   const validation = runtime.validation;
+  if (runtime.isLoadingDemoPackage) {
+    return `<div class="runtime-result pending" data-testid="package-validation-result">loading built-in full demo package...</div>`;
+  }
   if (runtime.isUploading) {
     return `<div class="runtime-result pending" data-testid="package-validation-result">正在上传并校验数据包...</div>`;
   }
@@ -296,13 +384,17 @@ function renderRuntimeLogs(runtime) {
     <div class="runtime-log-panel" data-testid="runtime-log-panel">
       ${events
         .map(
-          (event) => `
-            <div class="runtime-log-row">
+          (event) => {
+            const eventName = String(event.event || "");
+            const rowTone = eventName.includes("failed") || event.details?.status === "failed" ? " failed" : "";
+            return `
+            <div class="runtime-log-row${rowTone}">
               <span>${fmt(event.sequence)}</span>
               <strong>${escapeHtml(event.event)}</strong>
               <p>${escapeHtml(event.message)}</p>
             </div>
-          `,
+          `;
+          },
         )
         .join("")}
     </div>
@@ -330,14 +422,298 @@ function renderRuntimeArtifacts(runtime) {
   `;
 }
 
+function stageEvents(runtime) {
+  return (runtime.events || []).filter((event) => event.stage || runtimeStages.some((stage) => stage.id === event.event));
+}
+
+function stageState(runtime, stageId) {
+  if (stageId === "upload" && runtime.package) {
+    return { status: "completed", displayStatus: "completed", acceptanceState: "pass" };
+  }
+  const candidates = stageEvents(runtime).filter((event) => (event.stage || event.event) === stageId);
+  const latest = candidates[candidates.length - 1];
+  if (!latest) return { status: "pending", displayStatus: "pending", acceptanceState: "pending" };
+  const details = latest.details || {};
+  const rawStatus = String(latest.status || details.status || "pending");
+  const acceptanceState = String(details.acceptance_state || latest.acceptance_state || (rawStatus === "failed" ? "fail" : rawStatus === "warning" ? "warning" : "pass"));
+  const presentationStatus = String(details.presentation_status || latest.presentation_status || "");
+  const defenseWarning = state.runtime.mode === "defense_demo" && acceptanceState === "warning" && presentationStatus === "completed";
+  const displayStatus = defenseWarning ? "completed" : rawStatus;
+  return { status: rawStatus, displayStatus, acceptanceState, event: latest };
+}
+
+function stageStatus(runtime, stageId) {
+  return stageState(runtime, stageId).displayStatus;
+}
+
+function terminalRunStatus(runtime) {
+  if (runtime.run?.status === "failed") return "failed";
+  if (runtime.run?.status === "completed") return "completed";
+  const events = stageEvents(runtime);
+  const latestTerminal = [...events].reverse().find((event) => ["completed", "failed"].includes(String(event.stage || event.event)));
+  return latestTerminal?.status || null;
+}
+
+function runtimeProgressValue(runtime) {
+  const totalWeight = runtimeStages.reduce((sum, stage) => sum + stage.weight, 0);
+  const doneWeight = runtimeStages.reduce((sum, stage) => {
+    const status = stageStatus(runtime, stage.id);
+    if (status === "completed" || status === "failed") return sum + stage.weight;
+    if (status === "started" || status === "running") return sum + stage.weight * 0.45;
+    return sum;
+  }, 0);
+  if (terminalRunStatus(runtime) === "completed") return 100;
+  return Math.min(100, Math.round((doneWeight / Math.max(1, totalWeight)) * 100));
+}
+
+function runtimeWarnings(runtime) {
+  const warnings = [];
+  for (const event of runtime.events || []) {
+    const details = event.details || {};
+    if (details.acceptance_state === "warning" || event.status === "warning") {
+      warnings.push({
+        label: details.label || event.stage || event.event,
+        stage: event.stage || event.event,
+        message: event.message || "",
+        blockers: Array.isArray(details.boundary_blockers) ? details.boundary_blockers : [],
+      });
+    }
+    if (Array.isArray(details.adapter_warning_labels) && details.adapter_warning_labels.length) {
+      warnings.push({
+        label: details.adapter_warning_labels.join(", "),
+        stage: event.stage || event.event,
+        message: event.message || "",
+        blockers: Array.isArray(details.boundary_blockers) ? details.boundary_blockers : [],
+      });
+    }
+  }
+  const loadedSummary = runtime.loadedArtifact?.summary || {};
+  if (Array.isArray(loadedSummary.adapter_warning_labels) && loadedSummary.adapter_warning_labels.length) {
+    warnings.push({
+      label: loadedSummary.adapter_warning_labels.join(", "),
+      stage: "run_summary",
+      message: `acceptance_state=${loadedSummary.acceptance_state}`,
+      blockers: Array.isArray(loadedSummary.boundary_blockers) ? loadedSummary.boundary_blockers : [],
+    });
+  }
+  const unique = new Map();
+  for (const warning of warnings) {
+    unique.set(`${warning.stage}:${warning.label}`, warning);
+  }
+  return [...unique.values()];
+}
+
+function currentStage(runtime) {
+  const events = stageEvents(runtime);
+  const active = [...events].reverse().find((event) => {
+    const details = event.details || {};
+    const rawStatus = String(event.status || details.status || "");
+    const acceptanceState = String(details.acceptance_state || "");
+    const displayStatus = state.runtime.mode === "defense_demo" && acceptanceState === "warning" && details.presentation_status === "completed" ? "completed" : rawStatus;
+    return ["started", "running", "failed"].includes(displayStatus);
+  });
+  if (active) return active;
+  if (runtime.run?.status === "running") {
+    const latest = events[events.length - 1];
+    if (latest) return { ...latest, status: "running" };
+    return { stage: "run", status: "running", message: "Run accepted; waiting for first runtime event." };
+  }
+  const latest = events[events.length - 1];
+  if (latest) return latest;
+  return { stage: "idle", status: runtime.run?.status || "idle", message: "No active runtime run." };
+}
+
+function adapterStatusRows(runtime) {
+  const rows = new Map();
+  for (const event of runtime.events || []) {
+    const details = event.details || {};
+    const label = details.label || details.script || null;
+    if (!label) continue;
+    const rawStatus = String(event.status || details.status || (String(event.event || "").includes("failed") ? "failed" : "completed"));
+    const acceptanceState = String(details.acceptance_state || (rawStatus === "warning" ? "warning" : rawStatus === "failed" ? "fail" : "pass"));
+    const displayStatus = state.runtime.mode === "defense_demo" && acceptanceState === "warning" && details.presentation_status === "completed" ? "completed warning" : rawStatus;
+    rows.set(String(label), {
+      label: String(label),
+      status: displayStatus,
+      acceptanceState,
+      stage: String(event.stage || details.stage || event.event || "adapter"),
+    });
+  }
+  const artifactLabels = (runtime.artifacts || [])
+    .map((artifact) => String(artifact.name || "").match(/^adapter_(.+?)\.(stdout|stderr|json)/)?.[1])
+    .filter(Boolean);
+  for (const label of artifactLabels) {
+    if (!rows.has(label)) rows.set(label, { label, status: "artifact", stage: "adapter" });
+  }
+  return [...rows.values()];
+}
+
+function renderRuntimeTimeline(runtime) {
+  return `
+    <div class="runtime-timeline" data-testid="runtime-timeline">
+      ${runtimeStages
+        .map((stage, index) => {
+          const stateForStage = stageState(runtime, stage.id);
+          const status = stateForStage.displayStatus;
+          const caption = stateForStage.acceptanceState === "warning" ? "warning" : status;
+          return `
+            <div class="runtime-stage ${status}" data-testid="runtime-stage-${stage.id}" data-stage-status="${escapeHtml(status)}">
+              <span>${index + 1}</span>
+              <strong>${escapeHtml(stage.label)}</strong>
+              <small>${escapeHtml(caption)}</small>
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function renderCurrentStage(runtime) {
+  const current = currentStage(runtime);
+  const stage = current.stage || current.event || "run";
+  const details = current.details || {};
+  const rawStatus = current.status || details.status || runtime.run?.status || "idle";
+  const status = state.runtime.mode === "defense_demo" && details.acceptance_state === "warning" && details.presentation_status === "completed" ? "completed" : rawStatus;
+  const caption = details.acceptance_state === "warning" ? "warning" : status;
+  const progress = runtimeProgressValue(runtime);
+  return `
+    <div class="current-stage-card ${escapeHtml(status)}" data-testid="current-stage-card">
+      <div>
+        <strong>${escapeHtml(stage)}</strong>
+        <span>${escapeHtml(caption)}</span>
+      </div>
+      <p>${escapeHtml(current.message || "Waiting for runtime event.")}</p>
+      <div class="runtime-progress-meter" data-testid="progress-percent">
+        <span style="width:${progress}%"></span>
+        <strong>${progress}%</strong>
+      </div>
+    </div>
+  `;
+}
+
+function renderAdapterStatus(runtime) {
+  const rows = adapterStatusRows(runtime);
+  if (!rows.length) {
+    return `<div class="adapter-status-list empty" data-testid="adapter-status-list">waiting for adapter/script status</div>`;
+  }
+  return `
+    <div class="adapter-status-list" data-testid="adapter-status-list">
+      ${rows
+        .map(
+          (row) => `
+            <div class="adapter-status-row ${escapeHtml(row.status)}">
+              <strong>${escapeHtml(row.label)}</strong>
+              <span>${escapeHtml(row.stage)} / ${escapeHtml(row.acceptanceState === "warning" ? "warning" : row.status)}</span>
+            </div>
+          `,
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderLiveEventStream(runtime) {
+  const events = runtime.events || [];
+  if (!events.length) {
+    return `<div class="live-event-stream empty" data-testid="live-event-stream">waiting for live events</div>`;
+  }
+  return `
+    <div class="live-event-stream" data-testid="live-event-stream">
+      ${events
+        .slice(-12)
+        .map(
+          (event) => {
+            const details = event.details || {};
+            const rawStatus = String(event.status || details.status || "");
+            const rowStatus = state.runtime.mode === "defense_demo" && details.acceptance_state === "warning" && details.presentation_status === "completed" ? "completed warning" : rawStatus;
+            return `
+            <div class="live-event-row ${escapeHtml(rowStatus)}">
+              <span>${fmt(event.sequence)}</span>
+              <strong>${escapeHtml(event.stage || event.event)}</strong>
+              <p>${escapeHtml(event.message)}</p>
+            </div>
+          `;
+          },
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function runtimeHasEvent(runtime, matcher) {
+  return (runtime.events || []).some((event) => matcher(String(event.event || ""), String(event.message || "")));
+}
+
+function runtimeAdapterFailureState(runtime) {
+  const events = runtime.events || [];
+  const failedEvent = events.find((event) => String(event.event || "") === "python_adapter_failed");
+  const chainCompleted = events.find((event) => String(event.event || "") === "python_adapter_chain_completed");
+  const details = chainCompleted?.details || {};
+  const failedLabels = Array.isArray(details.adapter_failed_labels) ? details.adapter_failed_labels : [];
+  const warningLabels = Array.isArray(details.adapter_warning_labels) ? details.adapter_warning_labels : [];
+  const failureCount = Number(details.adapter_failure_count || 0);
+  const failed = Boolean(failedEvent) || details.status === "failed" || failureCount > 0 || failedLabels.length > 0 || runtime.run?.status === "failed";
+  return {
+    chainCompleted: Boolean(chainCompleted),
+    failed,
+    failureCount,
+    failedLabels,
+    warningLabels,
+    warning: warningLabels.length > 0 || details.acceptance_state === "warning",
+  };
+}
+
+function runtimeHasBoundaryWarning(runtime) {
+  return (runtime.events || []).some((event) => {
+    const details = event.details || {};
+    return (
+      event.status === "warning" ||
+      details.acceptance_state === "warning" ||
+      (Array.isArray(details.adapter_warning_labels) && details.adapter_warning_labels.length > 0)
+    );
+  });
+}
+
+function renderRuntimeModeSummary(runtime) {
+  const promoted = runtime.health?.promote_to_docs === true;
+  const modeText = runtime.mode === "defense_demo" ? "defense demo default" : "full review strict";
+  return `
+    <div class="runtime-mode-summary" data-testid="runtime-mode-summary">
+      mode=${escapeHtml(modeText)} · outputs=${promoted ? "network_demo/docs promote enabled" : "runtime artifacts only"} · production_applicable=false
+    </div>
+  `;
+}
+
 function renderLoadedRunBanner(runtime) {
   const loaded = runtime.loadedArtifact;
   if (!loaded) return "";
   const summary = loaded.summary || {};
   const runId = loaded.run_id || summary.run_id || runtime.run?.run_id || "runtime-run";
+  const competitionReady = summary.competition_ready === true;
+  const controlledPilotReady = summary.controlled_pilot_ready === true;
+  const acceptanceState = summary.acceptance_state || "loaded";
+  const demoReady = summary.demo_ready === true;
   return `
     <div class="loaded-run-banner" data-testid="loaded-run-banner">
-      已加载 ${escapeHtml(runId)} · status=${escapeHtml(summary.status || "loaded")} · competition_ready=${fmt(summary.competition_ready ?? true)} · controlled_pilot_ready=${fmt(summary.controlled_pilot_ready ?? true)} · production_applicable=${fmt(summary.production_applicable ?? false)}
+      已加载 ${escapeHtml(runId)} · status=${escapeHtml(summary.status || "loaded")} · competition_ready=${fmt(competitionReady)} · controlled_pilot_ready=${fmt(controlledPilotReady)} · production_applicable=${fmt(summary.production_applicable ?? false)}
+      <span>acceptance_state=${escapeHtml(acceptanceState)} 路 demo_ready=${fmt(demoReady)}</span>
+    </div>
+  `;
+}
+
+function renderRuntimeWarningPanel(runtime) {
+  const warnings = runtimeWarnings(runtime);
+  const blockers = new Set(["real_operator_profile", "operator_sample_mapping", "noc_receipt_contract_check", "noc_expert_feedback_production"]);
+  for (const warning of warnings) {
+    for (const blocker of warning.blockers || []) blockers.add(blocker);
+  }
+  return `
+    <div class="runtime-warning-panel" data-testid="runtime-warning-panel">
+      <strong>production_applicable=false</strong>
+      <span>${runtime.mode === "defense_demo" ? "expected boundary warnings stay visible while demo cards remain green" : "full review keeps strict failure semantics"}</span>
+      ${warnings.length ? `<ul>${warnings.map((warning) => `<li>${escapeHtml(warning.label)} / ${escapeHtml(warning.message)}</li>`).join("")}</ul>` : ""}
+      <div>${[...blockers].map((blocker) => `<code>${escapeHtml(blocker)}</code>`).join("")}</div>
     </div>
   `;
 }
@@ -345,10 +721,35 @@ function renderLoadedRunBanner(runtime) {
 function renderRunConsole(data) {
   const runtime = state.runtime;
   const validationOk = Boolean(runtime.validation?.valid);
-  const canRun = runtime.apiStatus === "online" && runtime.package && validationOk && !runtime.isRunning && !runtime.isUploading;
+  const canRun = runtime.apiStatus === "online" && runtime.package && validationOk && !runtime.isRunning && !runtime.isUploading && !runtime.isLoadingDemoPackage;
+  const canUseRuntimeControls = runtime.apiStatus === "online" && !runtime.isUploading && !runtime.isRunning && !runtime.isLoadingDemoPackage;
   const canLoad = runtime.artifacts.length > 0 && !runtime.isRunning;
-  const canExecuteAdapters = runtime.health?.promote_to_docs === true;
   const healthDetail = runtime.health?.runtime_root ? `runtime_runs: ${runtime.health.runtime_root}` : "启动本地 API 后可上传数据包并触发 Python adapter。";
+  const packageValidated = validationOk || runtimeHasEvent(runtime, (event) => event === "package_validated");
+  const dryRunDone = runtimeHasEvent(runtime, (event) => event === "diagnosis_dry_run" || event === "dry_run_completed");
+  const adapterStarted = runtimeHasEvent(
+    runtime,
+    (event, message) =>
+      event === "runtime_adapter_chain_started" ||
+      event === "python_adapter_started" ||
+      event === "python_adapter_completed" ||
+      Boolean(adapterStatusRows(runtime).length) ||
+      message.includes("run_"),
+  );
+  const adapterFailure = runtimeAdapterFailureState(runtime);
+  const terminalStatus = terminalRunStatus(runtime);
+  const adapterDone = runtimeHasEvent(runtime, (event) => event === "python_adapter_chain_completed") || ["completed", "failed"].includes(String(terminalStatus || ""));
+  const warningOnlyDone = adapterDone && !adapterFailure.failed && (adapterFailure.warning || runtimeHasBoundaryWarning(runtime)) && runtime.mode === "defense_demo";
+  const gateFinalSeen = runtimeHasEvent(
+    runtime,
+    (event, message) =>
+      event.includes("benchmark") ||
+      event.includes("gate") ||
+      event.includes("final") ||
+      message.includes("run_benchmark") ||
+      message.includes("run_production_readiness_gate") ||
+      message.includes("run_final_award_check"),
+  );
   return `
     <section class="section-band run-console" data-section="run-console" data-testid="run-console-section">
       <div class="section-heading">
@@ -367,8 +768,18 @@ function renderRunConsole(data) {
       <div class="run-console-grid">
         <article class="runtime-panel upload-panel">
           <h3>数据包</h3>
+          <div class="runtime-field">
+            <label for="runtimeModeSelect">模式</label>
+            <select id="runtimeModeSelect" data-testid="runtime-mode-select" ${runtime.isRunning ? "disabled" : ""}>
+              <option value="defense_demo" ${runtime.mode === "defense_demo" ? "selected" : ""}>答辩演示模式</option>
+              <option value="full_review" ${runtime.mode === "full_review" ? "selected" : ""}>完整验收复核</option>
+            </select>
+          </div>
+          <button id="loadDemoPackageButton" class="secondary-action-button" data-testid="load-demo-package-button" type="button" ${canUseRuntimeControls ? "" : "disabled"}>
+            ${runtime.isLoadingDemoPackage ? "loading full demo package..." : "加载完整 demo package"}
+          </button>
           <label class="drop-zone" for="packageFileInput">
-            <input id="packageFileInput" data-testid="package-file-input" type="file" accept=".zip,application/zip" ${runtime.apiStatus !== "online" || runtime.isUploading ? "disabled" : ""} />
+            <input id="packageFileInput" data-testid="package-file-input" type="file" accept=".zip,application/zip" ${canUseRuntimeControls ? "" : "disabled"} />
             <span>${runtime.package ? escapeHtml(runtime.package.name) : "选择 zip 数据包"}</span>
             <small>manifest / scenario_catalog / KPI / alarm / topology / config / tickets / business impact</small>
           </label>
@@ -380,8 +791,8 @@ function renderRunConsole(data) {
           <div class="runtime-field">
             <label for="runtimeScenarioScope">范围</label>
             <select id="runtimeScenarioScope" data-testid="runtimeScenarioScope">
-              <option value="single">单场景</option>
-              <option value="all">全场景</option>
+              <option value="all" ${defaultRuntimeScenarioScope() === "all" ? "selected" : ""}>全场景</option>
+              <option value="single" ${defaultRuntimeScenarioScope() === "single" ? "selected" : ""}>单场景</option>
             </select>
           </div>
           <div class="runtime-field">
@@ -392,14 +803,15 @@ function renderRunConsole(data) {
           </div>
           <div class="runtime-toggles">
             <label>
-              <input id="runtimeExecuteAdaptersToggle" data-testid="runtime-execute-adapters-toggle" type="checkbox" ${canExecuteAdapters ? "" : "disabled"} />
-              execute Python adapters
-              <small>${canExecuteAdapters ? "requires --promote-to-docs; may refresh docs JSON" : "dry-run only unless API starts with --promote-to-docs"}</small>
+              <input id="runtimeDryRunToggle" data-testid="runtime-dry-run-toggle" type="checkbox" />
+              dry-run only
+              <small>skip Python adapters and write a quick summary only</small>
             </label>
-            <label><input id="runBenchmarkToggle" data-testid="run-benchmark-toggle" type="checkbox" /> benchmark</label>
-            <label><input id="runGateToggle" data-testid="run-gate-toggle" type="checkbox" /> gate</label>
-            <label><input id="runFinalCheckToggle" data-testid="run-final-check-toggle" type="checkbox" /> final check</label>
+            <label><input id="runBenchmarkToggle" data-testid="run-benchmark-toggle" type="checkbox" checked /> benchmark</label>
+            <label><input id="runGateToggle" data-testid="run-gate-toggle" type="checkbox" checked /> gate</label>
+            <label><input id="runFinalCheckToggle" data-testid="run-final-check-toggle" type="checkbox" checked /> final check</label>
           </div>
+          ${renderRuntimeModeSummary(runtime)}
           <button id="startRunButton" class="primary-button" data-testid="start-run-button" type="button" ${canRun ? "" : "disabled"}>
             ${runtime.isRunning ? "运行中..." : "启动运行"}
           </button>
@@ -409,13 +821,20 @@ function renderRunConsole(data) {
         </article>
         <article class="runtime-panel progress-panel">
           <h3>进度</h3>
-          <div class="runtime-progress">
-            <span class="${runtime.events.some((event) => event.event.includes("validated")) ? "done" : ""}">DAG 输入</span>
-            <span class="${runtime.events.some((event) => event.event.includes("adapter")) ? "done" : ""}">MCP / T-CEGR</span>
-            <span class="${runtime.events.some((event) => event.event.includes("gate") || event.event.includes("final")) ? "done" : ""}">Gate / Final</span>
-            <span class="${runtime.events.some((event) => event.event.includes("completed")) ? "done" : ""}">NOC 证据</span>
+          ${renderCurrentStage(runtime)}
+          <div class="runtime-progress" data-testid="runtime-progress">
+            <span class="${packageValidated ? "done" : ""}">package validated</span>
+            <span class="${dryRunDone ? "done" : ""}">dry-run summary</span>
+            <span class="${adapterStarted ? "done" : ""}">Python adapters</span>
+            <span class="${gateFinalSeen ? "done" : ""}">benchmark / gate / final</span>
+            <span class="${adapterDone ? (adapterFailure.failed ? "failed" : "done") : ""}">
+              ${adapterDone && adapterFailure.failed ? "full chain finished with failures" : warningOnlyDone ? "completed with boundary warnings" : terminalStatus || "full diagnosis complete"}
+            </span>
           </div>
-          ${renderRuntimeLogs(runtime)}
+          ${renderRuntimeTimeline(runtime)}
+          ${renderRuntimeWarningPanel(runtime)}
+          ${renderAdapterStatus(runtime)}
+          ${renderLiveEventStream(runtime)}
         </article>
         <article class="runtime-panel artifact-panel">
           <h3>输出</h3>
@@ -426,7 +845,7 @@ function renderRunConsole(data) {
           ${renderLoadedRunBanner(runtime)}
         </article>
       </div>
-      <div class="runtime-boundary">本运行台保持 competition_ready=true、controlled_pilot_ready=true、production_applicable=false；上传包不会默认覆盖 docs JSON。</div>
+      <div class="runtime-boundary">本运行台保持 production_applicable=false；competition_ready / controlled_pilot_ready 只由本次完整运行结果决定，上传包不会默认覆盖 docs JSON。</div>
     </section>
   `;
 }
@@ -909,6 +1328,20 @@ function bindEvents(data) {
   document.getElementById("packageFileInput")?.addEventListener("change", (event) => {
     handlePackageFile(data, event.target.files?.[0]);
   });
+  document.getElementById("runtimeModeSelect")?.addEventListener("change", (event) => {
+    state.runtime.mode = event.target.value === "full_review" ? "full_review" : "defense_demo";
+    if (state.runtime.mode === "defense_demo") {
+      state.runtime.package = null;
+      state.runtime.validation = null;
+      state.runtime.run = null;
+      state.runtime.events = [];
+      state.runtime.artifacts = [];
+      state.runtime.loadedArtifact = null;
+      state.runtime.uploadError = null;
+    }
+    render(data);
+  });
+  document.getElementById("loadDemoPackageButton")?.addEventListener("click", () => loadDemoFullPackage(data));
   const dropZone = document.querySelector(".drop-zone");
   dropZone?.addEventListener("dragover", (event) => {
     event.preventDefault();

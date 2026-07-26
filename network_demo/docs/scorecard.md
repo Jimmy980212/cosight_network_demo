@@ -41,12 +41,12 @@
 ### innovation_30
 
 - 当前证据：Co-Sight Actor + MCP 协同 工具群 + DAG 编排 + T-CEGR 时序因果证据图 + 反事实消融 + NOC 受控闭环门禁。
-- 下一步重点：继续接入真实运营商 profile 配置、脱敏样例、外部 NOC 回执样例和专家复核，生产门禁通过前保持 production_applicable=false。
+- 下一步重点：继续接入真实运营商 profile、脱敏样例、外部 NOC 回执样例和专家复核，生产门禁通过前保持 production_applicable=false。
 
 ### technical_depth_10
 
 - 当前证据：9 个 MCP server、47 个工具、结构化 agent_role_trace、incident evidence graph、T-CEGR 排序/ablation、主动取证（Active Evidence Probe）/EIG、baseline scoring、动作治理和 benchmark。
-- 下一步重点：继续补充真实接口失败降级、多角色 DAG 前端展示和生产 profile 配置 验收。
+- 下一步重点：继续补充真实接口失败降级、多角色 DAG 前端展示和生产 profile 验收。
 
 ### completeness_practicality_20
 

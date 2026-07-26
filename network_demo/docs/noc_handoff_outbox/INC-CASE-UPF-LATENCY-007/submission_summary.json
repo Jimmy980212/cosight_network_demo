@@ -4,50 +4,50 @@
   "incident_id": "INC-CASE-UPF-LATENCY-007",
   "submitted_count": 21,
   "failed_count": 0,
-  "outbox_dir": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007",
-  "summary_path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\submission_summary.json",
+  "outbox_dir": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007",
+  "summary_path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\submission_summary.json",
   "results": [
     {
       "resource": "work_orders",
       "status": "ok",
       "count": 4,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\work_orders.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\work_orders.json"
     },
     {
       "resource": "approval_requests",
       "status": "ok",
       "count": 1,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\approval_requests.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\approval_requests.json"
     },
     {
       "resource": "manual_dispatches",
       "status": "ok",
       "count": 0,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\manual_dispatches.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\manual_dispatches.json"
     },
     {
       "resource": "automation_dry_run",
       "status": "ok",
       "count": 3,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\automation_dry_run.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\automation_dry_run.json"
     },
     {
       "resource": "customer_update",
       "status": "ok",
       "count": 1,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\customer_update.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\customer_update.json"
     },
     {
       "resource": "verification_plan",
       "status": "ok",
       "count": 11,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\verification_plan.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\verification_plan.json"
     },
     {
       "resource": "audit_packet",
       "status": "ok",
       "count": 1,
-      "path": "D:\\tmp\\Co-Sight-Co-Sight-Claw\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\audit_packet.json"
+      "path": "D:\\tmp\\cosight_network_demo_publish\\network_demo\\docs\\noc_handoff_outbox\\INC-CASE-UPF-LATENCY-007\\audit_packet.json"
     }
   ]
 }

@@ -1,5 +1,24 @@
 {
   "status": "ok",
+  "production_applicable": false,
+  "workers": 3,
+  "cache_hit_count": 10,
+  "cache_miss_count": 0,
+  "diagnosis_cache_hit_count": 0,
+  "diagnosis_cache_miss_count": 0,
+  "total_elapsed_seconds": 0.998,
+  "selected_scenario_ids": [
+    "CASE-5G-SPEED-DROP-001",
+    "CASE-RADIO-INTERFERENCE-002",
+    "CASE-MOBILITY-PARAM-003",
+    "CASE-NEIGHBOR-MISSING-004",
+    "CASE-RADIO-CAPACITY-005",
+    "CASE-TRANSPORT-MULTICELL-006",
+    "CASE-UPF-LATENCY-007",
+    "CASE-ALARM-SUPPRESSED-008",
+    "CASE-FALSE-ALARM-009",
+    "CASE-ENTERPRISE-SLA-010"
+  ],
   "scenario_count": 10,
   "top1_pass_count": 10,
   "top3_pass_count": 10,
@@ -139,9 +158,11 @@
         "low": 3,
         "critical": 1
       },
-      "elapsed_seconds": 55.69,
+      "elapsed_seconds": 62.98,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "dc47cbd24eac656a4a2adace0e680d398be236f50e6af7a2079ec5095f6ec000"
     },
     {
       "scenario_id": "CASE-RADIO-INTERFERENCE-002",
@@ -278,9 +299,11 @@
         "high": 1,
         "low": 2
       },
-      "elapsed_seconds": 56.1,
+      "elapsed_seconds": 64.88,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "d3517cf91c9c22f65c79a3553d4524bab763d4ee9cffddb3f819458ff5c45620"
     },
     {
       "scenario_id": "CASE-MOBILITY-PARAM-003",
@@ -416,9 +439,11 @@
         "high": 3,
         "low": 1
       },
-      "elapsed_seconds": 54.88,
+      "elapsed_seconds": 65.22,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "da270669db773bfee88dd1423e2e608c1de05b9b49e42e5117ac17e2311f60ff"
     },
     {
       "scenario_id": "CASE-NEIGHBOR-MISSING-004",
@@ -554,9 +579,11 @@
         "high": 3,
         "low": 1
       },
-      "elapsed_seconds": 53.92,
+      "elapsed_seconds": 54.26,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "e847033911bee22249ba2f25b1865b9e836f2da7878704b6144735e0b072c855"
     },
     {
       "scenario_id": "CASE-RADIO-CAPACITY-005",
@@ -693,9 +720,11 @@
         "high": 1,
         "low": 2
       },
-      "elapsed_seconds": 53.7,
+      "elapsed_seconds": 53.42,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "d99e39098ae1d87152e66efe3a03b30d8dca35b95940bc0cd928236675a0e2a4"
     },
     {
       "scenario_id": "CASE-TRANSPORT-MULTICELL-006",
@@ -831,9 +860,11 @@
         "low": 3,
         "critical": 1
       },
-      "elapsed_seconds": 55.44,
+      "elapsed_seconds": 53.92,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "9b07fa024abca9c86032ba71bacbdfde3906d99112f122f71c0d8d6292ae7ac7"
     },
     {
       "scenario_id": "CASE-UPF-LATENCY-007",
@@ -969,9 +1000,11 @@
         "low": 3,
         "high": 1
       },
-      "elapsed_seconds": 53.85,
+      "elapsed_seconds": 53.86,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "535173783364a9aa119234538a7e18206b47985c4e59b80e90bb50d81e6a7995"
     },
     {
       "scenario_id": "CASE-ALARM-SUPPRESSED-008",
@@ -1107,9 +1140,11 @@
         "low": 3,
         "high": 1
       },
-      "elapsed_seconds": 58.18,
+      "elapsed_seconds": 53.4,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "e8701c1e4857195ccfe6c93f7c0bd2962296b111019d2803aa4141488f97dd22"
     },
     {
       "scenario_id": "CASE-FALSE-ALARM-009",
@@ -1244,9 +1279,11 @@
         "low": 3,
         "medium": 1
       },
-      "elapsed_seconds": 63.36,
+      "elapsed_seconds": 53.14,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "7b9cd0f12e07489d8960ee8f9a80f8676df627e3a97368b1dc4582e50db9bd49"
     },
     {
       "scenario_id": "CASE-ENTERPRISE-SLA-010",
@@ -1382,9 +1419,11 @@
         "low": 3,
         "high": 1
       },
-      "elapsed_seconds": 54.38,
+      "elapsed_seconds": 41.85,
       "business_value_fields_complete": true,
-      "closed_loop_complete": true
+      "closed_loop_complete": true,
+      "cache_status": "hit",
+      "cache_key": "ba1215cf7e805a20822a2abe565d979001b1d3800047285d527b72462c8fba15"
     }
   ]
 }

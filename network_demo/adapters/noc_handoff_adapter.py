@@ -14,10 +14,11 @@ from network_demo.adapters.integration_profile import (
     profile_file_path,
     profile_value,
 )
+from network_demo.runtime_paths import runtime_docs_dir
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_OUTBOX_ROOT = REPO_ROOT / "network_demo" / "docs" / "noc_handoff_outbox"
+DEFAULT_OUTBOX_ROOT = runtime_docs_dir() / "noc_handoff_outbox"
 
 
 RESOURCE_DEFINITIONS = (

@@ -15,7 +15,13 @@
   "execution_efficiency": {
     "avg_trace_success_rate": 1.0,
     "avg_trace_call_count": 33.0,
-    "avg_elapsed_seconds": 55.95,
+    "avg_elapsed_seconds": 55.69,
+    "workers": 3,
+    "cache_hit_count": 10,
+    "cache_miss_count": 0,
+    "diagnosis_cache_hit_count": 0,
+    "diagnosis_cache_miss_count": 0,
+    "total_elapsed_seconds": 0.998,
     "mcp_servers": 9,
     "available_tool_count": 47
   },

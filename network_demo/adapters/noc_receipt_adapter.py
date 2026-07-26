@@ -14,10 +14,11 @@ from network_demo.adapters.integration_profile import (
     profile_file_path,
     profile_value,
 )
+from network_demo.runtime_paths import runtime_data_dir
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_RECEIPT_PATH = REPO_ROOT / "network_demo" / "data" / "noc_receipts.json"
+DEFAULT_RECEIPT_PATH = runtime_data_dir() / "noc_receipts.json"
 
 
 def get_receipt_mode() -> str:

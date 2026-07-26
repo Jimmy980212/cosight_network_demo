@@ -4,6 +4,25 @@
   "algorithm_name": "Temporal Causal Evidence Graph Reasoner",
   "decision_frontier_algorithm": "T-CEGR+Decision Frontier",
   "production_applicable": false,
+  "workers": 3,
+  "cache_hit_count": 10,
+  "cache_miss_count": 0,
+  "diagnosis_cache_hit_count": 0,
+  "diagnosis_cache_miss_count": 0,
+  "total_elapsed_seconds": 0.914,
+  "selected_scenario_ids": [
+    "CASE-5G-SPEED-DROP-001",
+    "CASE-RADIO-INTERFERENCE-002",
+    "CASE-MOBILITY-PARAM-003",
+    "CASE-NEIGHBOR-MISSING-004",
+    "CASE-RADIO-CAPACITY-005",
+    "CASE-TRANSPORT-MULTICELL-006",
+    "CASE-UPF-LATENCY-007",
+    "CASE-ALARM-SUPPRESSED-008",
+    "CASE-FALSE-ALARM-009",
+    "CASE-ENTERPRISE-SLA-010"
+  ],
+  "full_catalog_mode": true,
   "scenario_count": 10,
   "top1_pass_count": 10,
   "top1_accuracy": 1.0,
@@ -473,7 +492,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "8f79f20743e705e5f2ca84f8e413dbb19abd82f0319d0743eda10a2a76184cc6"
     },
     {
       "scenario_id": "CASE-RADIO-INTERFERENCE-002",
@@ -894,7 +915,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "75b82107245f0717f22448557c6413073cff0c1c641b91491b259d026073df50"
     },
     {
       "scenario_id": "CASE-MOBILITY-PARAM-003",
@@ -1316,7 +1339,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "ab399c51445bdcd347a6520582408eea7f4ab41506ece76a69f08bfccdfcbb51"
     },
     {
       "scenario_id": "CASE-NEIGHBOR-MISSING-004",
@@ -1738,7 +1763,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "c0befb71660e60868ede792caa15e5aa686c12e2288b322a86262b6d0533b263"
     },
     {
       "scenario_id": "CASE-RADIO-CAPACITY-005",
@@ -2159,7 +2186,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "bf1f50bc9adb5ade750735f2c33f13a3db3d3a6b6b5dc181ab4e8908efea5361"
     },
     {
       "scenario_id": "CASE-TRANSPORT-MULTICELL-006",
@@ -2581,7 +2610,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "fcf58d0b8ae35208fe5dd83904d1670ba523218e7425fd52223d90949f38238a"
     },
     {
       "scenario_id": "CASE-UPF-LATENCY-007",
@@ -3003,7 +3034,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "0444ae952648e53561b45ebe330c327787fe62c06a7726b11f6790c896fe0071"
     },
     {
       "scenario_id": "CASE-ALARM-SUPPRESSED-008",
@@ -3425,7 +3458,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "924bb9c5e7f990ccf74b4f8af2aa3daaa5aad70213eb720d6d2d7f288391ac62"
     },
     {
       "scenario_id": "CASE-FALSE-ALARM-009",
@@ -3847,7 +3882,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "da482e540f644f1e0944bf3159203868192ef05beb22308255a8d79836814a51"
     },
     {
       "scenario_id": "CASE-ENTERPRISE-SLA-010",
@@ -4269,7 +4306,9 @@
         "counterfactual_ablation_ready": true,
         "explainability_ready": true,
         "production_applicable": false
-      }
+      },
+      "cache_status": "hit",
+      "cache_key": "5f323ea8bc03471dc2d8894a8a6c6952ad50262bff03524d4c574da58400699c"
     }
   ],
   "baseline_misdispatch_risk_avg": 0.1253,
@@ -4284,5 +4323,6 @@
   "baseline_approval_hit_rate": 0.7,
   "tcegr_approval_hit_rate": 1.0,
   "frontier_approval_hit_rate": 1.0,
+  "required_scenario_count": 10,
   "status": "ok"
 }
